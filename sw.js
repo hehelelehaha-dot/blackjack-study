@@ -3,7 +3,7 @@
    stay in an unversioned media cache. Study records are never sent.
    YouTube stays on youtube-nocookie and is not cached.
    Range requests are answered from the cached full file so iOS can seek. */
-const V = "bj-v10";
+const V = "bj-v11";
 const SHELL = "bj-shell-" + V;
 const MEDIA = "bj-media";
 
