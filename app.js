@@ -86,6 +86,9 @@
   }
 
   function isUnlocked(video) {
+    // A clip already passed or started stays open when new clips are inserted before it.
+    const own = state.videos[video.id];
+    if (own && (own.passed || own.maxRatio > 0)) return true;
     const list = videosInModule(video.module_id);
     for (const prev of list) {
       if (prev.id === video.id) return true;
