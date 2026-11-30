@@ -85,18 +85,6 @@
     return DB.videos.modules.find((mod) => mod.id === id) || null;
   }
 
-  function isUnlocked(video) {
-    // A clip already passed or started stays open when new clips are inserted before it.
-    const own = state.videos[video.id];
-    if (own && (own.passed || own.maxRatio > 0)) return true;
-    const list = videosInModule(video.module_id);
-    for (const prev of list) {
-      if (prev.id === video.id) return true;
-      if (!vstat(prev.id).passed) return false;
-    }
-    return true;
-  }
-
   function nextInModule(video) {
     const list = videosInModule(video.module_id);
     const index = list.findIndex((item) => item.id === video.id);
@@ -339,7 +327,6 @@
       module: "class",
       video: "class",
       quiz: "class",
-      locked: "class",
       youtube: "class",
       english: "english",
       rules: "rules",
@@ -370,15 +357,9 @@
     return `<button type="button" class="speak" data-speak="${esc(id)}" aria-label="朗读"><span class="mark" aria-hidden="true">▶</span><span class="speak-text" lang="en" data-karaoke="${esc(id)}">${esc(text)}</span></button>`;
   }
 
-  const LOCK = '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg>';
 
   function pill(video) {
     const st = vstat(video.id);
-    if (!isUnlocked(video)) {
-      return st.passed
-        ? '<span class="pill ok">已过关 · 待解锁</span>'
-        : '<span class="pill">未解锁</span>';
-    }
     if (st.passed) return '<span class="pill ok">已过关</span>';
     if (st.maxRatio >= watchLine()) return '<span class="pill wait">待听懂题</span>';
     if (st.maxRatio > 0.02) return '<span class="pill">在看</span>';
@@ -386,13 +367,7 @@
   }
 
   function videoRow(video) {
-    const locked = !isUnlocked(video);
-    if (locked) {
-      const blocker = videosInModule(video.module_id).find((item) => item.order < video.order && !vstat(item.id).passed);
-      const msg = blocker ? `先按本模块顺序通过：${blocker.title}` : "还没解锁";
-      return `<button type="button" class="vrow is-locked" data-video="${esc(video.id)}" data-locked="true" data-lock-msg="${esc(msg)}">${LOCK}<span class="vmeta"><span lang="en">${esc(video.title)}</span> <span class="muted">${esc(video.duration || "")}</span><br><span class="muted">${esc(video.note)}</span></span>${pill(video)}</button>`;
-    }
-    return `<a class="vrow" href="#/v/${encodeURIComponent(video.id)}" data-video="${esc(video.id)}" data-locked="false"><span class="vmeta"><span lang="en">${esc(video.title)}</span> <span class="muted">${esc(video.duration || "")}</span><br><span class="muted">${esc(video.note)}</span></span>${pill(video)}</a>`;
+    return `<a class="vrow" href="#/v/${encodeURIComponent(video.id)}" data-video="${esc(video.id)}"><span class="vmeta"><span lang="en">${esc(video.title)}</span> <span class="muted">${esc(video.duration || "")}</span><br><span class="muted">${esc(video.note)}</span></span>${pill(video)}</a>`;
   }
 
   function bar(title, href) {
@@ -452,7 +427,7 @@
         <div class="muted">${esc(video.note)}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
         <div class="small">${st.passed ? "听懂题已过关" : "看到 " + pct + "%"}</div>
-      </a>${next && isUnlocked(next) ? `<a class="card" href="#/v/${encodeURIComponent(next.id)}" style="text-decoration:none"><div class="muted">同模块下一条已解锁</div><strong lang="en">${esc(next.title)}</strong></a>` : ""}`;
+      </a>${next ? `<a class="card" href="#/v/${encodeURIComponent(next.id)}" style="text-decoration:none"><div class="muted">同模块下一条</div><strong lang="en">${esc(next.title)}</strong></a>` : ""}`;
     }
     return `<div data-screen="home">
       <header class="hero">
@@ -591,7 +566,7 @@
         ${phrases ? `<h2 class="sec">这一步要听懂的英语</h2>${phrases}` : ""}
         ${patterns ? `<h2 class="sec">句型</h2>${patterns}` : ""}
         ${checks ? `<h2 class="sec">自测（不挡视频）</h2>${checks}` : ""}
-        ${cur.retell_zh ? `<div class="card"><h3>30 秒复述</h3><p>${esc(cur.retell_zh)}</p><p class="muted small">辅线，不过关也不锁下一条。</p></div>` : ""}
+        ${cur.retell_zh ? `<div class="card"><h3>30 秒复述</h3><p>${esc(cur.retell_zh)}</p><p class="muted small">辅线，不计入过关。</p></div>` : ""}
         ${links ? `<h2 class="sec">相关规则和练习</h2><div class="row-btns" style="flex-wrap:wrap">${links}</div>` : ""}
       </div>
     </div>`;
@@ -610,19 +585,6 @@
   function videoView(id, tab) {
     const video = videoById(id);
     if (!video) return missing("没有这条视频");
-    if (!isUnlocked(video)) {
-      const prev = videosInModule(video.module_id).filter((item) => item.order < video.order).pop();
-      return `<div data-screen="locked">
-        ${bar("还没解锁", "#/class")}
-        <div class="page">
-          <div class="card">
-            <h2 lang="en">${esc(video.title)}</h2>
-            <p>先通过同模块上一条的听懂题。</p>
-            ${prev ? `<p>上一条：<span lang="en">${esc(prev.title)}</span></p><a class="btn primary" href="#/v/${encodeURIComponent(prev.id)}">去上一条</a>` : ""}
-          </div>
-        </div>
-      </div>`;
-    }
     state.last = { videoId: video.id, tab: tab };
     saveSoon();
     const tabs = [
@@ -698,7 +660,7 @@
       ${notice ? `<div class="page" style="padding-bottom:0">${notice}</div>` : ""}
       ${player}
       <div class="page">
-        <p class="muted">补充课 · 不计入过关，也不锁别的视频</p>
+        <p class="muted">补充课 · 不计入过关</p>
         <p class="small" data-yt-subs>中英双语字幕只在学校视频上。补充课请开英文字幕；YouTube 自己的设置里可以自动翻译。</p>
         <h2 lang="en">${esc(pick.title)}</h2>
         <p class="small muted">${esc(pick.channel)} · ${esc(pick.duration)} · ${level}</p>
@@ -948,10 +910,7 @@
     if (!note) return;
     const st = vstat(video.id);
     const pct = Math.round((st.maxRatio || 0) * 100);
-    const need = Math.round(watchLine() * 100);
-    note.textContent = st.maxRatio >= watchLine()
-      ? `已看到 ${pct}%。可以做听懂题。`
-      : `已看到 ${pct}%。看到 ${need}% 之后才能做听懂题。`;
+    note.textContent = `已看到 ${pct}%。听懂题随时可以做。`;
   }
 
   function highlightCue(time, video) {
@@ -978,13 +937,6 @@
   function quizView(id) {
     const video = videoById(id);
     if (!video) return missing("没有这条视频");
-    if (!isUnlocked(video)) return videoView(id, "overview");
-    const st = vstat(video.id);
-    if (st.maxRatio < watchLine()) {
-      return `<div data-screen="quiz-locked">${bar("听懂题", `#/v/${encodeURIComponent(id)}`)}
-        <div class="page"><div class="card"><p>请先把这条视频看到 ${Math.round(watchLine() * 100)}% 以上，再做听懂题。</p>
-        <a class="btn primary" href="#/v/${encodeURIComponent(id)}">回去看视频</a></div></div></div>`;
-    }
     quizRun = { id: video.id, i: 0, picks: [], done: false, result: null };
     return `<div data-screen="quiz">${bar("听懂题", `#/v/${encodeURIComponent(id)}`)}<div class="page" id="quiz-body"></div></div>`;
   }
@@ -1070,11 +1022,11 @@
       return `<div class="card"><p>第 ${index + 1} 题</p><p>${esc(item.q.answer_zh)}</p><p class="muted" lang="en">${esc(item.q.answer_en)}</p></div>`;
     }).join("");
     const nextLink = result.passed && next
-      ? `<a class="btn primary" href="#/v/${encodeURIComponent(next.id)}">下一条已解锁</a>`
+      ? `<a class="btn primary" href="#/v/${encodeURIComponent(next.id)}">下一条</a>`
       : `<a class="btn" href="#/class">返回课堂</a>`;
     return `<p class="pass-mark" data-result="${result.passed ? "pass" : "fail"}">${result.passed ? "过关" : "还没过"}</p>
       <p>${result.correct} / ${result.total} · ${Math.round(result.ratio * 100)}%（通过线 ${Math.round(passLine() * 100)}%）</p>
-      ${result.passed ? "<p>同模块的下一条视频已解锁。成绩会留在这台手机上。</p>" : "<p>再看一遍讲师原话，然后重做。已经过关的不会被这次取消。</p>"}
+      ${result.passed ? "<p>成绩会留在这台手机上。</p>" : "<p>再看一遍讲师原话，然后重做。已经过关的不会被这次取消。</p>"}
       ${lines}
       <button type="button" class="btn" id="quiz-again">再做一次</button>
       ${nextLink}`;
@@ -1239,7 +1191,7 @@
       save();
       body.innerHTML = `<p class="pass-mark" data-drill-result="done">${session.correct} / ${total}</p>
         <p>${Math.round(ratio * 100)}%。这组成绩存在这台手机上。最好 ${Math.round(stat.best * 100)}%。</p>
-        <p class="muted">练习不代替听懂题，也不会解锁视频。</p>
+        <p class="muted">练习不代替听懂题。</p>
         <button type="button" class="btn primary" id="drill-restart">再来一组</button>
         <a class="btn" href="#/practice">返回练习</a>`;
       document.getElementById("drill-restart").addEventListener("click", () => {
@@ -1426,25 +1378,25 @@
     const hits = [];
     DB.videos.videos.forEach((video) => {
       const blob = [video.title, video.note, video.transcript_en, video.transcript_zh].join("\n").toLowerCase();
-      if (blob.includes(q)) hits.push({ href: "#/v/" + encodeURIComponent(video.id), title: video.title, zh: video.note, locked: !isUnlocked(video) });
+      if (blob.includes(q)) hits.push({ href: "#/v/" + encodeURIComponent(video.id), title: video.title, zh: video.note });
     });
     DB.videos.modules.forEach((mod) => {
       if ((mod.title_zh + " " + mod.title_en).toLowerCase().includes(q)) {
-        hits.push({ href: "#/m/" + mod.id, title: mod.title_zh, zh: mod.title_en, locked: false });
+        hits.push({ href: "#/m/" + mod.id, title: mod.title_zh, zh: mod.title_en });
       }
     });
     DB.english.phrases.forEach((phrase) => {
       const text = lineText(phrase.audio_id);
       if ((text + " " + phrase.zh + " " + phrase.when_zh).toLowerCase().includes(q)) {
-        hits.push({ href: "#/en", title: text, zh: phrase.zh, locked: false });
+        hits.push({ href: "#/en", title: text, zh: phrase.zh });
       }
     });
     DB.rules.sections.forEach((section) => {
       if (JSON.stringify(section).toLowerCase().includes(q)) {
-        hits.push({ href: "#/rules/" + section.id, title: section.title_zh, zh: section.title_en, locked: false });
+        hits.push({ href: "#/rules/" + section.id, title: section.title_zh, zh: section.title_en });
       }
     });
-    out.innerHTML = hits.slice(0, 24).map((hit) => `<a class="hit" href="${esc(hit.href)}"><span lang="en">${esc(hit.title)}</span>${hit.locked ? " · 未解锁" : ""}<div class="muted">${esc(hit.zh)}</div></a>`).join("") || '<p class="muted">没有匹配。</p>';
+    out.innerHTML = hits.slice(0, 24).map((hit) => `<a class="hit" href="${esc(hit.href)}"><span lang="en">${esc(hit.title)}</span><div class="muted">${esc(hit.zh)}</div></a>`).join("") || '<p class="muted">没有匹配。</p>';
   }
 
   function recordsPayload() {
@@ -1655,11 +1607,6 @@
         speakEl.parentElement.querySelectorAll(".opt").forEach((opt) => opt.classList.toggle("on", opt === speakEl));
       }
       speak(speakEl.dataset.speak, host);
-      return;
-    }
-    const lock = event.target.closest("[data-lock-msg]");
-    if (lock) {
-      toast(lock.dataset.lockMsg);
       return;
     }
     const seek = event.target.closest("[data-seek]");
