@@ -155,10 +155,8 @@ a { color: inherit; }
   background: #fff;
   font-size: 14px;
 }
-.vrow.is-locked { color: var(--muted); background: #fbf8f2; }
 .vmeta { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .btn { display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
-.lock { width: 18px; flex: 0 0 auto; color: var(--gold); }
 .pill {
   margin-left: auto;
   font-size: 11px;
