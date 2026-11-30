@@ -1468,5 +1468,130 @@
     "id": "d-v19-cheques",
     "text": "Thumb-roll the cheques, and put the biggest cheques that way.",
     "role": "dealer"
+  },
+  {
+    "id": "d-v22-four-piles",
+    "text": "You separate them into four piles.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v22-diagonal",
+    "text": "You go diagonal.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v22-done",
+    "text": "That one is done. Take this one. Same thing.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v22-together",
+    "text": "You put them all together.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v22-seven",
+    "text": "It happens about every seven minutes.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v22-gets-cut",
+    "text": "This shuffle gets cut, just like our normal eight-deck shoes.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v22-three-hands",
+    "text": "If five people are sitting here, that is about three hands.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-left-side",
+    "text": "Security comes to the left side of the dealer.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-no-bets",
+    "text": "We can't have any bets on the table when we do a fill.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-push-back",
+    "text": "Please push your bets back.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-make-sure",
+    "text": "This is where you sign, so make sure it's right.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-security",
+    "text": "Security cannot take anything off the table.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-never-grab",
+    "text": "Never grab anything out of someone's hand.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-table-number",
+    "text": "Check that the table number is correct.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-each-line",
+    "text": "Then you go through each individual line.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-full-stacks",
+    "text": "These are full stacks. Put them away as full stacks.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-cannot-leave",
+    "text": "Security cannot leave until every cheque is in the rack.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-credit",
+    "text": "A credit is when we have too many cheques and take cheques off the game.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-responsible",
+    "text": "If you sign it, you're responsible for it.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v23-triplicate",
+    "text": "One copy goes to the dealer, one goes to the cage, and one goes to the pit stand.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v20-four-high",
+    "text": "You only go four high.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v20-drop-half",
+    "text": "Stack it in, size in, drop half, stack it up, size in.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v21-orange",
+    "text": "With orange chips, they're asking you to break it down.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v21-one",
+    "text": "One, size into the one, stack it up.",
+    "role": "dealer"
+  },
+  {
+    "id": "d-v21-drop-one",
+    "text": "Size into it, drop one, because one goes to five, five high.",
+    "role": "dealer"
   }
 ]

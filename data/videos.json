@@ -2,7 +2,7 @@
   "game": "blackjack",
   "pass_line": 0.8,
   "watch_line": 0.8,
-  "gate_zh": "听懂题只解锁同一模块里、排在前面的视频都过关之后的下一条，通过线 80%。洗牌从 Announce Shuffle 开始。赔付从收台摆槽（Even the tray）开始，已经做过的扫台面那条仍记为已过关，但要等前面的收台和开台视频过关，它才会再打开。没有视频的模块不挡路。",
+  "gate_zh": "听懂题只解锁同一模块里、排在前面的视频都过关之后的下一条，通过线 80%。洗牌从 Announce Shuffle 开始。赔付从收台摆槽（Even the tray）开始，已经做过的扫台面那条仍记为已过关，但要等前面的收台和开台视频过关，它才会再打开。开台之后新加了填筹收筹和两条切筹短片，排在扫台面那条前面；已经过关或看过的视频不会因此再锁上。没有视频的模块不挡路。",
   "modules": [
     {
       "id": "primer",
@@ -1086,6 +1086,345 @@
         }
       ],
       "rule_ids": []
+    },
+    {
+      "id": "v22",
+      "game": "blackjack",
+      "module_id": "shuffle",
+      "order": 3,
+      "title": "Four-pile fold shuffle",
+      "note": "四堆对角洗牌（fold）再入靴：分四堆、沿对角 riffle，合在一起后要切再装靴；大约每七分钟、两三手就要再洗。",
+      "path": "blackjack/v22-four-pile-fold-shuffle.mp4",
+      "duration": "1:38",
+      "duration_sec": 97.7,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自 faster-whisper medium，无 VAD，又用 medium 带提示词重听了一遍。开头 0:00–0:20 是讲师边洗边闲聊，听写成 reptile、eggs、pool casino 之类，都是听错的，字幕里不用，所以字幕从 0:22 开始。他反复说的 a great fold / free fold 当作这种洗法的名字 fold，没有十分把握。0:28–0:50 的口令听写有时是 riffle、有时是 strip 或 stack，字幕只保留 riffle，不另写步骤次数。0:59 那句第一遍听成 a shuffle in a pool casino，第二遍听成 the worst shuffle in the whole casino，后面紧接着 Everyone hates it，字幕按第二遍。这不是切牌课：他只顺口说了 this gets cut，切牌模块仍然没有视频。",
+      "transcript_en": "You separate them into four piles. You go diagonal. Same thing. Riffle. Riffle. That one is done. Take this one. Same thing. Riffle, riffle. You put them all together. It's the worst shuffle in the whole casino. Everyone hates it. It's a lot. And it happens about every seven minutes. You know how we cut our normal eight-deck shoes? This gets cut too. We take it, move it around, and that's all the cards I deal. Then I shuffle again. If there are five people sitting here, that's about three hands.",
+      "transcript_zh": "把牌分成四堆。沿对角来做。一样的做法。Riffle。Riffle。这一组洗完了。再拿这一组。一样。Riffle，riffle。最后全部合在一起。这是整个赌场最烦人的洗牌。大家都讨厌它。量很大，而且大约每七分钟就来一次。你知道平常八副牌的牌靴怎么切吧？这个洗完也要切。切好、放好，能发的就这些牌。发完就要再洗。如果桌上坐五个人，大约只够三手。",
+      "cues": [
+        {
+          "t": 22.7,
+          "en": "You separate them into four piles.",
+          "zh": "把牌分成四堆。",
+          "audio_id": "d-v22-four-piles"
+        },
+        {
+          "t": 24.7,
+          "en": "You go diagonal.",
+          "zh": "沿对角来做。",
+          "audio_id": "d-v22-diagonal"
+        },
+        {
+          "t": 26.9,
+          "en": "Same thing. Riffle.",
+          "zh": "一样的做法。Riffle。"
+        },
+        {
+          "t": 32,
+          "en": "Riffle.",
+          "zh": "Riffle。"
+        },
+        {
+          "t": 38,
+          "en": "That one is done. Take this one.",
+          "zh": "这一组洗完了。再拿这一组。",
+          "audio_id": "d-v22-done"
+        },
+        {
+          "t": 42,
+          "en": "Same thing. Riffle, riffle.",
+          "zh": "一样。Riffle，riffle。"
+        },
+        {
+          "t": 55,
+          "en": "You put them all together.",
+          "zh": "最后全部合在一起。",
+          "audio_id": "d-v22-together"
+        },
+        {
+          "t": 59.7,
+          "en": "It's the worst shuffle in the whole casino. Everyone hates it.",
+          "zh": "这是整个赌场最烦人的洗牌。大家都讨厌它。"
+        },
+        {
+          "t": 63.5,
+          "en": "It's a lot. And it happens about every seven minutes.",
+          "zh": "量很大，而且大约每七分钟就来一次。",
+          "audio_id": "d-v22-seven"
+        },
+        {
+          "t": 67.4,
+          "en": "You know how we cut our normal eight-deck shoes? This gets cut too.",
+          "zh": "你知道平常八副牌的牌靴怎么切吧？这个洗完也要切。",
+          "audio_id": "d-v22-gets-cut"
+        },
+        {
+          "t": 81.7,
+          "en": "We take it, move it around, and that's all the cards I deal. Then I shuffle again.",
+          "zh": "切好、放好，能发的就这些牌。发完就要再洗。"
+        },
+        {
+          "t": 91.5,
+          "en": "If there are five people sitting here, that's about three hands.",
+          "zh": "如果桌上坐五个人，大约只够三手。",
+          "audio_id": "d-v22-three-hands"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "four piles",
+          "term_zh": "分成四堆",
+          "heard_as": "separate them into four piles",
+          "audio_id": "d-v22-four-piles"
+        },
+        {
+          "term_en": "diagonal",
+          "term_zh": "沿对角配对来洗",
+          "heard_as": "you go diagonal",
+          "audio_id": "d-v22-diagonal"
+        },
+        {
+          "term_en": "fold",
+          "term_zh": "这种四堆洗法的叫法（听写为 a great fold，没有十分把握）",
+          "heard_as": "a great fold / free fold"
+        },
+        {
+          "term_en": "riffle",
+          "term_zh": "两叠交错洗",
+          "heard_as": "riffle",
+          "audio_id": "d-v22-done"
+        },
+        {
+          "term_en": "gets cut",
+          "term_zh": "洗完也要切牌再装靴",
+          "heard_as": "this gets cut",
+          "audio_id": "d-v22-gets-cut"
+        },
+        {
+          "term_en": "every seven minutes",
+          "term_zh": "大约每七分钟洗一次",
+          "heard_as": "about every seven minutes",
+          "audio_id": "d-v22-seven"
+        },
+        {
+          "term_en": "three hands",
+          "term_zh": "五个人坐满时大约三手就发完",
+          "heard_as": "that goes to three hands",
+          "audio_id": "d-v22-three-hands"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "You separate them into four piles.",
+          "zh": "把牌分成四堆。",
+          "audio_id": "d-v22-four-piles"
+        },
+        {
+          "en": "You go diagonal.",
+          "zh": "沿对角来做。",
+          "audio_id": "d-v22-diagonal"
+        },
+        {
+          "en": "That one is done. Take this one. Same thing.",
+          "zh": "这一组洗完了。再拿这一组，一样做。",
+          "audio_id": "d-v22-done"
+        },
+        {
+          "en": "You put them all together.",
+          "zh": "最后全部合在一起。",
+          "audio_id": "d-v22-together"
+        },
+        {
+          "en": "It happens about every seven minutes.",
+          "zh": "大约每七分钟就来一次。",
+          "audio_id": "d-v22-seven"
+        },
+        {
+          "en": "This shuffle gets cut, just like our normal eight-deck shoes.",
+          "zh": "这种洗完也要切，和平常八副牌的牌靴一样。",
+          "audio_id": "d-v22-gets-cut"
+        },
+        {
+          "en": "If five people are sitting here, that is about three hands.",
+          "zh": "桌上坐五个人，大约只够三手。",
+          "audio_id": "d-v22-three-hands"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "How many piles did the instructor separate the cards into?",
+          "q_zh": "讲师把牌分成几堆？",
+          "answer_en": "Four piles.",
+          "answer_zh": "四堆。",
+          "choices": [
+            {
+              "en": "Two piles.",
+              "zh": "两堆。"
+            },
+            {
+              "en": "Four piles.",
+              "zh": "四堆。"
+            },
+            {
+              "en": "Eight piles, one per deck.",
+              "zh": "八堆，一副一堆。"
+            },
+            {
+              "en": "Three piles.",
+              "zh": "三堆。"
+            }
+          ]
+        },
+        {
+          "q_en": "Which way did he say to go with the piles?",
+          "q_zh": "他说这几堆要怎么配着洗？",
+          "answer_en": "Diagonal.",
+          "answer_zh": "沿对角。",
+          "choices": [
+            {
+              "en": "Left to right, in a row.",
+              "zh": "从左到右按顺序。"
+            },
+            {
+              "en": "Diagonal.",
+              "zh": "沿对角。"
+            },
+            {
+              "en": "Only the top pile.",
+              "zh": "只洗最上面一堆。"
+            },
+            {
+              "en": "Back to front.",
+              "zh": "从后往前。"
+            }
+          ]
+        },
+        {
+          "q_en": "After the shuffle, what did he say happens, like with the normal eight-deck shoes?",
+          "q_zh": "洗完以后，他说会和平常八副牌的牌靴一样怎么样？",
+          "answer_en": "It gets cut.",
+          "answer_zh": "要切牌。",
+          "choices": [
+            {
+              "en": "It goes straight to the discard rack.",
+              "zh": "直接放进弃牌架。"
+            },
+            {
+              "en": "It gets cut.",
+              "zh": "要切牌。"
+            },
+            {
+              "en": "The floor counts every card.",
+              "zh": "楼面要一张张数。"
+            },
+            {
+              "en": "Nothing. You deal right away without a cut.",
+              "zh": "什么都不用，直接发，不切。"
+            }
+          ]
+        },
+        {
+          "q_en": "How often did he say this shuffle comes around?",
+          "q_zh": "他说这种洗牌多久来一次？",
+          "answer_en": "About every seven minutes.",
+          "answer_zh": "大约每七分钟。",
+          "choices": [
+            {
+              "en": "About every seven minutes.",
+              "zh": "大约每七分钟。"
+            },
+            {
+              "en": "Once a shift.",
+              "zh": "一个班一次。"
+            },
+            {
+              "en": "Every hour.",
+              "zh": "每小时一次。"
+            },
+            {
+              "en": "Only when the floor asks.",
+              "zh": "只有楼面叫才洗。"
+            }
+          ]
+        },
+        {
+          "q_en": "With five people at the table, how many hands did he say you get before the next shuffle?",
+          "q_zh": "桌上五个人时，他说再洗之前大约能发几手？",
+          "answer_en": "About three hands.",
+          "answer_zh": "大约三手。",
+          "choices": [
+            {
+              "en": "About thirty hands.",
+              "zh": "大约三十手。"
+            },
+            {
+              "en": "About three hands.",
+              "zh": "大约三手。"
+            },
+            {
+              "en": "One hand.",
+              "zh": "一手。"
+            },
+            {
+              "en": "Until the cut card comes out after eight decks.",
+              "zh": "发完八副牌出切牌卡为止。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "和 v01/v02 的八副牌洗法不同的一种洗牌。牌分成四堆，沿对角两两配着 riffle，一组洗完再拿下一组，最后全部合在一起，切牌后装进牌靴。讲师说这是整个赌场最烦人的洗牌，大约每七分钟一次；桌上坐五个人时，大约三手就要再洗。开头二十秒是闲聊，字幕从 0:22 开始。这条不是切牌课，只提了一句洗完也要切。",
+        "points": [
+          {
+            "t": 22.7,
+            "zh": "分成四堆。"
+          },
+          {
+            "t": 24.7,
+            "zh": "沿对角来洗。"
+          },
+          {
+            "t": 38,
+            "zh": "一组洗完再拿下一组，一样做。"
+          },
+          {
+            "t": 55,
+            "zh": "全部合在一起。"
+          },
+          {
+            "t": 63.5,
+            "zh": "大约每七分钟一次。"
+          },
+          {
+            "t": 67.4,
+            "zh": "洗完也要切，和八副牌一样。"
+          },
+          {
+            "t": 91.5,
+            "zh": "五个人坐满，大约三手就要再洗。"
+          }
+        ],
+        "mistakes_zh": [
+          "把这种四堆洗法和八副牌的 riffle riffle strip riffle 程序混成一套。",
+          "不按对角配，随手两堆一起洗。",
+          "以为这种洗法不用切牌。",
+          "把这条当成切牌课。切牌的手法这里没有示范。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义未写",
+          "text_zh": "讲义没有四堆对角洗法，也没有写每七分钟、三手一洗。这些是这条课堂视频里的做法和讲师的估计。现场以主管/学校为准。"
+        },
+        {
+          "source_zh": "培训桌毡，不是讲义，也不是已确认的 Turning Stone 实地规则",
+          "text_zh": "画面里的培训桌毡写着 BLACKJACK PAYS 3 TO 2、DRAW TO 16 AND SOFT 17 AND STAND ON HARD 17s、INSURANCE PAYS 2 TO 1，和讲义一致：H17、3:2、保险 2:1。这条口播没有讲补牌或赔率。现场以主管/学校为准。"
+        }
+      ],
+      "rule_ids": [
+        "policies",
+        "felt-h17"
+      ]
     },
     {
       "id": "v12",
@@ -6860,10 +7199,1095 @@
       ]
     },
     {
-      "id": "payouts-01",
+      "id": "v23",
       "game": "blackjack",
       "module_id": "payouts",
       "order": 10,
+      "title": "Fills and credits",
+      "note": "填筹与收筹：清台、核对单据、签字、整摞入槽；保安不能从台上拿筹，筹没全部入槽前也不能走。",
+      "path": "blackjack/v23-fills-and-credits.mp4",
+      "duration": "9:07",
+      "duration_sec": 547.3,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自 faster-whisper medium，无 VAD，教室里很吵，中间几段（约 2:50–4:10、4:55–5:35、5:50–6:35、8:25–9:00）是闲聊或听不清，字幕里没有放。已改正的听错：Florida → the floor，butts → bets，crack / cracks → credit / credits，hip-hopsters / pit boxes → pit bosses，10,000 back → 10,000 black，As mình as → As soon as。0:23 原听写是 any cuts on the table，按上下文（推回注、清台）写成 bets。0:54 的 mop 听不清，没有放。8:20 的 place your glass 推测是让荷官亮手，字幕标了推测。课堂里点到的同学名字没有放进字幕。脏话改成了平常说法。fills、credits 的文书讲义没有写，按这条课堂视频。",
+      "transcript_en": "You don't have to tell the floor, \"I need a fill, I need a fill.\" We'll get you a fill, okay? When we do a fill, security is going to walk up, and they come to the left side of the dealer, okay? They will give me a slip. We can't have any bets on the table when we do a fill. So I will tell everyone to push their bets back. And if they don't listen, the dealer can push it back for them, okay? So we have a nice clear table while we're doing a fill. Security will show it to me, and then she'll put it onto the table. Remember, this is where you sign, so you have to make sure it's right. The floor checks the table. He's going to take the lid off. Biggest cheques closest to you, right? Come inside and work your way out. Security cannot take anything off the table. They are not allowed to. You must give it to them, okay? You cannot take things out of people's hands. Just ask. If someone gives you cash, you can't take it out of their hand. If they hand you cash, set it down, please, and then you grab it off the table. Never grab anything out of someone's hand, okay? Break down the stack closest to you, then stack it back up. That proves it. I will look at the table again and double-check. I will sign it and give it to you. You make sure it's right. It's just a duplicate. They're attached at first. He'll separate it and give you the yellow copy to drop. I've had floors give me the wrong stuff, so this is important. This is a huge write-up. If you sign it and drop it, and everybody signs it and drops it, and it's wrong, everyone gets written up. So you check up top that the table is correct. Your table number is right here behind your panel. Make sure it matches. Then you go through each individual line. Yup, this is ten thousand in black. It says ten thousand in black right there. It'll say twenty-five thousand in green. I will rip it apart. I will give one to security, and I will give one to you. You take it and you drop it, hot-dog style. After you drop it, you put the cheques into the rack. These are full stacks. Put them away as full stacks. She cannot leave. When this happens, I walk away. My job is done. But she cannot leave until every one of these cheques is in your rack. Now, you will be doing fills throughout the night, okay? You go from table to table. We do fills quite frequently. A lot of times we'll do a fill before the end of the shift, so it's a nice little rack for the next shift. Now, there are times when we have too many cheques in our rack. Pit bosses hate to do credits. This is called a credit. You really shouldn't do a credit unless you absolutely need to. This wouldn't necessarily happen in blackjack. So a credit is when we have too many cheques and we have to take cheques off the game, okay? And then we end up with a third row. I'm going to tell the dealer what to take out. I'm going to say, \"Take out ten thousand black.\" She's watching very carefully. She's responsible for this, too. We don't do credits a lot. I checked the whole thing: the table and the amounts. I signed all three copies. They're triplicates, the same thing. I'm going to give it to you. Check it over and make sure it's right. Then you're going to sign it. If you sign it, you're responsible for it. Make sure the table number is right and the amount we're taking off the table is right. So you need to make sure the table number and the amount on the paper are correct. This is why pit bosses don't like doing it, because they're busy. I have to call him, and he has to come over. As soon as he thinks it's okay, he initials it. Once I have his initials, I give it to her, and she signs it. So I have the security officer's signature, my signature, and the pit boss's initials. These are triplicates. I rip them apart. I give one to the dealer. These two, I give to the security guard. One goes to the cage, and one goes to the pit stand. Remember, she can't take anything off the table. So I'll say, go ahead and give it to her. You lift it up and give it to her. Now, show your hands. Okay, so those are credits, and those are fills. Any questions about the fills and credits?",
+      "transcript_zh": "你不用一直跟楼面喊：“我要填筹，我要填筹。”我们会给你填的，好吗？做填筹（fill）的时候，保安会走过来，从荷官的左侧过来，好吗？他们会把单子交给我。做填筹的时候，台上不能有注。所以我会请大家把注推回去。客人不听的话，荷官可以替他们推回去，好吗？这样做填筹时台面是干净的。保安先给我看，然后把它放到台上。记住，这里是要你签字的，所以一定要核对没错。楼面检查台面。他会把盖子打开。大面额的筹码离你最近，对吧？从里面开始，往外一摞一摞来。保安不能从台上拿任何东西。他们不被允许。必须由你递给他们，好吗？不能从别人手里直接拿东西。开口请对方放下。客人给你现金，你也不能从他手里拿。客人递现金过来，请他放下，然后你从台上拿。永远不要从别人手里抓东西，好吗？把离你最近的那摞拆开证明，再摞回去。这样就证明了。我会再看一遍台面，复核一次。我签好字交给你。你要确认没错。它就是一式两联。一开始是连在一起的。他会撕开，把黄色那联给你投进去。我遇到过楼面给错东西，所以这一步很重要。出错会被严重记过。你签了、投了，大家都签了、投了，结果是错的，所有人都要被记过。所以先核对上面的桌号对不对。你的桌号就在你身后面板这里。要对得上。然后一行一行核对。对，这是一万黑筹。单子上写的就是一万黑筹。上面会写两万五绿筹。我会把单子撕开，一联给保安，一联给你。你接过来，竖着对折（hot-dog style）投进去。投完以后，把筹码放进筹码槽。这些是满摞。整摞放进去。她（保安）不能走。这时候我可以走开，我的事做完了。但这些筹码没全部进你的槽之前，她不能走。整个晚上你都会做填筹，好吗？一张桌一张桌地做。填筹很常见。很多时候会在下班前做一次填筹，给下一班留一个整齐的筹码槽。也有时候，槽里的筹码太多了。场务主管很讨厌做收筹。这叫收筹（credit）。除非真的必要，不要做收筹。在二十一点上不一定会遇到。所以收筹就是槽里筹码太多，要把筹码从这张台上拿走，好吗？不然就会多出第三排。我会告诉荷官要拿出多少。我会说：“拿出一万黑筹。”她看得很仔细。她也要为这笔负责。收筹不常做。我把整张单子都核对过了：桌号和金额。三联我都签了。一式三联，内容一样。我交给你。你再核对一遍，确认没错。然后你签字。你签了字，就要为它负责。要确认桌号对、从台上拿走的金额也对。所以你要确认单子上的桌号和金额都正确。这就是场务主管不爱做它的原因，他们很忙。我得叫他，他得过来一趟。他觉得没问题，就签上姓名缩写。有了他的缩写，我再交给她，她签字。这样单子上有保安的签字、我的签字，还有场务主管的缩写。这是一式三联。我把它撕开。一联给荷官。另外两联给保安。一联交到出纳笼（cage），一联交到场务台（pit stand）。记住，她（保安）不能从台上拿任何东西。所以我会说：递给她吧。你把筹码拿起来交给她。现在亮手。（这一句录音不清，按推测）好，这就是收筹，这就是填筹。关于填筹和收筹，还有问题吗？",
+      "cues": [
+        {
+          "t": 0,
+          "en": "You don't have to tell the floor, \"I need a fill, I need a fill.\" We'll get you a fill, okay?",
+          "zh": "你不用一直跟楼面喊：“我要填筹，我要填筹。”我们会给你填的，好吗？"
+        },
+        {
+          "t": 5,
+          "en": "When we do a fill, security is going to walk up,",
+          "zh": "做填筹（fill）的时候，保安会走过来，"
+        },
+        {
+          "t": 16,
+          "en": "and they come to the left side of the dealer, okay? They will give me a slip.",
+          "zh": "从荷官的左侧过来，好吗？他们会把单子交给我。",
+          "audio_id": "d-v23-left-side"
+        },
+        {
+          "t": 23,
+          "en": "We can't have any bets on the table when we do a fill.",
+          "zh": "做填筹的时候，台上不能有注。",
+          "audio_id": "d-v23-no-bets"
+        },
+        {
+          "t": 28,
+          "en": "So I will tell everyone to push their bets back.",
+          "zh": "所以我会请大家把注推回去。",
+          "audio_id": "d-v23-push-back"
+        },
+        {
+          "t": 32,
+          "en": "And if they don't listen, the dealer can push it back for them, okay?",
+          "zh": "客人不听的话，荷官可以替他们推回去，好吗？"
+        },
+        {
+          "t": 38,
+          "en": "So we have a nice clear table while we're doing a fill.",
+          "zh": "这样做填筹时台面是干净的。"
+        },
+        {
+          "t": 41,
+          "en": "Security will show it to me, and then she'll put it onto the table.",
+          "zh": "保安先给我看，然后把它放到台上。"
+        },
+        {
+          "t": 49,
+          "en": "Remember, this is where you sign, so you have to make sure it's right.",
+          "zh": "记住，这里是要你签字的，所以一定要核对没错。",
+          "audio_id": "d-v23-make-sure"
+        },
+        {
+          "t": 54,
+          "en": "The floor checks the table.",
+          "zh": "楼面检查台面。"
+        },
+        {
+          "t": 58,
+          "en": "He's going to take the lid off.",
+          "zh": "他会把盖子打开。"
+        },
+        {
+          "t": 61,
+          "en": "Biggest cheques closest to you, right?",
+          "zh": "大面额的筹码离你最近，对吧？"
+        },
+        {
+          "t": 63,
+          "en": "Come inside and work your way out.",
+          "zh": "从里面开始，往外一摞一摞来。"
+        },
+        {
+          "t": 71,
+          "en": "Security cannot take anything off the table. They are not allowed to.",
+          "zh": "保安不能从台上拿任何东西。他们不被允许。",
+          "audio_id": "d-v23-security"
+        },
+        {
+          "t": 75,
+          "en": "You must give it to them, okay?",
+          "zh": "必须由你递给他们，好吗？"
+        },
+        {
+          "t": 81,
+          "en": "You cannot take things out of people's hands. Just ask.",
+          "zh": "不能从别人手里直接拿东西。开口请对方放下。"
+        },
+        {
+          "t": 85,
+          "en": "If someone gives you cash, you can't take it out of their hand.",
+          "zh": "客人给你现金，你也不能从他手里拿。"
+        },
+        {
+          "t": 93,
+          "en": "If they hand you cash, set it down, please,",
+          "zh": "客人递现金过来，请他放下，"
+        },
+        {
+          "t": 97,
+          "en": "and then you grab it off the table.",
+          "zh": "然后你从台上拿。"
+        },
+        {
+          "t": 99,
+          "en": "Never grab anything out of someone's hand, okay?",
+          "zh": "永远不要从别人手里抓东西，好吗？",
+          "audio_id": "d-v23-never-grab"
+        },
+        {
+          "t": 102,
+          "en": "Break down the stack closest to you, then stack it back up. That proves it.",
+          "zh": "把离你最近的那摞拆开证明，再摞回去。这样就证明了。"
+        },
+        {
+          "t": 109,
+          "en": "I will look at the table again and double-check.",
+          "zh": "我会再看一遍台面，复核一次。"
+        },
+        {
+          "t": 113,
+          "en": "I will sign it and give it to you. You make sure it's right.",
+          "zh": "我签好字交给你。你要确认没错。"
+        },
+        {
+          "t": 119,
+          "en": "It's just a duplicate. They're attached at first.",
+          "zh": "它就是一式两联。一开始是连在一起的。"
+        },
+        {
+          "t": 124,
+          "en": "He'll separate it and give you the yellow copy to drop.",
+          "zh": "他会撕开，把黄色那联给你投进去。"
+        },
+        {
+          "t": 127,
+          "en": "I've had floors give me the wrong stuff, so this is important.",
+          "zh": "我遇到过楼面给错东西，所以这一步很重要。"
+        },
+        {
+          "t": 134,
+          "en": "This is a huge write-up.",
+          "zh": "出错会被严重记过。"
+        },
+        {
+          "t": 136,
+          "en": "If you sign it and drop it, and everybody signs it and drops it, and it's wrong, everyone gets written up.",
+          "zh": "你签了、投了，大家都签了、投了，结果是错的，所有人都要被记过。"
+        },
+        {
+          "t": 149,
+          "en": "So you check up top that the table is correct.",
+          "zh": "所以先核对上面的桌号对不对。",
+          "audio_id": "d-v23-table-number"
+        },
+        {
+          "t": 152,
+          "en": "Your table number is right here behind your panel. Make sure it matches.",
+          "zh": "你的桌号就在你身后面板这里。要对得上。"
+        },
+        {
+          "t": 157,
+          "en": "Then you go through each individual line.",
+          "zh": "然后一行一行核对。",
+          "audio_id": "d-v23-each-line"
+        },
+        {
+          "t": 161,
+          "en": "Yup, this is ten thousand in black. It says ten thousand in black right there.",
+          "zh": "对，这是一万黑筹。单子上写的就是一万黑筹。"
+        },
+        {
+          "t": 166,
+          "en": "It'll say twenty-five thousand in green.",
+          "zh": "上面会写两万五绿筹。"
+        },
+        {
+          "t": 183,
+          "en": "I will rip it apart. I will give one to security, and I will give one to you.",
+          "zh": "我会把单子撕开，一联给保安，一联给你。"
+        },
+        {
+          "t": 190,
+          "en": "You take it and you drop it, hot-dog style.",
+          "zh": "你接过来，竖着对折（hot-dog style）投进去。"
+        },
+        {
+          "t": 195,
+          "en": "After you drop it, you put the cheques into the rack.",
+          "zh": "投完以后，把筹码放进筹码槽。"
+        },
+        {
+          "t": 199,
+          "en": "These are full stacks. Put them away as full stacks.",
+          "zh": "这些是满摞。整摞放进去。",
+          "audio_id": "d-v23-full-stacks"
+        },
+        {
+          "t": 203,
+          "en": "She cannot leave.",
+          "zh": "她（保安）不能走。"
+        },
+        {
+          "t": 205,
+          "en": "When this happens, I walk away. My job is done.",
+          "zh": "这时候我可以走开，我的事做完了。"
+        },
+        {
+          "t": 209,
+          "en": "But she cannot leave until every one of these cheques is in your rack.",
+          "zh": "但这些筹码没全部进你的槽之前，她不能走。",
+          "audio_id": "d-v23-cannot-leave"
+        },
+        {
+          "t": 253,
+          "en": "Now, you will be doing fills throughout the night, okay?",
+          "zh": "整个晚上你都会做填筹，好吗？"
+        },
+        {
+          "t": 266,
+          "en": "You go from table to table. We do fills quite frequently.",
+          "zh": "一张桌一张桌地做。填筹很常见。"
+        },
+        {
+          "t": 271,
+          "en": "A lot of times we'll do a fill before the end of the shift,",
+          "zh": "很多时候会在下班前做一次填筹，"
+        },
+        {
+          "t": 274,
+          "en": "so it's a nice little rack for the next shift.",
+          "zh": "给下一班留一个整齐的筹码槽。"
+        },
+        {
+          "t": 279,
+          "en": "Now, there are times when we have too many cheques in our rack.",
+          "zh": "也有时候，槽里的筹码太多了。"
+        },
+        {
+          "t": 284,
+          "en": "Pit bosses hate to do credits. This is called a credit.",
+          "zh": "场务主管很讨厌做收筹。这叫收筹（credit）。"
+        },
+        {
+          "t": 287,
+          "en": "You really shouldn't do a credit unless you absolutely need to.",
+          "zh": "除非真的必要，不要做收筹。"
+        },
+        {
+          "t": 291,
+          "en": "This wouldn't necessarily happen in blackjack.",
+          "zh": "在二十一点上不一定会遇到。"
+        },
+        {
+          "t": 314,
+          "en": "So a credit is when we have too many cheques and we have to take cheques off the game, okay?",
+          "zh": "所以收筹就是槽里筹码太多，要把筹码从这张台上拿走，好吗？",
+          "audio_id": "d-v23-credit"
+        },
+        {
+          "t": 319,
+          "en": "And then we end up with a third row.",
+          "zh": "不然就会多出第三排。"
+        },
+        {
+          "t": 337,
+          "en": "I'm going to tell the dealer what to take out.",
+          "zh": "我会告诉荷官要拿出多少。"
+        },
+        {
+          "t": 341,
+          "en": "I'm going to say, \"Take out ten thousand black.\"",
+          "zh": "我会说：“拿出一万黑筹。”"
+        },
+        {
+          "t": 347,
+          "en": "She's watching very carefully. She's responsible for this, too.",
+          "zh": "她看得很仔细。她也要为这笔负责。"
+        },
+        {
+          "t": 373,
+          "en": "We don't do credits a lot.",
+          "zh": "收筹不常做。"
+        },
+        {
+          "t": 395,
+          "en": "I checked the whole thing: the table and the amounts.",
+          "zh": "我把整张单子都核对过了：桌号和金额。"
+        },
+        {
+          "t": 399,
+          "en": "I signed all three copies. They're triplicates, the same thing.",
+          "zh": "三联我都签了。一式三联，内容一样。"
+        },
+        {
+          "t": 404,
+          "en": "I'm going to give it to you. Check it over and make sure it's right.",
+          "zh": "我交给你。你再核对一遍，确认没错。"
+        },
+        {
+          "t": 409,
+          "en": "Then you're going to sign it.",
+          "zh": "然后你签字。"
+        },
+        {
+          "t": 411,
+          "en": "If you sign it, you're responsible for it.",
+          "zh": "你签了字，就要为它负责。",
+          "audio_id": "d-v23-responsible"
+        },
+        {
+          "t": 413,
+          "en": "Make sure the table number is right and the amount we're taking off the table is right.",
+          "zh": "要确认桌号对、从台上拿走的金额也对。"
+        },
+        {
+          "t": 422,
+          "en": "So you need to make sure the table number and the amount on the paper are correct.",
+          "zh": "所以你要确认单子上的桌号和金额都正确。"
+        },
+        {
+          "t": 439,
+          "en": "This is why pit bosses don't like doing it, because they're busy.",
+          "zh": "这就是场务主管不爱做它的原因，他们很忙。"
+        },
+        {
+          "t": 444,
+          "en": "I have to call him, and he has to come over.",
+          "zh": "我得叫他，他得过来一趟。"
+        },
+        {
+          "t": 452,
+          "en": "As soon as he thinks it's okay, he initials it.",
+          "zh": "他觉得没问题，就签上姓名缩写。"
+        },
+        {
+          "t": 456,
+          "en": "Once I have his initials, I give it to her, and she signs it.",
+          "zh": "有了他的缩写，我再交给她，她签字。"
+        },
+        {
+          "t": 463,
+          "en": "So I have the security officer's signature, my signature, and the pit boss's initials.",
+          "zh": "这样单子上有保安的签字、我的签字，还有场务主管的缩写。"
+        },
+        {
+          "t": 475,
+          "en": "These are triplicates. I rip them apart.",
+          "zh": "这是一式三联。我把它撕开。"
+        },
+        {
+          "t": 480,
+          "en": "I give one to the dealer. These two, I give to the security guard.",
+          "zh": "一联给荷官。另外两联给保安。"
+        },
+        {
+          "t": 485,
+          "en": "One goes to the cage, and one goes to the pit stand.",
+          "zh": "一联交到出纳笼（cage），一联交到场务台（pit stand）。",
+          "audio_id": "d-v23-triplicate"
+        },
+        {
+          "t": 490,
+          "en": "Remember, she can't take anything off the table.",
+          "zh": "记住，她（保安）不能从台上拿任何东西。"
+        },
+        {
+          "t": 494,
+          "en": "So I'll say, go ahead and give it to her. You lift it up and give it to her.",
+          "zh": "所以我会说：递给她吧。你把筹码拿起来交给她。"
+        },
+        {
+          "t": 500,
+          "en": "Now, show your hands.",
+          "zh": "现在亮手。（这一句录音不清，按推测）"
+        },
+        {
+          "t": 502,
+          "en": "Okay, so those are credits, and those are fills.",
+          "zh": "好，这就是收筹，这就是填筹。"
+        },
+        {
+          "t": 542,
+          "en": "Any questions about the fills and credits?",
+          "zh": "关于填筹和收筹，还有问题吗？"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "fill",
+          "term_zh": "填筹：槽里筹码不够时，保安送筹码到台上",
+          "heard_as": "I need a fill",
+          "audio_id": "d-v23-no-bets"
+        },
+        {
+          "term_en": "credit",
+          "term_zh": "收筹：槽里筹码太多时，把筹码从台上拿走",
+          "heard_as": "crack / cracks（听错）",
+          "audio_id": "d-v23-credit"
+        },
+        {
+          "term_en": "push your bets back",
+          "term_zh": "请客人把注推回去，清台",
+          "heard_as": "push your butts back（听错）",
+          "audio_id": "d-v23-push-back"
+        },
+        {
+          "term_en": "the floor",
+          "term_zh": "楼面主管",
+          "heard_as": "Florida（听错）"
+        },
+        {
+          "term_en": "pit boss",
+          "term_zh": "场务主管，签缩写",
+          "heard_as": "hip-hopsters / pit boxes（听错）"
+        },
+        {
+          "term_en": "slip",
+          "term_zh": "填筹/收筹单",
+          "heard_as": "they will give me a slip",
+          "audio_id": "d-v23-left-side"
+        },
+        {
+          "term_en": "triplicate",
+          "term_zh": "一式三联：荷官、出纳笼、场务台各一联",
+          "heard_as": "they're just triplicates",
+          "audio_id": "d-v23-triplicate"
+        },
+        {
+          "term_en": "table number",
+          "term_zh": "桌号，在你身后面板上，签字前要核对",
+          "heard_as": "your table number will be right here behind your panel",
+          "audio_id": "d-v23-table-number"
+        },
+        {
+          "term_en": "ten thousand black",
+          "term_zh": "一万黑筹（$100 一张，即 5 满摞）",
+          "heard_as": "10,000 back（听错）"
+        },
+        {
+          "term_en": "full stacks",
+          "term_zh": "满摞，整摞放进槽",
+          "heard_as": "put them away as full stacks",
+          "audio_id": "d-v23-full-stacks"
+        },
+        {
+          "term_en": "cage",
+          "term_zh": "出纳笼",
+          "heard_as": "one goes to the cage",
+          "audio_id": "d-v23-triplicate"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "We can't have any bets on the table when we do a fill.",
+          "zh": "做填筹的时候，台上不能有注。",
+          "audio_id": "d-v23-no-bets"
+        },
+        {
+          "en": "Please push your bets back.",
+          "zh": "请把注推回去。",
+          "audio_id": "d-v23-push-back"
+        },
+        {
+          "en": "Security cannot take anything off the table.",
+          "zh": "保安不能从台上拿任何东西。",
+          "audio_id": "d-v23-security"
+        },
+        {
+          "en": "Never grab anything out of someone's hand.",
+          "zh": "永远不要从别人手里抓东西。",
+          "audio_id": "d-v23-never-grab"
+        },
+        {
+          "en": "Check that the table number is correct.",
+          "zh": "核对桌号对不对。",
+          "audio_id": "d-v23-table-number"
+        },
+        {
+          "en": "These are full stacks. Put them away as full stacks.",
+          "zh": "这些是满摞，整摞放进去。",
+          "audio_id": "d-v23-full-stacks"
+        },
+        {
+          "en": "A credit is when we have too many cheques and take cheques off the game.",
+          "zh": "收筹就是筹码太多，把筹码从这张台上拿走。",
+          "audio_id": "d-v23-credit"
+        },
+        {
+          "en": "If you sign it, you're responsible for it.",
+          "zh": "你签了字，就要为它负责。",
+          "audio_id": "d-v23-responsible"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "What has to happen to the bets on the table before a fill?",
+          "q_zh": "做填筹之前，台上的注要怎么处理？",
+          "answer_en": "Players push their bets back, or the dealer pushes them back, so the table is clear.",
+          "answer_zh": "客人把注推回去，不听就由荷官推回去，台面要清空。",
+          "choices": [
+            {
+              "en": "Leave the bets. The fill goes around them.",
+              "zh": "注不用动，填筹绕开它们。"
+            },
+            {
+              "en": "Players push their bets back, or the dealer pushes them back, so the table is clear.",
+              "zh": "客人把注推回，不听就由荷官推，台面清空。"
+            },
+            {
+              "en": "Pay all the bets first.",
+              "zh": "先把所有注都赔了。"
+            },
+            {
+              "en": "Ask the floor to hold the bets.",
+              "zh": "请楼面拿着这些注。"
+            }
+          ]
+        },
+        {
+          "q_en": "Can security take the cheques off the table?",
+          "q_zh": "保安能从台上拿筹码吗？",
+          "answer_en": "No. Security cannot take anything off the table. You must give it to them.",
+          "answer_zh": "不能。保安不能从台上拿任何东西，必须由你递给他们。",
+          "choices": [
+            {
+              "en": "Yes, security always picks them up.",
+              "zh": "能，一直是保安拿。"
+            },
+            {
+              "en": "Only if the floor is busy.",
+              "zh": "楼面忙的时候可以。"
+            },
+            {
+              "en": "No. Security cannot take anything off the table. You must give it to them.",
+              "zh": "不能。保安不能从台上拿，必须你递给他们。"
+            },
+            {
+              "en": "Only the yellow copy.",
+              "zh": "只能拿黄色那联。"
+            }
+          ]
+        },
+        {
+          "q_en": "A player hands you cash. What do you do?",
+          "q_zh": "客人把现金递给你，你怎么做？",
+          "answer_en": "Ask them to set it down, then pick it up off the table. Never take it out of their hand.",
+          "answer_zh": "请他放下，再从台上拿。永远不从他手里拿。",
+          "choices": [
+            {
+              "en": "Take it from their hand quickly.",
+              "zh": "赶快从他手里接过来。"
+            },
+            {
+              "en": "Ask them to set it down, then pick it up off the table. Never take it out of their hand.",
+              "zh": "请他放下，再从台上拿；不从手里拿。"
+            },
+            {
+              "en": "Give it straight to security.",
+              "zh": "直接交给保安。"
+            },
+            {
+              "en": "Put it in the rack.",
+              "zh": "放进筹码槽。"
+            }
+          ]
+        },
+        {
+          "q_en": "What do you check on the slip before you sign?",
+          "q_zh": "签字前要核对单子上的什么？",
+          "answer_en": "The table number and each line, the amount and color, like ten thousand in black.",
+          "answer_zh": "桌号和每一行的金额和颜色，比如一万黑筹。",
+          "choices": [
+            {
+              "en": "Only the security officer's name.",
+              "zh": "只看保安的名字。"
+            },
+            {
+              "en": "The table number and each line, the amount and color, like ten thousand in black.",
+              "zh": "桌号和每一行的金额颜色，比如一万黑筹。"
+            },
+            {
+              "en": "Nothing. The floor already checked it.",
+              "zh": "不用看，楼面已经核过了。"
+            },
+            {
+              "en": "Only the date.",
+              "zh": "只看日期。"
+            }
+          ]
+        },
+        {
+          "q_en": "What is a credit?",
+          "q_zh": "收筹（credit）是什么？",
+          "answer_en": "When there are too many cheques in the rack and cheques are taken off the game.",
+          "answer_zh": "槽里筹码太多，要把筹码从这张台上拿走。",
+          "choices": [
+            {
+              "en": "When the rack is short and security brings more cheques.",
+              "zh": "槽里不够，保安送筹码来。"
+            },
+            {
+              "en": "When there are too many cheques in the rack and cheques are taken off the game.",
+              "zh": "槽里太多，把筹码从台上拿走。"
+            },
+            {
+              "en": "A player's credit card.",
+              "zh": "客人的信用卡。"
+            },
+            {
+              "en": "A tip for the dealer.",
+              "zh": "给荷官的小费。"
+            }
+          ]
+        },
+        {
+          "q_en": "Where do the three copies of the credit slip go?",
+          "q_zh": "收筹单的三联分别交给谁？",
+          "answer_en": "One to the dealer, and two to security: one goes to the cage and one to the pit stand.",
+          "answer_zh": "一联给荷官，两联给保安：一联交出纳笼，一联交场务台。",
+          "choices": [
+            {
+              "en": "All three go to the dealer.",
+              "zh": "三联都给荷官。"
+            },
+            {
+              "en": "One to the dealer, and two to security: one goes to the cage and one to the pit stand.",
+              "zh": "一联荷官，两联保安：出纳笼一联，场务台一联。"
+            },
+            {
+              "en": "One to the player.",
+              "zh": "一联给客人。"
+            },
+            {
+              "en": "They are thrown away after signing.",
+              "zh": "签完就扔掉。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "填筹（fill）是槽里筹码不够，保安把筹码送到台上；收筹（credit）是槽里筹码太多，要把筹码从台上拿走。填筹前先清台：请客人把注推回，不听就由荷官推。保安从荷官左侧上来，把单子给楼面看再放到台上。大面额离自己最近，拆开最近一摞证明后摞回。签字前核对桌号和每一行金额颜色，签了就要负责。黄色那联竖着对折投进去，筹码整摞放进槽。保安不能从台上拿东西，筹码没全部入槽前也不能走。收筹不常做，三联单：荷官一联，出纳笼一联，场务台一联，场务主管签缩写。",
+        "points": [
+          {
+            "t": 16,
+            "zh": "保安从荷官左侧上来，给单子。"
+          },
+          {
+            "t": 23,
+            "zh": "填筹时台上不能有注，请客人推回。"
+          },
+          {
+            "t": 49,
+            "zh": "这里要你签字，一定核对清楚。"
+          },
+          {
+            "t": 71,
+            "zh": "保安不能从台上拿任何东西。"
+          },
+          {
+            "t": 99,
+            "zh": "永远不从别人手里抓东西。"
+          },
+          {
+            "t": 149,
+            "zh": "核对桌号和每一行。"
+          },
+          {
+            "t": 199,
+            "zh": "满摞整摞入槽。"
+          },
+          {
+            "t": 209,
+            "zh": "筹码没全部入槽，保安不能走。"
+          },
+          {
+            "t": 314,
+            "zh": "收筹：筹码太多，从台上拿走。"
+          },
+          {
+            "t": 411,
+            "zh": "签了字就要负责。"
+          },
+          {
+            "t": 480,
+            "zh": "三联单：荷官、出纳笼、场务台。"
+          }
+        ],
+        "mistakes_zh": [
+          "台上还有注就开始填筹。",
+          "从客人或保安手里直接接东西。",
+          "没核对桌号和金额就签字。",
+          "让保安自己从台上拿筹码。",
+          "筹码还没全部入槽就让保安走。",
+          "把 credit 当成信用卡。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义未写 fill / credit 文书",
+          "text_zh": "讲义没有填筹和收筹的步骤和单据。清台、左侧上来、核对桌号和金额、签字、三联分发、保安不能从台上拿，这些都按这条课堂视频。现场以主管/学校为准。"
+        },
+        {
+          "source_zh": "讲义 General Policies，和 v04 的 no patty-cake 一致",
+          "text_zh": "不从别人手里接东西：客人给现金，请他放下再从台上拿。这和 v04 讲的禁止手接手传筹一致。"
+        },
+        {
+          "source_zh": "讲义 Breaking Down Cheques",
+          "text_zh": "黑筹 $100，满摞 20 张是 $2,000，所以一万黑筹是 5 满摞。绿筹 $25，满摞是 $500。讲师念单子时说的一万黑、两万五绿只是示范单据上的数。"
+        },
+        {
+          "source_zh": "培训桌毡，不是讲义，也不是已确认的 Turning Stone 实地规则",
+          "text_zh": "画面里的培训桌毡写着 BLACKJACK PAYS 3 TO 2、DRAW TO 16 AND SOFT 17 AND STAND ON HARD 17s、INSURANCE PAYS 2 TO 1，和讲义一致：H17、3:2、保险 2:1。这条口播没有讲补牌或赔率。现场以主管/学校为准。"
+        }
+      ],
+      "rule_ids": [
+        "policies",
+        "cheques",
+        "felt-h17"
+      ]
+    },
+    {
+      "id": "v20",
+      "game": "blackjack",
+      "module_id": "payouts",
+      "order": 11,
+      "title": "Cut four high, drop half",
+      "note": "切筹：只摞到四高，size in，对半放下，再摞起来。原话保留，和讲义橙筹“按 5、放下 1 张”的说法不同。",
+      "path": "blackjack/v20-cut-four-high-drop-half.mp4",
+      "duration": "0:10",
+      "duration_sec": 10.5,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自 faster-whisper medium，无 VAD，又带提示词重听一遍，两遍一致。字幕保留原话 four high、drop half，没有按讲义改写。画面里的筹码看起来和下一条 v21 一样是橙筹；讲义橙筹是按 5、加星手法是 1 and 1、size in、drop 1，和这条说的不一样，见规则页。",
+      "transcript_en": "You only go four high. So it's just the same thing. Stack it in, size in, drop half, stack it up, size in.",
+      "transcript_zh": "只摞到四高。所以还是一样的做法。摞上，size in，对半放下，再摞起来，size in。",
+      "cues": [
+        {
+          "t": 1.7,
+          "en": "You only go four high.",
+          "zh": "只摞到四高。",
+          "audio_id": "d-v20-four-high"
+        },
+        {
+          "t": 3.0,
+          "en": "So it's just the same thing.",
+          "zh": "所以还是一样的做法。"
+        },
+        {
+          "t": 4.7,
+          "en": "Stack it in, size in, drop half,",
+          "zh": "摞上，size in，对半放下，",
+          "audio_id": "d-v20-drop-half"
+        },
+        {
+          "t": 7.0,
+          "en": "stack it up, size in.",
+          "zh": "再摞起来，size in。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "four high",
+          "term_zh": "摞到四张高",
+          "heard_as": "you only go four high",
+          "audio_id": "d-v20-four-high"
+        },
+        {
+          "term_en": "size in",
+          "term_zh": "比着已有的一摞量出同样高度",
+          "heard_as": "size in",
+          "audio_id": "d-v20-drop-half"
+        },
+        {
+          "term_en": "drop half",
+          "term_zh": "对半放下",
+          "heard_as": "drop half",
+          "audio_id": "d-v20-drop-half"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "You only go four high.",
+          "zh": "只摞到四高。",
+          "audio_id": "d-v20-four-high"
+        },
+        {
+          "en": "Stack it in, size in, drop half, stack it up, size in.",
+          "zh": "摞上，size in，对半放下，再摞起来，size in。",
+          "audio_id": "d-v20-drop-half"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "How high did the instructor say you go?",
+          "q_zh": "讲师说摞到几高？",
+          "answer_en": "Four high.",
+          "answer_zh": "四高。",
+          "choices": [
+            {
+              "en": "Four high.",
+              "zh": "四高。"
+            },
+            {
+              "en": "Five high.",
+              "zh": "五高。"
+            },
+            {
+              "en": "Twenty high, a full stack.",
+              "zh": "二十高，满摞。"
+            },
+            {
+              "en": "Two high.",
+              "zh": "两高。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did he say after size in?",
+          "q_zh": "他说 size in 之后做什么？",
+          "answer_en": "Drop half, then stack it up.",
+          "answer_zh": "对半放下，再摞起来。",
+          "choices": [
+            {
+              "en": "Drop one.",
+              "zh": "放下一张。"
+            },
+            {
+              "en": "Drop half, then stack it up.",
+              "zh": "对半放下，再摞起来。"
+            },
+            {
+              "en": "Push it to the player.",
+              "zh": "推给客人。"
+            },
+            {
+              "en": "Call the floor.",
+              "zh": "叫楼面。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "十秒的切筹示范。讲师从槽里拿出一把筹码，在毡上切成矮摞：只摞到四高，摞上、size in、对半放下、再摞起来。这里保留他的原话。讲义里橙筹是按 5 拆、加星手法是 1 and 1、size in、drop 1（下一条 v21 示范的就是这个），和这条说的 four high、drop half 不一样。",
+        "points": [
+          {
+            "t": 1.7,
+            "zh": "只摞到四高。"
+          },
+          {
+            "t": 4.7,
+            "zh": "摞上，size in，对半放下。"
+          },
+          {
+            "t": 7.0,
+            "zh": "再摞起来，size in。"
+          }
+        ],
+        "mistakes_zh": [
+          "摞得比四高还高。",
+          "没有 size in 就放下。",
+          "把这条的 drop half 和讲义橙筹的 drop 1 混为一谈。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "和讲义不一致：Breaking Down Cheques 橙筹",
+          "text_zh": "讲义写橙筹（$1,000）按 5 拆，加星手法是 1 and 1、stack、size in、drop 1、stack。这条视频说的是 four high、drop half，和讲义不同。画面上的筹码看起来是橙色，但没有确认。这里只保留原话，不按讲义改。考试以讲义为准，现场以主管/学校为准。"
+        },
+        {
+          "source_zh": "培训桌毡，不是讲义，也不是已确认的 Turning Stone 实地规则",
+          "text_zh": "画面里的培训桌毡写着 BLACKJACK PAYS 3 TO 2、DRAW TO 16 AND SOFT 17 AND STAND ON HARD 17s、INSURANCE PAYS 2 TO 1，和讲义一致：H17、3:2、保险 2:1。这条口播没有讲补牌或赔率。现场以主管/学校为准。"
+        }
+      ],
+      "rule_ids": [
+        "cheques",
+        "rundown",
+        "felt-h17"
+      ]
+    },
+    {
+      "id": "v21",
+      "game": "blackjack",
+      "module_id": "payouts",
+      "order": 12,
+      "title": "Orange: 1 and 1, drop one",
+      "note": "橙筹拆法：1 对 1，size in，放下 1 张，摞到五高。和讲义加星手法一致。",
+      "path": "blackjack/v21-orange-1-and-1-drop-1.mp4",
+      "duration": "0:15",
+      "duration_sec": 15.2,
+      "transcript_status": "whisper",
+      "transcript_note": "原片 0:36，前 0:00–0:20 是和课无关的闲聊，这个文件从原片 0:20 剪起，课从开头就开始，所以不用再跳。逐字稿来自 faster-whisper medium，无 VAD。five hot 是听错，改为 five high。和讲义 Breaking Down Cheques 橙筹那一行的加星手法一致。",
+      "transcript_en": "So with orange chips, they're asking to break it down. One, size into the one, stack it up. Size into it, drop one, because one goes to five, five high. Stack it up.",
+      "transcript_zh": "橙筹要你拆开。先放一张，对着这一张 size in，摞上。再 size in，放下一张，因为一张对到五，摞到五高。再摞起来。",
+      "cues": [
+        {
+          "t": 0.6,
+          "en": "So with orange chips, they're asking to break it down.",
+          "zh": "橙筹要你拆开。",
+          "audio_id": "d-v21-orange"
+        },
+        {
+          "t": 4.2,
+          "en": "One, size into the one, stack it up.",
+          "zh": "先放一张，对着这一张 size in，摞上。",
+          "audio_id": "d-v21-one"
+        },
+        {
+          "t": 7.8,
+          "en": "Size into it, drop one, because one goes to five, five high.",
+          "zh": "再 size in，放下一张，因为一张对到五，摞到五高。",
+          "audio_id": "d-v21-drop-one"
+        },
+        {
+          "t": 11.6,
+          "en": "Stack it up.",
+          "zh": "再摞起来。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "orange",
+          "term_zh": "橙筹，讲义面值 $1,000，按 5 拆",
+          "heard_as": "orange chips",
+          "audio_id": "d-v21-orange"
+        },
+        {
+          "term_en": "size into the one",
+          "term_zh": "对着放下的那一张量高度",
+          "heard_as": "size into the one",
+          "audio_id": "d-v21-one"
+        },
+        {
+          "term_en": "drop one",
+          "term_zh": "放下一张",
+          "heard_as": "drop one",
+          "audio_id": "d-v21-drop-one"
+        },
+        {
+          "term_en": "five high",
+          "term_zh": "摞到五高",
+          "heard_as": "five hot（听错）",
+          "audio_id": "d-v21-drop-one"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "With orange chips, they're asking you to break it down.",
+          "zh": "橙筹要你拆开。",
+          "audio_id": "d-v21-orange"
+        },
+        {
+          "en": "One, size into the one, stack it up.",
+          "zh": "先放一张，对着这一张 size in，摞上。",
+          "audio_id": "d-v21-one"
+        },
+        {
+          "en": "Size into it, drop one, because one goes to five, five high.",
+          "zh": "再 size in，放下一张，因为一张对到五，摞到五高。",
+          "audio_id": "d-v21-drop-one"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "Which chips is the instructor breaking down?",
+          "q_zh": "讲师拆的是哪种筹码？",
+          "answer_en": "Orange chips.",
+          "answer_zh": "橙筹。",
+          "choices": [
+            {
+              "en": "Green chips.",
+              "zh": "绿筹。"
+            },
+            {
+              "en": "Orange chips.",
+              "zh": "橙筹。"
+            },
+            {
+              "en": "Pink chips.",
+              "zh": "粉筹。"
+            },
+            {
+              "en": "White chips.",
+              "zh": "白筹。"
+            }
+          ]
+        },
+        {
+          "q_en": "After he sizes in, how many does he drop?",
+          "q_zh": "size in 之后，他放下几张？",
+          "answer_en": "One.",
+          "answer_zh": "一张。",
+          "choices": [
+            {
+              "en": "Half the stack.",
+              "zh": "半摞。"
+            },
+            {
+              "en": "One.",
+              "zh": "一张。"
+            },
+            {
+              "en": "Four.",
+              "zh": "四张。"
+            },
+            {
+              "en": "None.",
+              "zh": "不放。"
+            }
+          ]
+        },
+        {
+          "q_en": "How high does each orange stack go?",
+          "q_zh": "每摞橙筹摞到几高？",
+          "answer_en": "Five high.",
+          "answer_zh": "五高。",
+          "choices": [
+            {
+              "en": "Four high.",
+              "zh": "四高。"
+            },
+            {
+              "en": "Five high.",
+              "zh": "五高。"
+            },
+            {
+              "en": "Three high.",
+              "zh": "三高。"
+            },
+            {
+              "en": "Twenty high.",
+              "zh": "二十高。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "橙筹（讲义面值 $1,000）怎么拆：先放一张，对着这一张 size in 摞上；再 size in，放下一张，因为一张对到五，摞到五高；再摞起来。画面上把一高摞橙筹切成四摞矮的。这正是讲义 Breaking Down Cheques 橙筹那一行的加星手法。和上一条 v20 说的 four high、drop half 不同。",
+        "points": [
+          {
+            "t": 0.6,
+            "zh": "橙筹要拆开。"
+          },
+          {
+            "t": 4.2,
+            "zh": "先一张，对着它 size in，摞上。"
+          },
+          {
+            "t": 7.8,
+            "zh": "再 size in，放下一张，摞到五高。"
+          }
+        ],
+        "mistakes_zh": [
+          "橙筹按 4 拆。讲义是按 5。",
+          "不放下那一张，直接整摞推出。",
+          "把 five high 听成 five hot。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义 Breaking Down Cheques，橙筹",
+          "text_zh": "和讲义一致：橙筹 $1,000，满摞 20 张是 $20,000，按 5 拆，加星手法是 1 and 1、stack、size in、drop 1、stack。"
+        },
+        {
+          "source_zh": "培训桌毡，不是讲义，也不是已确认的 Turning Stone 实地规则",
+          "text_zh": "画面里的培训桌毡写着 BLACKJACK PAYS 3 TO 2、DRAW TO 16 AND SOFT 17 AND STAND ON HARD 17s、INSURANCE PAYS 2 TO 1，和讲义一致：H17、3:2、保险 2:1。这条口播没有讲补牌或赔率。现场以主管/学校为准。"
+        }
+      ],
+      "rule_ids": [
+        "cheques",
+        "rundown",
+        "felt-h17"
+      ]
+    },
+    {
+      "id": "payouts-01",
+      "game": "blackjack",
+      "module_id": "payouts",
+      "order": 13,
       "title": "Scan, prove, pay in color",
       "note": "开局扫台面；向镜头证明分牌和加倍；按颜色整笔赔，不能分次赔。",
       "path": "blackjack/03-payouts-table-scan-and-color-pay.mp4",
@@ -7496,7 +8920,7 @@
       "id": "v17",
       "game": "blackjack",
       "module_id": "payouts",
-      "order": 11,
+      "order": 14,
       "title": "Size in vs total look back",
       "note": "同色赔付只需 size in；换色赔付必须先拆原注，再用 total look back 让镜头分清注和赔。",
       "path": "blackjack/v17-size-in-vs-total-look-back.mp4",
@@ -7897,7 +9321,7 @@
       "id": "v18",
       "game": "blackjack",
       "module_id": "payouts",
-      "order": 12,
+      "order": 15,
       "title": "Paying 3 to 2 on the table",
       "note": "现场按 3:2 赔付：单色 size in 再 drop half，多色或换色则 total；槽里两手不要交叉。",
       "path": "blackjack/v18-paying-3-2-on-the-table.mp4",
@@ -8347,7 +9771,7 @@
       "id": "v19",
       "game": "blackjack",
       "module_id": "payouts",
-      "order": 13,
+      "order": 16,
       "title": "Break the pay into what you know",
       "note": "按 3:2 把不会的金额拆成会的（如 $55=$50+$5）；切的是赔额，不要把本金算进去。",
       "path": "blackjack/v19-pay-3-2-break-into-known.mp4",
