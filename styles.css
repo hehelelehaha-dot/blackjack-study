@@ -590,3 +590,108 @@ html.pseudo-fs-on, html.pseudo-fs-on body { overflow: hidden; }
   max-height: none;
   object-fit: contain;
 }
+
+/* 九九心算 mini-game (bj-v17) */
+.times-page { padding-bottom: 12px; }
+.times-modes { display: flex; gap: 8px; }
+.times-modes .btn { flex: 1; }
+.times-modes .btn.on,
+.times-secs .btn.on {
+  background: var(--green);
+  color: var(--cream);
+  border-color: var(--green);
+}
+.times-mute { text-align: center; width: 100%; }
+.times-mute.is-muted { color: var(--danger); }
+.times-secs { flex-wrap: wrap; }
+.times-q {
+  font-family: var(--serif);
+  font-size: clamp(56px, 18vw, 92px);
+  font-weight: 600;
+  color: var(--green);
+  text-align: center;
+  line-height: 1;
+  margin: 8px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.times-ans {
+  font-family: var(--serif);
+  font-size: clamp(48px, 16vw, 80px);
+  color: var(--gold);
+  text-align: center;
+  line-height: 1;
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.times-rhyme {
+  text-align: center;
+  font-size: 22px;
+  color: var(--green);
+  margin: 8px 0 12px;
+}
+.times-count, .times-paused {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+.times-paused { color: var(--gold); font-weight: 600; }
+.times-tick {
+  text-align: center;
+  font-size: 42px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  min-height: 48px;
+  margin: 4px 0;
+}
+.times-meter {
+  height: 8px;
+  background: #ede6d6;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 8px 12px;
+}
+.times-meter-fill {
+  height: 8px;
+  background: var(--gold);
+  border-radius: 8px;
+  width: 0;
+}
+.times-start { min-height: 64px; font-size: 22px; }
+button.times-start { width: 100%; }
+.times-entry {
+  text-align: center;
+  font-size: 40px;
+  min-height: 52px;
+  margin: 0 0 8px;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+  font-family: var(--serif);
+}
+.times-feedback {
+  text-align: center;
+  font-size: 22px;
+  min-height: 52px;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.times-feedback.ok { color: var(--green); }
+.times-feedback.bad { color: var(--danger); }
+.times-best { color: var(--green); }
+.times-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 12px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.times-key {
+  min-height: 56px;
+  font-size: 24px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  touch-action: manipulation;
+}
+.times-key:active { background: var(--cream-2); }
