@@ -165,7 +165,7 @@
     box.innerHTML = `<p>这台设备没能播放这个视频（错误 ${code}：${esc(label)}${err && err.message ? " · " + esc(err.message) : ""}）。</p>
       <p class="small">先点：<button type="button" class="btn" data-force-update>强制更新（修复播放）</button></p>
       <p class="small">还不行：<a href="${esc(href)}" target="_blank" rel="noopener">直接打开视频文件</a>（用系统播放器播放），并截图这条提示。</p>
-      <p class="small muted">app ${esc(META.v || "")} · ${esc(swInfo)} · ${esc(video.id)} · ${esc(player.currentSrc || player.getAttribute("src") || "")}</p>`;
+      <p class="small muted">app ${esc(BUILD)} / 服务器 ${esc(META.v || "?")} · ${esc(swInfo)} · ${esc(video.id)} · ${esc(player.currentSrc || player.getAttribute("src") || "")}</p>`;
   }
 
   function captionHtml(cue, mode) {
@@ -949,7 +949,19 @@
       updateWatchUI(video);
       paintSubs(player.currentTime || 0, video);
     });
-    player.addEventListener("error", () => showPlayError(player, video));
+    let retried = false;
+    player.addEventListener("error", () => {
+      // One automatic retry with a never-seen URL, so no media or HTTP cache
+      // entry on the phone can be reused. Only then show the error card.
+      if (!retried) {
+        retried = true;
+        const fresh = srcOf(video) + "?r=" + Date.now();
+        player.src = fresh;
+        player.load();
+        return;
+      }
+      showPlayError(player, video);
+    });
     player.addEventListener("webkitendfullscreen", () => {
       paintSubs(player.currentTime || 0, video);
     });
@@ -1786,7 +1798,7 @@
   async function init() {
     const files = ["videos", "curriculum", "rules", "english", "drills", "audio-lines"];
     const parts = await Promise.all(files.map(async (name) => {
-      const res = await fetch("./data/" + name + ".json");
+      const res = await fetch("./data/" + name + ".json", { cache: "no-cache" });
       if (!res.ok) throw new Error(name);
       return res.json();
     }));
@@ -1799,19 +1811,19 @@
     };
     parts[5].forEach((line) => { audioById[line.id] = line; });
     try {
-      const yt = await fetch("./data/youtube.json");
+      const yt = await fetch("./data/youtube.json", { cache: "no-cache" });
       DB.youtube = yt.ok ? await yt.json() : { picks: [], playlists: [] };
     } catch (err) {
       DB.youtube = { picks: [], playlists: [] };
     }
     try {
-      const res = await fetch("./data/youtube-cues.json");
+      const res = await fetch("./data/youtube-cues.json", { cache: "no-cache" });
       DB.ytCues = res.ok ? await res.json() : { videos: {} };
     } catch (err) {
       DB.ytCues = { videos: {} };
     }
     try {
-      const res = await fetch("./audio/index.json");
+      const res = await fetch("./audio/index.json", { cache: "no-cache" });
       if (res.ok) {
         const index = await res.json();
         audioIds = new Set(index.ids || []);
@@ -1838,6 +1850,10 @@
     await bootUpdate();
   }
 
+  // The version this app.js was built as. If meta.json on the server says
+  // something newer, this code came from a stale cache: reset and reload.
+  const BUILD = "bj-v16";
+  document.documentElement.dataset.build = BUILD;
   let META = {};
   let REG = null;
   let regP = null;
@@ -1917,8 +1933,8 @@
   async function checkUpdate(manual) {
     try {
       const next = await (await fetch("meta.json?t=" + Date.now(), { cache: "no-store" })).json();
-      const newer = !!(next.v && META.v && next.v !== META.v);
-      if (REG && (manual || newer)) {
+      const newer = verNum(next.v) > verNum(BUILD) || !!(next.v && META.v && next.v !== META.v);
+      if (REG) {
         try { await REG.update(); } catch (err) { /* offline */ }
       }
       if (newer) {
@@ -1937,6 +1953,10 @@
   // removed: other apps on the same github.io origin keep theirs.
   async function forceUpdate() {
     if (!confirm("强制更新：清掉这个 app 的全部缓存和后台程序，再重新打开。学习记录不会删。")) return;
+    await hardReset();
+  }
+
+  async function hardReset() {
     toast("正在强制更新…");
     saveResume();
     save();
@@ -1949,15 +1969,47 @@
       const keys = await caches.keys();
       await Promise.all(keys.filter((key) => key.startsWith("bj-")).map((key) => caches.delete(key)));
     } catch (err) { /* cache API missing */ }
+    // Also refresh the browser's own HTTP cache (GitHub Pages allows 10 min),
+    // so the reload cannot pick up an old app.js or data file from there.
+    try {
+      await Promise.all(["./", "./index.html", "./app.js", "./styles.css", "./sw.js", "./meta.json", "./data/videos.json", "./data/youtube.json"]
+        .map((url) => fetch(url, { cache: "reload" }).catch(() => null)));
+    } catch (err) { /* offline */ }
     try { sessionStorage.setItem("bj_updated", "1"); } catch (err) { /* private mode */ }
-    location.replace(location.pathname + "?reset=" + Date.now() + (location.hash || ""));
+    location.replace(location.pathname + "?fresh=" + Date.now() + (location.hash && location.hash !== "#/reset" ? location.hash : ""));
+  }
+
+  function verNum(v) {
+    const m = /bj-v(\d+)/.exec(String(v || ""));
+    return m ? Number(m[1]) : 0;
+  }
+
+  // Reset without reaching 设置: open the app with ?reset=1 or #/reset.
+  function wantsReset() {
+    try {
+      if (new URLSearchParams(location.search).has("reset")) return true;
+    } catch (err) { /* old browser */ }
+    return location.hash === "#/reset";
+  }
+
+  // Stale code guard: the server says a newer version than this app.js.
+  // Reset at most once per server version so it can never loop.
+  function staleShell() {
+    const server = verNum(META.v);
+    if (!server || server <= verNum(BUILD)) return false;
+    const key = "bj_autoreset";
+    try {
+      if (localStorage.getItem(key) === META.v) return false;
+      localStorage.setItem(key, META.v);
+    } catch (err) { return false; }
+    return true;
   }
 
   function startSW() {
     if (!("serviceWorker" in navigator)) return Promise.resolve(null);
     if (REG) return Promise.resolve(REG);
     if (!regP) {
-      regP = navigator.serviceWorker.register("sw.js?v=" + encodeURIComponent(META.v || "0"), { updateViaCache: "none" })
+      regP = navigator.serviceWorker.register("sw.js?v=" + encodeURIComponent(BUILD), { updateViaCache: "none" })
         .then((reg) => { REG = reg; reg.update().catch(() => {}); return reg; })
         .catch(() => { regP = null; return null; });
     }
@@ -1968,6 +2020,10 @@
     try {
       META = await (await fetch("meta.json?t=" + Date.now(), { cache: "no-store" })).json();
     } catch (err) { META = {}; }
+    if (wantsReset() || staleShell()) {
+      await hardReset();
+      return;
+    }
     const last = localStorage.getItem("bj_v");
     let marked = false;
     try { marked = !!sessionStorage.getItem("bj_updated"); sessionStorage.removeItem("bj_updated"); } catch (err) { /* private mode */ }
