@@ -100,8 +100,10 @@
     return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
   }
 
+  // One absolute URL, used both by the in-app player and by the
+  // "直接打开视频文件" link, so the two can never differ.
   function srcOf(video) {
-    return "./videos/" + video.path;
+    return new URL("./videos/" + video.path, document.baseURI).href;
   }
 
   function subsMode() {
@@ -132,53 +134,6 @@
     return `<button type="button" data-subs="${mode}" aria-pressed="${on ? "true" : "false"}" class="${on ? "on" : ""}">${label}</button>`;
   }
 
-  function vttStamp(sec) {
-    const ms = Math.max(0, Math.round((Number(sec) || 0) * 1000));
-    const h = Math.floor(ms / 3600000);
-    const m = Math.floor((ms % 3600000) / 60000);
-    const s = Math.floor((ms % 60000) / 1000);
-    const milli = ms % 1000;
-    return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + "." + String(milli).padStart(3, "0");
-  }
-
-  function vttEscape(text) {
-    return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  }
-
-  function buildVtt(video, mode) {
-    const cues = video.cues || [];
-    const limit = Number(video.duration_sec) || 0;
-    const body = [
-      "WEBVTT",
-      "",
-      "STYLE",
-      "::cue { background: transparent; background-color: transparent; color: #fff; text-shadow: 0 1px 2px #000, 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000; font-size: 16px; }",
-      ""
-    ];
-    cues.forEach((cue, index) => {
-      const start = Number(cue.t) || 0;
-      let end = cues[index + 1] ? Number(cues[index + 1].t) : (limit || start + 4);
-      if (limit && end > limit) end = limit;
-      if (!(end > start)) end = start + 0.4;
-      if (cues[index + 1] && end - start > 0.12) end -= 0.05;
-      const lines = [];
-      if (cue.en) lines.push(vttEscape(cue.en));
-      if (mode === "both" && cue.zh) lines.push(vttEscape(cue.zh));
-      if (!lines.length) return;
-      body.push(String(index + 1));
-      body.push(vttStamp(start) + " --> " + vttStamp(end) + " line:-1 align:center size:92%");
-      body.push(lines.join("\n"));
-      body.push("");
-    });
-    return body.join("\n");
-  }
-
-  let subsUrls = [];
-
-  function revokeSubs() {
-    subsUrls.forEach((url) => URL.revokeObjectURL(url));
-    subsUrls = [];
-  }
 
   function fullscreenElement() {
     return document.fullscreenElement || document.webkitFullscreenElement || null;
@@ -194,24 +149,6 @@
     return fullscreenElement() === wrap || wrap.classList.contains("pseudo-fs");
   }
 
-  function nativeVideoFullscreen(player) {
-    if (!player) return false;
-    if (player.webkitDisplayingFullscreen) return true;
-    return fullscreenElement() === player;
-  }
-
-  function applyCaptionTracks(player, force) {
-    if (!player) return;
-    const mode = subsMode();
-    const native = force === true || (force !== false && nativeVideoFullscreen(player));
-    const show = mode !== "off" && native && !wrapFullscreen();
-    const want = mode === "en" ? "en" : "both";
-    player.querySelectorAll("track[data-subs]").forEach((el) => {
-      if (!el.track) return;
-      el.track.mode = show && el.dataset.subs === want ? "showing" : "hidden";
-    });
-  }
-
   // If the phone refuses a video, say what it reported and offer the raw
   // file, so we can tell "this file" apart from "this app / this phone".
   function showPlayError(player, video) {
@@ -221,29 +158,14 @@
     const names = { 1: "中止 ABORTED", 2: "网络 NETWORK", 3: "解码 DECODE", 4: "格式/地址不支持 SRC_NOT_SUPPORTED" };
     const code = err && err.code ? err.code : 0;
     const label = names[code] || "未知";
-    const href = new URL(srcOf(video), location.href).href;
+    const href = srcOf(video);
+    const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    const swInfo = sw ? "SW " + (new URL(sw.scriptURL).search || sw.scriptURL.split("/").pop()) : "SW 无";
     box.hidden = false;
     box.innerHTML = `<p>这台设备没能播放这个视频（错误 ${code}：${esc(label)}${err && err.message ? " · " + esc(err.message) : ""}）。</p>
-      <p class="small">先试：<a href="${esc(href)}" target="_blank" rel="noopener">直接打开视频文件</a>（用系统播放器播放）。如果直接打开能播，回到「设置」点「强制更新」再试；如果直接打开也不能播，请截图这条提示。</p>
-      <p class="small muted">app ${esc(META.v || "")} · ${esc(video.id)}</p>`;
-  }
-
-  function mountCaptionTracks(player, video) {
-    revokeSubs();
-    ["both", "en"].forEach((mode) => {
-      const blob = new Blob([buildVtt(video, mode)], { type: "text/vtt" });
-      const url = URL.createObjectURL(blob);
-      subsUrls.push(url);
-      const track = document.createElement("track");
-      track.kind = "subtitles";
-      track.srclang = mode === "en" ? "en" : "zh";
-      track.label = mode === "en" ? "English" : "中英双语";
-      track.dataset.subs = mode;
-      track.src = url;
-      track.addEventListener("load", () => applyCaptionTracks(player));
-      player.appendChild(track);
-      if (track.track) track.track.mode = "hidden";
-    });
+      <p class="small">先点：<button type="button" class="btn" data-force-update>强制更新（修复播放）</button></p>
+      <p class="small">还不行：<a href="${esc(href)}" target="_blank" rel="noopener">直接打开视频文件</a>（用系统播放器播放），并截图这条提示。</p>
+      <p class="small muted">app ${esc(META.v || "")} · ${esc(swInfo)} · ${esc(video.id)} · ${esc(player.currentSrc || player.getAttribute("src") || "")}</p>`;
   }
 
   function captionHtml(cue, mode) {
@@ -288,7 +210,6 @@
     }
     const player = document.getElementById("player");
     if (!player) return;
-    applyCaptionTracks(player);
     const route = parseRoute();
     if (route.name === "video") {
       const video = videoById(route.id);
@@ -300,6 +221,12 @@
     const wrap = document.getElementById("player-wrap");
     const player = document.getElementById("player");
     if (!wrap || !player) return;
+    if (wrap.classList.contains("pseudo-fs")) {
+      wrap.classList.remove("pseudo-fs");
+      document.documentElement.classList.remove("pseudo-fs-on");
+      syncFullscreen();
+      return;
+    }
     if (fullscreenElement()) {
       const exit = document.exitFullscreen || document.webkitExitFullscreen;
       if (exit) {
@@ -312,14 +239,13 @@
       try {
         await req.call(wrap);
         return;
-      } catch (err) { /* iPhone may only fullscreen the video element */ }
+      } catch (err) { /* iPhone cannot fullscreen a div */ }
     }
-    if (typeof player.webkitEnterFullscreen === "function") {
-      applyCaptionTracks(player, true);
-      player.webkitEnterFullscreen();
-      return;
-    }
-    toast("这台浏览器不能全屏");
+    // iPhone: fill the screen with CSS and keep playing inline, so our own
+    // subtitles stay on top (native video fullscreen would hide them).
+    wrap.classList.add("pseudo-fs");
+    document.documentElement.classList.add("pseudo-fs-on");
+    syncFullscreen();
   }
 
   function markSubsButtons() {
@@ -416,7 +342,7 @@
       return;
     }
     stopYt();
-    revokeSubs();
+    document.documentElement.classList.remove("pseudo-fs-on");
     mountedVideo = route.name === "video" ? route.id : null;
     if (route.name !== "quiz") quizRun = null;
     if (route.name !== "drill") session = null;
@@ -1024,12 +950,9 @@
       paintSubs(player.currentTime || 0, video);
     });
     player.addEventListener("error", () => showPlayError(player, video));
-    player.addEventListener("webkitbeginfullscreen", () => applyCaptionTracks(player, true));
     player.addEventListener("webkitendfullscreen", () => {
-      applyCaptionTracks(player, false);
       paintSubs(player.currentTime || 0, video);
     });
-    mountCaptionTracks(player, video);
     paintSubs(player.currentTime || 0, video);
     markSubsButtons();
     document.querySelectorAll(".subs-toggle [data-subs]").forEach((button) => {
@@ -1038,7 +961,6 @@
         save();
         markSubsButtons();
         paintSubs(player.currentTime || 0, video);
-        applyCaptionTracks(player);
       });
     });
     const fsBtn = document.getElementById("fs-btn");
@@ -1471,6 +1393,13 @@
     const passed = DB.videos.videos.filter((video) => vstat(video.id).passed).length;
     return `<div data-screen="settings">${bar("设置", "#/")}
       <div class="page">
+        <div class="card" data-update-card>
+          <h2>更新 / 修复</h2>
+          <p class="small">打开或回到这个页面时会自己检查。正在看视频、做听懂题或练习时不会打断。</p>
+          <p class="small">视频放不了、页面不对劲：点「强制更新（修复播放）」。会清掉这个 app 的缓存和后台程序再重新打开，学习记录不会删。</p>
+          <button type="button" class="btn" id="check-update">检查更新</button>
+          <button type="button" class="btn primary" id="force-update">强制更新（修复播放）</button>
+        </div>
         <div class="card" data-privacy-notice="settings">
           <h2>学习记录</h2>
           <p>学习记录只保存在本机，清除浏览器数据会一起清掉。</p>
@@ -1480,12 +1409,6 @@
           <label class="btn file-btn">导入学习记录
             <input id="import-file" type="file" accept="application/json,.json">
           </label>
-        </div>
-        <div class="card">
-          <h2>更新</h2>
-          <p class="small">打开或回到这个页面时会自己检查。正在看视频、做听懂题或练习时不会打断。</p>
-          <button type="button" class="btn" id="check-update">检查更新</button>
-          <button type="button" class="btn" id="force-update">强制更新</button>
         </div>
         <div class="card">
           <h2>朗读</h2>
@@ -1794,6 +1717,10 @@
       speak(speakEl.dataset.speak, host);
       return;
     }
+    if (event.target.closest("[data-force-update]")) {
+      forceUpdate();
+      return;
+    }
     const ytSeek = event.target.closest("[data-yt-seek]");
     if (ytSeek) {
       const time = Number(ytSeek.dataset.ytSeek);
@@ -2004,20 +1931,26 @@
     }
   }
 
+  // Full reset of this app's code and caches. Study records live in
+  // localStorage and are never touched here. Only this app's own caches
+  // (all named "bj-…") and service workers under this app's folder are
+  // removed: other apps on the same github.io origin keep theirs.
   async function forceUpdate() {
-    if (!confirm("强制更新？会清掉页面缓存后重新打开。视频缓存和学习记录还在。")) return;
+    if (!confirm("强制更新：清掉这个 app 的全部缓存和后台程序，再重新打开。学习记录不会删。")) return;
     toast("正在强制更新…");
     saveResume();
+    save();
+    const scope = new URL("./", location.href).href;
     try {
       const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map((reg) => reg.unregister()));
-    } catch (err) { /* already gone */ }
+      await Promise.all(regs.filter((reg) => reg.scope.startsWith(scope)).map((reg) => reg.unregister()));
+    } catch (err) { /* no service worker API */ }
     try {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((key) => key.startsWith("bj-shell-")).map((key) => caches.delete(key)));
+      await Promise.all(keys.filter((key) => key.startsWith("bj-")).map((key) => caches.delete(key)));
     } catch (err) { /* cache API missing */ }
     try { sessionStorage.setItem("bj_updated", "1"); } catch (err) { /* private mode */ }
-    location.replace(location.pathname + "?u=" + Date.now() + (location.hash || ""));
+    location.replace(location.pathname + "?reset=" + Date.now() + (location.hash || ""));
   }
 
   function startSW() {
