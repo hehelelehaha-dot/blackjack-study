@@ -665,7 +665,7 @@
         <h2 lang="en">${esc(pick.title)}</h2>
         <p class="small muted">${esc(pick.channel)} · ${esc(pick.duration)} · ${level}</p>
         <p>${esc(pick.note_zh)}</p>
-        ${pick.start ? `<p class="small">这条从 ${fmt(pick.start)} 开始播。前面是另一种发牌，先看鞋台这一段。</p>` : ""}
+        ${pick.start ? `<p class="small">这条从 ${fmt(pick.start)} 开始播。${esc(pick.start_note_zh || "")}</p>` : ""}
         <button type="button" class="btn" data-yt-toggle="${esc(pick.video_id)}">${watched ? "取消已看" : "标为已看"}</button>
         <a class="btn" href="${esc(pick.url)}" target="_blank" rel="noopener noreferrer">在 YouTube 打开</a>
       </div>
