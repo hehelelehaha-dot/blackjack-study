@@ -20,7 +20,7 @@ audio/
   index.json           已生成的 id 和有时间戳的 id
   <id>.mp3             Fish Audio 预生成朗读
   <id>.json            逐词时间戳 {words:[{w,start,end}]}
-videos/blackjack/      压缩后的课堂视频
+videos/school/      压缩后的课堂视频
 scripts/
   compress_video.sh    压缩（或按分钟切开）一条视频
   gen_audio.py         按 audio-lines.json 生成 mp3 和时间戳
@@ -48,7 +48,7 @@ scripts/
   "order": 1,
   "title": "Announce Shuffle",
   "note": "洗牌前必须大声向楼面喊 Shuffle，不是在请示许可。",
-  "path": "blackjack/01-announce-shuffle.mp4",
+  "path": "school/01-announce-shuffle.mp4",
   "duration": "1:26",
   "duration_sec": 86.5,
   "transcript_status": "whisper",
@@ -96,7 +96,7 @@ scripts/
 1. 用脚本压缩，不要把原始大文件推进仓库：
 
    ```bash
-   scripts/compress_video.sh raw.mov videos/blackjack/04-your-slug.mp4
+   scripts/compress_video.sh raw.mov videos/school/04-your-slug.mp4
    ```
 
    编码目标：
@@ -109,12 +109,12 @@ scripts/
    - 长视频请切开。按现在的码率，大约 6 分钟比较容易落在 50 MB 附近，10 分钟会靠近 90 MB：
 
      ```bash
-     scripts/compress_video.sh raw.mov videos/blackjack/04-your-slug.mp4 --split-minutes 6
+     scripts/compress_video.sh raw.mov videos/school/04-your-slug.mp4 --split-minutes 6
      ```
 
      切开后会得到 `04-your-slug-part01.mp4` 等，每一段在 `videos.json` 里单独占一条，`order` 按课堂顺序排。
 
-2. 把文件放到 `videos/blackjack/`，文件名与 `path` 一致。
+2. 把文件放到 `videos/school/`，文件名与 `path` 一致。
 3. 在 `data/videos.json` 里加一条，填好转写、cues、听懂题、overview。`duration` / `duration_sec` 用 `ffprobe` 核对。
 4. 逐字稿写进 `data/videos.json`。规则以 `handouts/Blackjack_Training_Exact.pdf` 为准。和视频冲突时在 `transcript_note` 和 `rules[].source_zh` 里写清楚。
 5. 如果有新的要朗读的句子，先加进 `data/audio-lines.json`，再跑 `scripts/gen_audio.py`。

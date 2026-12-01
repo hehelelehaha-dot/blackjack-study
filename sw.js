@@ -6,7 +6,7 @@
    Small media (audio, captions, the PDF) requested without Range are kept
    in the media cache for offline use. Study records are never sent.
    YouTube stays on youtube-nocookie and is not cached. */
-const V = "bj-v15";
+const V = "bj-v16";
 const SHELL = "bj-shell-" + V;
 const MEDIA = "bj-media";
 
