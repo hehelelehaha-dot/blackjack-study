@@ -109,12 +109,21 @@
     return mode === "en" || mode === "off" ? mode : "both";
   }
 
+  // YouTube supplements can go quiet for 30s+; a cue stays up at most
+  // ~8s there (longer only for very long sentences). School videos keep
+  // their cue until the next one, because their cues summarise long talk.
+  const CUE_CAP = 8;
+
   function cueAt(video, time) {
     const cues = video.cues || [];
     let current = null;
     cues.forEach((cue) => {
       if (Number(cue.t) <= time + 0.05) current = cue;
     });
+    if (current && video.capCues) {
+      const cap = Math.max(CUE_CAP, String(current.en || "").length / 14);
+      if (time - Number(current.t) > cap) return null;
+    }
     return current;
   }
 
@@ -175,9 +184,14 @@
     return document.fullscreenElement || document.webkitFullscreenElement || null;
   }
 
+  function activeWrap() {
+    return document.getElementById("player-wrap") || document.getElementById("yt-wrap");
+  }
+
   function wrapFullscreen() {
-    const wrap = document.getElementById("player-wrap");
-    return !!(wrap && fullscreenElement() === wrap);
+    const wrap = activeWrap();
+    if (!wrap) return false;
+    return fullscreenElement() === wrap || wrap.classList.contains("pseudo-fs");
   }
 
   function nativeVideoFullscreen(player) {
@@ -196,6 +210,22 @@
       if (!el.track) return;
       el.track.mode = show && el.dataset.subs === want ? "showing" : "hidden";
     });
+  }
+
+  // If the phone refuses a video, say what it reported and offer the raw
+  // file, so we can tell "this file" apart from "this app / this phone".
+  function showPlayError(player, video) {
+    const box = document.getElementById("play-err");
+    if (!box) return;
+    const err = player.error;
+    const names = { 1: "中止 ABORTED", 2: "网络 NETWORK", 3: "解码 DECODE", 4: "格式/地址不支持 SRC_NOT_SUPPORTED" };
+    const code = err && err.code ? err.code : 0;
+    const label = names[code] || "未知";
+    const href = new URL(srcOf(video), location.href).href;
+    box.hidden = false;
+    box.innerHTML = `<p>这台设备没能播放这个视频（错误 ${code}：${esc(label)}${err && err.message ? " · " + esc(err.message) : ""}）。</p>
+      <p class="small">先试：<a href="${esc(href)}" target="_blank" rel="noopener">直接打开视频文件</a>（用系统播放器播放）。如果直接打开能播，回到「设置」点「强制更新」再试；如果直接打开也不能播，请截图这条提示。</p>
+      <p class="small muted">app ${esc(META.v || "")} · ${esc(video.id)}</p>`;
   }
 
   function mountCaptionTracks(player, video) {
@@ -252,6 +282,10 @@
   }
 
   function syncFullscreen() {
+    if (document.getElementById("yt-wrap")) {
+      paintYtSubs();
+      return;
+    }
     const player = document.getElementById("player");
     if (!player) return;
     applyCaptionTracks(player);
@@ -617,6 +651,7 @@
           <button type="button" id="loop-btn">单句循环</button>
           <button type="button" id="fs-btn">全屏</button>
         </div>
+        <div id="play-err" class="callout" data-play-err hidden></div>
       </div>
       <div class="vtitle">
         <h2 lang="en">${esc(video.title)}</h2>
@@ -649,9 +684,34 @@
     const pick = ((DB.youtube && DB.youtube.picks) || []).find((item) => item.video_id === id);
     if (!pick) return missing("没有这条补充课");
     const online = navigator.onLine;
+    const subs = ytSubsFor(pick.video_id);
+    const hasSubs = !!(subs && subs.cues.length);
     const player = online
-      ? `<div class="yt-frame"><div id="yt-mount"></div></div>`
+      ? `<div class="stage">
+        <div class="player-wrap yt-wrap" id="yt-wrap">
+          <div class="yt-frame"><div id="yt-mount"></div></div>
+          <div id="fs-subs" class="fs-subs" hidden></div>
+          <button type="button" id="fs-exit" class="fs-exit">退出全屏</button>
+        </div>
+        ${hasSubs ? `<div id="subs" class="subs" aria-live="polite"></div>
+        <div class="subs-toggle" role="group" aria-label="字幕">
+          ${subsButton("both", "中英双语")}
+          ${subsButton("en", "纯英文")}
+          ${subsButton("off", "关")}
+        </div>` : ""}
+        <div class="transport">
+          <button type="button" id="yt-fs-btn">全屏</button>
+        </div>
+      </div>`
       : `<div class="card" data-offline="youtube"><p>需要联网才能播放这条补充课。</p><p lang="en">needs internet</p></div>`;
+    const subsNote = hasSubs
+      ? "播放器下面是我们自己的中英双语字幕，和学校视频用同一个开关（中英双语 / 纯英文 / 关）。要看字幕全屏，请点这里的「全屏」。"
+      : "这条还没有我们自己的字幕。可在 YouTube 播放器里打开英文字幕。";
+    const cueList = hasSubs
+      ? `<h2 class="sec">字幕</h2>
+        ${subs.note_zh ? `<p class="small muted">${esc(subs.note_zh)}</p>` : ""}
+        <div id="yt-cues">${subs.cues.map((cue, index) => `<button type="button" class="cue" data-yt-seek="${Number(cue.t)}" data-cue="${index}"><time>${fmt(cue.t)}</time><span class="en" lang="en">${esc(cue.en)}</span><span class="zh">${esc(cue.zh)}</span></button>`).join("")}</div>`
+      : "";
     const watched = ytWatched(pick.video_id);
     const level = pick.english_difficulty === "easy" ? "英语 easy" : "英语 medium";
     const notice = ytNotice(pick);
@@ -661,13 +721,14 @@
       ${player}
       <div class="page">
         <p class="muted">补充课 · 不计入过关</p>
-        <p class="small" data-yt-subs>中英双语字幕只在学校视频上。补充课请开英文字幕；YouTube 自己的设置里可以自动翻译。</p>
+        <p class="small" data-yt-subs>${subsNote}</p>
         <h2 lang="en">${esc(pick.title)}</h2>
         <p class="small muted">${esc(pick.channel)} · ${esc(pick.duration)} · ${level}</p>
         <p>${esc(pick.note_zh)}</p>
         ${pick.start ? `<p class="small">这条从 ${fmt(pick.start)} 开始播。${esc(pick.start_note_zh || "")}</p>` : ""}
         <button type="button" class="btn" data-yt-toggle="${esc(pick.video_id)}">${watched ? "取消已看" : "标为已看"}</button>
         <a class="btn" href="${esc(pick.url)}" target="_blank" rel="noopener noreferrer">在 YouTube 打开</a>
+        ${cueList}
       </div>
     </div>`;
   }
@@ -675,8 +736,91 @@
   let ytPlayer = null;
   let ytTimer = null;
   let ytApiPromise = null;
+  let ytSubsTimer = null;
+  let ytSubs = null;
+  let ytLastTime = 0;
+
+  function ytSubsFor(id) {
+    const entry = DB.ytCues && DB.ytCues.videos && DB.ytCues.videos[id];
+    if (!entry || !Array.isArray(entry.cues)) return null;
+    return { cues: entry.cues, note_zh: entry.note_zh || "", capCues: true };
+  }
+
+  function ytTime() {
+    if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+      try {
+        const time = Number(ytPlayer.getCurrentTime());
+        if (Number.isFinite(time)) ytLastTime = time;
+      } catch (err) { /* player not ready */ }
+    }
+    return ytLastTime;
+  }
+
+  function paintYtSubs() {
+    if (!ytSubs) {
+      paintFs(0, { cues: [] });
+      return;
+    }
+    const time = ytTime();
+    paintSubs(time, ytSubs);
+    highlightCue(time, ytSubs);
+  }
+
+  function clearYtSubs() {
+    if (ytSubsTimer) clearInterval(ytSubsTimer);
+    ytSubsTimer = null;
+  }
+
+  function armYtSubs() {
+    if (!ytSubs || ytSubsTimer) return;
+    ytSubsTimer = setInterval(() => {
+      if (!document.getElementById("yt-wrap")) {
+        clearYtSubs();
+        return;
+      }
+      paintYtSubs();
+    }, 250);
+  }
+
+  function exitPseudoFs() {
+    const wrap = document.getElementById("yt-wrap");
+    if (wrap) wrap.classList.remove("pseudo-fs");
+    document.documentElement.classList.remove("pseudo-fs-on");
+  }
+
+  async function toggleYtFullscreen() {
+    const wrap = document.getElementById("yt-wrap");
+    if (!wrap) return;
+    if (wrap.classList.contains("pseudo-fs")) {
+      exitPseudoFs();
+      paintYtSubs();
+      return;
+    }
+    if (fullscreenElement()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        try { await exit.call(document); } catch (err) { /* already leaving */ }
+      }
+      return;
+    }
+    const req = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    if (req) {
+      try {
+        await req.call(wrap);
+        return;
+      } catch (err) { /* iPhone cannot fullscreen a div */ }
+    }
+    // iPhone: fill the screen with CSS so our subtitles stay on top.
+    wrap.classList.add("pseudo-fs");
+    document.documentElement.classList.add("pseudo-fs-on");
+    paintYtSubs();
+  }
 
   function stopYt() {
+    clearYtSubs();
+    ytSubs = null;
+    ytLastTime = 0;
+    exitPseudoFs();
     if (ytTimer) clearInterval(ytTimer);
     ytTimer = null;
     if (ytPlayer && ytPlayer.destroy) {
@@ -717,8 +861,28 @@
     }, 400);
   }
 
+  function bindYt(pick) {
+    ytSubs = ytSubsFor(pick.video_id);
+    ytLastTime = Number(pick.start) || 0;
+    markSubsButtons();
+    document.querySelectorAll(".subs-toggle [data-subs]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.ui.subs = button.dataset.subs;
+        save();
+        markSubsButtons();
+        paintYtSubs();
+      });
+    });
+    const fsBtn = document.getElementById("yt-fs-btn");
+    if (fsBtn) fsBtn.addEventListener("click", () => { toggleYtFullscreen(); });
+    const fsExit = document.getElementById("fs-exit");
+    if (fsExit) fsExit.addEventListener("click", () => { toggleYtFullscreen(); });
+    paintYtSubs();
+  }
+
   function mountYt(pick) {
     if (!navigator.onLine || !document.getElementById("yt-mount")) return;
+    bindYt(pick);
     const ranges = Array.isArray(pick.skip) ? pick.skip : [];
     loadYtApi().then(() => {
       if (!document.getElementById("yt-mount")) return;
@@ -730,14 +894,27 @@
         playerVars: {
           playsinline: 1,
           rel: 0,
-          cc_load_policy: 1,
-          cc_lang_pref: "en",
+          fs: 0,
           start: pick.start || 0,
           origin: location.origin
         },
         events: {
-          onReady: () => armSkip(ranges),
-          onStateChange: () => armSkip(ranges)
+          onReady: () => {
+            armSkip(ranges);
+            armYtSubs();
+            paintYtSubs();
+          },
+          onStateChange: (event) => {
+            armSkip(ranges);
+            const S = window.YT && window.YT.PlayerState;
+            if (S && event && event.data === S.ENDED) {
+              clearYtSubs();
+              paintSubs(Infinity, { cues: [] });
+              return;
+            }
+            armYtSubs();
+            paintYtSubs();
+          }
         }
       });
     }).catch(() => {
@@ -745,6 +922,13 @@
       if (!mount) return;
       const start = pick.start ? "&start=" + Number(pick.start) : "";
       mount.outerHTML = `<iframe title="${esc(pick.title)}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(pick.video_id)}?playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=en${start}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      // Without the API we cannot read the time, so our subtitles cannot follow.
+      clearYtSubs();
+      ytSubs = null;
+      const box = document.getElementById("subs");
+      if (box) { box.hidden = true; box.innerHTML = ""; }
+      const note = document.querySelector("[data-yt-subs]");
+      if (note) note.textContent = "YouTube 播放接口没加载上，我们的字幕暂时跟不上；已打开 YouTube 自带英文字幕。";
     });
   }
 
@@ -839,6 +1023,7 @@
       updateWatchUI(video);
       paintSubs(player.currentTime || 0, video);
     });
+    player.addEventListener("error", () => showPlayError(player, video));
     player.addEventListener("webkitbeginfullscreen", () => applyCaptionTracks(player, true));
     player.addEventListener("webkitendfullscreen", () => {
       applyCaptionTracks(player, false);
@@ -1609,6 +1794,20 @@
       speak(speakEl.dataset.speak, host);
       return;
     }
+    const ytSeek = event.target.closest("[data-yt-seek]");
+    if (ytSeek) {
+      const time = Number(ytSeek.dataset.ytSeek);
+      if (ytPlayer && typeof ytPlayer.seekTo === "function") {
+        try {
+          ytPlayer.seekTo(time, true);
+          ytLastTime = time;
+          paintYtSubs();
+          const wrap = document.getElementById("yt-wrap");
+          if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ block: "start", behavior: "smooth" });
+        } catch (err) { /* player not ready yet */ }
+      }
+      return;
+    }
     const seek = event.target.closest("[data-seek]");
     if (seek && document.getElementById("player")) {
       const player = document.getElementById("player");
@@ -1679,6 +1878,12 @@
       DB.youtube = { picks: [], playlists: [] };
     }
     try {
+      const res = await fetch("./data/youtube-cues.json");
+      DB.ytCues = res.ok ? await res.json() : { videos: {} };
+    } catch (err) {
+      DB.ytCues = { videos: {} };
+    }
+    try {
       const res = await fetch("./audio/index.json");
       if (res.ok) {
         const index = await res.json();
@@ -1698,7 +1903,8 @@
     const onFullscreen = () => { syncFullscreen(); };
     document.addEventListener("fullscreenchange", onFullscreen);
     document.addEventListener("webkitfullscreenchange", onFullscreen);
-    window.addEventListener("pagehide", save);
+    window.addEventListener("pagehide", () => { clearYtSubs(); save(); });
+    window.addEventListener("pageshow", () => { if (ytSubs && document.getElementById("yt-wrap")) armYtSubs(); });
     window.addEventListener("online", () => { if (parseRoute().name === "youtube") render(); });
     window.addEventListener("offline", () => { if (parseRoute().name === "youtube") render(); });
     render();
