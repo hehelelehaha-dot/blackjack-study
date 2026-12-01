@@ -34,7 +34,9 @@
       "duration": "5:46",
       "note_zh": "一整局流程概述：洗牌、切牌、烧牌、鞋内/手持发牌、偷看、亮手、按顺序收牌。不是发牌学校，但是从发牌员步骤讲的。",
       "english_difficulty": "easy",
-      "house_rule_differences": "讲的是“常见做法”，并提到连续洗牌机没有切牌、有的赌场会应要求亮出烧牌。未在字幕里写死 H17/S17 或 3:2/6:5。"
+      "house_rule_differences": "讲的是“常见做法”，并提到连续洗牌机没有切牌、有的赌场会应要求亮出烧牌。未在字幕里写死 H17/S17 或 3:2/6:5。",
+      "start": 120,
+      "start_note_zh": "2:00 起专讲烧牌：第一张直接进弃牌架，通常不亮。前面的洗牌、切牌概述可往回拖。"
     },
     {
       "module": "cut",
@@ -47,7 +49,8 @@
       "note_zh": "洗牌后如何递切牌：鞋台和手持牌都有；玩家不能刷牌边，切得不好要重切，没人切就喊 Dealer's cut。",
       "english_difficulty": "easy",
       "house_rule_differences": "同时演示手持牌切法，你这边优先看鞋台那一段（约 1:36 起）。未发现 6:5 或 S17。",
-      "start": 96
+      "start": 96,
+      "start_note_zh": "前面是另一种发牌，先看鞋台这一段。"
     },
     {
       "module": "cut",
@@ -114,8 +117,38 @@
       "house_rule_differences": "这是双副手持牌，不是鞋台。若学校或考试主要用牌靴，先把前两集练熟，本集当补充。"
     },
     {
+      "module": "deal",
+      "order": 4,
+      "title": "Mastering Card Placement in Blackjack: Part 2",
+      "channel": "House of Wolves Academy",
+      "url": "https://www.youtube.com/watch?v=fN1J7IM4k4Y",
+      "video_id": "fN1J7IM4k4Y",
+      "duration": "8:19",
+      "note_zh": "第 1 集的续集，讲加倍：注放在原注左边、要看手势（一根手指）、可以 double for less；软牌硬牌怎么算；加倍硬 12 以上要喊 double down hard 12 等楼面批准，牌摆法也不一样。",
+      "english_difficulty": "medium",
+      "house_rule_differences": "片头说客人可以对任何前两张加倍，连 blackjack 也算。学校视频 v15 说 21 除外，以学校为准。加倍硬 12 要等批准是这家学校的做法，现场以主管为准。未发现 6:5 或 S17。",
+      "notice": {
+        "kind": "remind",
+        "text_zh": "这集说 blackjack 也能加倍。你们学校（v15）是任意前两张可加倍、21 除外，以学校为准。"
+      }
+    },
+    {
       "module": "peek",
       "order": 1,
+      "title": "Discover the Magic Behind the Blackjack Peeker!",
+      "channel": "Vegas Aces",
+      "url": "https://www.youtube.com/watch?v=8MMzvjkZVaI",
+      "video_id": "8MMzvjkZVaI",
+      "duration": "9:54",
+      "note_zh": "看底牌器（peeker）最完整的一集：结构和镜子窗；10 点明牌时底牌竖着插进去看；A 明牌时横着插，而且要先开保险、结束保险再看。窗口白色是没有 blackjack，有花纹就是有。",
+      "english_difficulty": "easy",
+      "house_rule_differences": "保险按 A 明牌开、最多原注一半、赔 2:1，和讲义一致。讲义要求先结 Match the Dealer / Kings Bounty 再喊 Insurance Open，这集没讲边注，顺序以讲义为准。10 竖插、A 横插是这家的做法，看牌角度以学校为准。",
+      "start": 60,
+      "start_note_zh": "0:00–1:00 是开场介绍。"
+    },
+    {
+      "module": "peek",
+      "order": 2,
       "title": "Blackjack Insurance Explained: When and How to Do It",
       "channel": "House of Wolves Academy",
       "url": "https://www.youtube.com/watch?v=i0SzmoJWfeg",
@@ -137,7 +170,7 @@
     },
     {
       "module": "peek",
-      "order": 2,
+      "order": 3,
       "title": "Blackjack Dealer Tips: How the Dealer Checks their Cards for a Blackjack - 21",
       "channel": "Vegas Aces",
       "url": "https://www.youtube.com/watch?v=IjkIUSlpaoc",
@@ -149,7 +182,7 @@
     },
     {
       "module": "peek",
-      "order": 3,
+      "order": 4,
       "title": "Blackjack Dealer Tips: Insurance and Even Money - 37",
       "channel": "Vegas Aces",
       "url": "https://www.youtube.com/watch?v=J2cKgr5QRh8",
@@ -158,6 +191,30 @@
       "note_zh": "短流程：横放 Ace、手扫保险线、喊 Insurance / Insurance closed、保险不能超过原注一半、even money 先按 1:1 赔再看底牌。",
       "english_difficulty": "easy",
       "house_rule_differences": "自动字幕里把保险程序和 even money（1:1）讲清楚了，但没有明确说出保险赔 2:1；2:1 以上一集 House of Wolves 保险课为准。"
+    },
+    {
+      "module": "peek",
+      "order": 5,
+      "title": "Casino Skills 101: Using the Blackjack Peeker Like a Pro!",
+      "channel": "Vegas Aces",
+      "url": "https://www.youtube.com/watch?v=J_98Yox8HvU",
+      "video_id": "J_98Yox8HvU",
+      "duration": "0:57",
+      "note_zh": "上一条里 10 点明牌那一段的短片：底牌竖着插进看牌器，适合快速复习。",
+      "english_difficulty": "easy",
+      "house_rule_differences": "未发现 6:5、S17 或不看底牌的变体。看牌角度以学校为准。"
+    },
+    {
+      "module": "peek",
+      "order": 6,
+      "title": "How to Use the Blackjack Peeker",
+      "channel": "Vegas Aces",
+      "url": "https://www.youtube.com/watch?v=5gd89Yuxj20",
+      "video_id": "5gd89Yuxj20",
+      "duration": "1:00",
+      "note_zh": "上一条里 A 明牌那一段的短片：底牌横着插，先结束保险再看。",
+      "english_difficulty": "easy",
+      "house_rule_differences": "先保险后看牌和讲义一致。讲义还要求保险前先结边注。看牌角度以学校为准。"
     },
     {
       "module": "dealer-hand",
@@ -188,6 +245,22 @@
       "house_rule_differences": "明确是 H17，和你的房屋规则一致。未发现 6:5。"
     },
     {
+      "module": "dealer-hand",
+      "order": 3,
+      "title": "What Is Soft 17? Blackjack Dealer Hit and Stand Rules Quiz",
+      "channel": "TableExplained",
+      "url": "https://www.youtube.com/watch?v=E-vwF_f769Y",
+      "video_id": "E-vwF_f769Y",
+      "duration": "5:39",
+      "note_zh": "七道小测验：16 及以下必须补，17 及以上停，荷官没有选择；软 17 看桌毡；10 或 A 明牌先看底牌。每题会停一下让你先答。",
+      "english_difficulty": "easy",
+      "house_rule_differences": "两种软 17 规则都讲，要看桌毡。培训桌毡是 H17（软 17 要补），不要学成 S17。不是发牌学校，规则讲得准。",
+      "notice": {
+        "kind": "remind",
+        "text_zh": "这集两种软 17 都讲。你们培训桌是 H17：软 17 要补。"
+      }
+    },
+    {
       "module": "take",
       "order": 1,
       "title": "Blackjack Dealer Tips: Taking and Paying Wagers - 28",
@@ -198,6 +271,20 @@
       "note_zh": "玩家输了先收筹（take the money first），再放回槽；赢了用同色对赔，讲脏筹/净筹，不要分次赔。",
       "english_difficulty": "easy",
       "house_rule_differences": "未发现 6:5 或 S17。21 点是按座位从右到左依次处理，不是先收完全场再赔。"
+    },
+    {
+      "module": "take",
+      "order": 2,
+      "title": "The Official Take-and-Pay Procedure (In-Depth Dealer Guide)",
+      "channel": "Vegas Aces",
+      "url": "https://www.youtube.com/watch?v=miF4RIRk1k4",
+      "video_id": "miF4RIRk1k4",
+      "duration": "2:55",
+      "note_zh": "收注和赔付的正式顺序：客人爆牌当场收注收牌；荷官翻开底牌后统一 take and pay，最后收剩下的牌。",
+      "english_difficulty": "easy",
+      "house_rule_differences": "讲到“干净钱 / 脏钱”赔付的说法要按房规。未发现 6:5 或 S17。",
+      "start": 45,
+      "start_note_zh": "前 45 秒是开场。"
     },
     {
       "module": "clear-cards",
@@ -224,6 +311,18 @@
       "house_rule_differences": "有的赌场要求庄家牌在最下面。片中明确说要先弄清房屋规定，不要默认只有一种顺序。"
     },
     {
+      "module": "clear-cards",
+      "order": 3,
+      "title": "Blackjack Dealer Tips: Using the Discard Rack - 32",
+      "channel": "Vegas Aces",
+      "url": "https://www.youtube.com/watch?v=-X8YD3z6Src",
+      "video_id": "-X8YD3z6Src",
+      "duration": "0:12",
+      "note_zh": "12 秒短片：一靴结束时，没发完的牌转 180 度插进弃牌架。",
+      "english_difficulty": "easy",
+      "house_rule_differences": "动作短片，没有讲规则。现场以主管为准。"
+    },
+    {
       "module": "palms",
       "order": 1,
       "title": "How Does a Casino Dealer Enter & Exit a Blackjack Game?",
@@ -233,7 +332,9 @@
       "duration": "4:34",
       "note_zh": "交接班：打完当前手、牌靴移到中间、拍手后掌心向上给镜头看，从右侧下台；不要把台面留给空档。",
       "english_difficulty": "medium",
-      "house_rule_differences": "有的赌场换人时要烧一张牌，有的不用。拍手亮掌是通用要求，烧牌跟学校规定走。"
+      "house_rule_differences": "有的赌场换人时要烧一张牌，有的不用。拍手亮掌是通用要求，烧牌跟学校规定走。",
+      "start": 165,
+      "start_note_zh": "2:45 起：交班时把烧牌压在牌靴下，提醒接班荷官先烧牌；3:00 起拍手、掌心向上亮手。"
     },
     {
       "module": "palms",
@@ -248,6 +349,18 @@
       "house_rule_differences": "提到多数顶班发牌员进台后会烧一张牌，但不是每家都这样。"
     },
     {
+      "module": "palms",
+      "order": 3,
+      "title": "Blackjack Dealer Tips: Verbal Cues to Alert Your Floorman - 48",
+      "channel": "Vegas Aces",
+      "url": "https://www.youtube.com/watch?v=9H_52aX7gw4",
+      "video_id": "9H_52aX7gw4",
+      "duration": "3:38",
+      "note_zh": "讲义“出错叫主管”这一块：要叫楼面的喊话清单（approval call / alert call），比如 change 100、checks play、even money、dealer's cut。",
+      "english_difficulty": "easy",
+      "house_rule_differences": "具体哪些要喊、怎么喊看房规。讲义里的喊话原句优先。"
+    },
+    {
       "module": "full-round",
       "order": 1,
       "title": "Dealing Blackjack demo",
@@ -257,7 +370,9 @@
       "duration": "7:14",
       "note_zh": "发牌学校现场演示：洗牌后用镜子看有没有 Blackjack，按手势要牌/停牌，先收输注再收牌，并演示加倍。",
       "english_difficulty": "medium",
-      "house_rule_differences": "字幕里“soft 17 this guy's going to hit”说的是玩家软 17，不是在规定庄家 H17。没有清楚标注 3:2 或 6:5。语速偏现场讲解，适合看完整动作，规则仍以学校为准。"
+      "house_rule_differences": "字幕里“soft 17 this guy's going to hit”说的是玩家软 17，不是在规定庄家 H17。没有清楚标注 3:2 或 6:5。语速偏现场讲解，适合看完整动作，规则仍以学校为准。",
+      "start": 240,
+      "start_note_zh": "4:00 起是递切牌卡（不过保险线）、切牌卡插在约 1.5 副深、再烧牌。0:00–1:30 是一整局示范，想看一整局就往回拖到开头。"
     },
     {
       "module": "full-round",
@@ -269,7 +384,9 @@
       "duration": "11:53",
       "note_zh": "拉斯维加斯 CEG 学校的发牌技能总览：摆牌、收牌 sweep、开/关保险并按 2:1 赔保险、分牌等，不是一镜到底的一局，但步骤连得起来。",
       "english_difficulty": "medium",
-      "house_rule_differences": "保险明确按 2:1 教。字幕中未清楚规定 H17 或 S17，也未对比 3:2/6:5。片头说明这不能替代完整培训。"
+      "house_rule_differences": "保险明确按 2:1 教。字幕中未清楚规定 H17 或 S17，也未对比 3:2/6:5。片头说明这不能替代完整培训。",
+      "start": 280,
+      "start_note_zh": "4:40 起：牌放在约 5 点钟方向、过牌中线，荷官一明一暗；之后是收牌、保险、分牌、加倍。"
     },
     {
       "module": "mock",
@@ -294,6 +411,30 @@
       "note_zh": "和行业人士聊赌场面试看的三件事（章节：2:27、11:12、14:21），用来准备口试和台风。",
       "english_difficulty": "medium",
       "house_rule_differences": "访谈为主，不是桌上模拟考核。未用字幕复核具体规则。"
+    },
+    {
+      "module": "mock",
+      "order": 3,
+      "title": "How To Become A Casino Dealer- The Audition Part 1",
+      "channel": "Jack Black Casino Dealer School",
+      "url": "https://www.youtube.com/watch?v=wAmvRYoNJrQ",
+      "video_id": "wAmvRYoNJrQ",
+      "duration": "1:45",
+      "note_zh": "学校讲师讲 audition：性格最重要；白衬衫、黑裤、黑鞋；手机留车里；出错就叫 floor，和真上桌一样。",
+      "english_difficulty": "easy",
+      "house_rule_differences": "是经验谈，不是模拟考题。具体着装和流程以 Turning Stone 通知为准。"
+    },
+    {
+      "module": "mock",
+      "order": 4,
+      "title": "How to become a Casino Dealer: The Audition 2 of 2",
+      "channel": "Jack Black Casino Dealer School",
+      "url": "https://www.youtube.com/watch?v=To5mtfgvslM",
+      "video_id": "To5mtfgvslM",
+      "duration": "1:06",
+      "note_zh": "第 2 集：考前一晚怎么准备，考完以后有药检和背景调查。",
+      "english_difficulty": "easy",
+      "house_rule_differences": "是经验谈，不是模拟考题。具体流程以 Turning Stone 通知为准。"
     }
   ],
   "playlists": [
