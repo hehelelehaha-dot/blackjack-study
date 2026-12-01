@@ -584,3 +584,9 @@ ul.clean li { margin: 4px 0; }
 .player-wrap.pseudo-fs .fs-subs { bottom: max(6%, env(safe-area-inset-bottom)); }
 html.pseudo-fs-on, html.pseudo-fs-on body { overflow: hidden; }
 .stage .callout[data-play-err] { margin: 8px 12px; }
+.player-wrap.pseudo-fs video.player {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}

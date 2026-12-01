@@ -6,7 +6,7 @@
    Small media (audio, captions, the PDF) requested without Range are kept
    in the media cache for offline use. Study records are never sent.
    YouTube stays on youtube-nocookie and is not cached. */
-const V = "bj-v14";
+const V = "bj-v15";
 const SHELL = "bj-shell-" + V;
 const MEDIA = "bj-media";
 
@@ -45,16 +45,26 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
+    // Self-heal: this app only ever names its caches "bj-…". Keep exactly the
+    // current shell and the small-media cache; delete every other bj- cache
+    // (old shells, old per-version media caches from bj-v3…v8, anything else).
+    // Caches of other apps on the same github.io origin are left alone.
+    const keep = new Set([SHELL, MEDIA]);
     const keys = await caches.keys();
-    await Promise.all(
-      keys.filter((key) => (key.startsWith("bj-shell-") && key !== SHELL) || key.startsWith("bj-media-")).map((key) => caches.delete(key))
-    );
-    // Earlier versions stored whole videos here and answered Range requests from
-    // memory. Drop every video entry so nothing stale or oversized lingers.
+    await Promise.all(keys.filter((key) => key.startsWith("bj-") && !keep.has(key)).map((key) => caches.delete(key)));
+    // Earlier versions stored whole videos in the media cache and answered
+    // Range requests from it. Keep only small media (mp3/m4a/vtt/pdf) that
+    // were stored as complete responses; drop videos and anything else.
     if (keys.includes(MEDIA)) {
       const media = await caches.open(MEDIA);
       const entries = await media.keys();
-      await Promise.all(entries.filter((req) => isVideo(new URL(req.url).pathname)).map((req) => media.delete(req)));
+      await Promise.all(entries.map(async (req) => {
+        const path = new URL(req.url).pathname;
+        if (!isMedia(path) || isVideo(path)) return media.delete(req);
+        const res = await media.match(req);
+        if (!res || res.status !== 200) return media.delete(req);
+        return null;
+      }));
     }
     await self.clients.claim();
   })());
