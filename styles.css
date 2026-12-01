@@ -553,3 +553,34 @@ ul.clean li { margin: 4px 0; }
 .paycard { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .paycard strong { color: var(--green); }
 .paycard div { font-size: 14px; padding: 2px 0; }
+
+/* YouTube supplements: our own subtitles + fullscreen wrap (bj-v14) */
+.yt-wrap:fullscreen .yt-frame,
+.yt-wrap:-webkit-full-screen .yt-frame {
+  width: 100%;
+  max-width: calc(100vh * 16 / 9);
+  max-height: 100%;
+}
+.player-wrap.pseudo-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  box-sizing: border-box;
+}
+.player-wrap.pseudo-fs .yt-frame {
+  width: 100%;
+  max-width: calc(100dvh * 16 / 9);
+  max-height: 100%;
+}
+.player-wrap.pseudo-fs .fs-exit { display: flex; align-items: center; justify-content: center; }
+.player-wrap.pseudo-fs .fs-subs { bottom: max(6%, env(safe-area-inset-bottom)); }
+html.pseudo-fs-on, html.pseudo-fs-on body { overflow: hidden; }
+.stage .callout[data-play-err] { margin: 8px 12px; }
