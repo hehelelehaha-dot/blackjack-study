@@ -22,6 +22,9 @@
   let quizRun = null;
   let session = null;
   let englishCat = "all";
+  let timesPlay = null;
+  let timesTimer = 0;
+  let timesTick = 0;
 
   function loadState() {
     try {
@@ -277,6 +280,10 @@
     }
     if (parts[0] === "settings") return { name: "settings" };
     if (parts[0] === "yt") return { name: "youtube", id: decodeURIComponent(parts[1] || "") };
+    if (parts[0] === "game") {
+      const mode = parts[2] === "quiz" ? "quiz" : "auto";
+      return { name: "times", mode: mode };
+    }
     return { name: "home" };
   }
 
@@ -294,6 +301,7 @@
       notes: "notes",
       practice: "practice",
       drill: "practice",
+      times: "practice",
       settings: "home"
     };
     const key = map[name] || "home";
@@ -342,10 +350,12 @@
       return;
     }
     stopYt();
+    stopTimes(route.name !== "times");
     document.documentElement.classList.remove("pseudo-fs-on");
     mountedVideo = route.name === "video" ? route.id : null;
     if (route.name !== "quiz") quizRun = null;
     if (route.name !== "drill") session = null;
+    if (route.name !== "times") timesPlay = null;
     loopOn = false;
     app.innerHTML = view(route);
     app.dataset.ready = "1";
@@ -366,6 +376,7 @@
     if (route.name === "notes") return notesView();
     if (route.name === "practice") return practiceView();
     if (route.name === "drill") return drillView(route.id);
+    if (route.name === "times") return timesView(route.mode);
     if (route.name === "settings") return settingsView();
     if (route.name === "youtube") return youtubeView(route.id);
     return homeView();
@@ -403,6 +414,11 @@
       <div class="page">
         <div id="search-out"></div>
         ${cont}
+        <a class="card gold" href="#/game/times" style="text-decoration:none" data-game-entry>
+          <div class="muted">小游戏</div>
+          <h2>九九心算</h2>
+          <div class="muted">随机出题，3秒后自动报答案，可以一直练</div>
+        </a>
         <div class="grid">
           <a class="area" href="#/class"><strong>课堂</strong><span>按台面顺序看视频</span></a>
           <a class="area" href="#/en"><strong>荷官英语</strong><span>喊话，点一下听</span></a>
@@ -1260,6 +1276,11 @@
   }
 
   function practiceView() {
+    const game = `<a class="card gold" style="text-decoration:none" href="#/game/times" data-game-entry>
+        <strong>小游戏 · 九九心算</strong>
+        <div class="muted">随机出题，倒计时后自动报答案</div>
+        <p class="small">也可以改成自己按键答题。</p>
+      </a>`;
     const cards = DB.drills.drills.map((drill) => {
       const stat = state.drills[drill.id];
       const best = stat ? `最好 ${Math.round(stat.best * 100)}%` : "";
@@ -1270,7 +1291,7 @@
         ${best ? `<p class="small muted">${best}</p>` : ""}
       </a>`;
     }).join("");
-    return `<div data-screen="practice">${bar("练习与复习", "#/")}<div class="page">${cards}</div></div>`;
+    return `<div data-screen="practice">${bar("练习与复习", "#/")}<div class="page">${game}${cards}</div></div>`;
   }
 
   function drillView(id) {
@@ -1401,6 +1422,614 @@
     return { ok: Number.isFinite(num) && Math.abs(num - Number(q.answer)) < 0.001 };
   }
 
+
+  const ZH_DIG = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+  const TIMES_PAUSE = 1500;
+
+  function timesPrefs() {
+    if (!state.ui.times || typeof state.ui.times !== "object") {
+      state.ui.times = {};
+    }
+    const prefs = state.ui.times;
+    if (typeof prefs.muted !== "boolean") prefs.muted = false;
+    const sec = Number(prefs.thinkSec);
+    prefs.thinkSec = [2, 3, 4, 5].includes(sec) ? sec : 3;
+    return prefs;
+  }
+
+  function timesThinkSec() {
+    return timesPrefs().thinkSec;
+  }
+
+  function timesRhyme(a, b) {
+    const x = Math.min(a, b);
+    const y = Math.max(a, b);
+    const product = a * b;
+    const left = ZH_DIG[x] + ZH_DIG[y];
+    if (product < 10) return left + "得" + ZH_DIG[product];
+    if (product === 10) return left + "一十";
+    if (product < 20) return left + "十" + ZH_DIG[product - 10];
+    if (product % 10 === 0) return left + ZH_DIG[product / 10] + "十";
+    return left + ZH_DIG[Math.floor(product / 10)] + "十" + ZH_DIG[product % 10];
+  }
+
+  function allTimesPairs() {
+    const list = [];
+    for (let a = 1; a <= 9; a += 1) {
+      for (let b = 1; b <= 9; b += 1) list.push([a, b]);
+    }
+    return list;
+  }
+
+  function shuffleTimes(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function freshTimesDeck(last) {
+    const deck = shuffleTimes(allTimesPairs());
+    if (last && deck.length > 1 && deck[0][0] === last[0] && deck[0][1] === last[1]) {
+      const swap = deck[0];
+      deck[0] = deck[1];
+      deck[1] = swap;
+    }
+    return deck;
+  }
+
+  function stopTimes(clear) {
+    if (timesTimer) {
+      clearTimeout(timesTimer);
+      timesTimer = 0;
+    }
+    if (timesTick) {
+      clearInterval(timesTick);
+      timesTick = 0;
+    }
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) { /* no speech */ }
+    if (clear && timesPlay) {
+      timesPlay.running = false;
+    }
+  }
+
+  function timesView(mode) {
+    const quiz = mode === "quiz";
+    const autoHref = quiz ? "" : " on";
+    const quizHref = quiz ? " on" : "";
+    return `<div data-screen="times">${bar("九九心算", "#/")}
+      <div class="page times-page">
+        <div class="toggles times-modes">
+          <a class="btn${autoHref}" href="#/game/times">自动报数</a>
+          <a class="btn${quizHref}" href="#/game/times/quiz">自己答题</a>
+        </div>
+        <div id="times-body"></div>
+      </div>
+    </div>`;
+  }
+
+  function bindTimes(mode) {
+    if (!timesPlay || timesPlay.mode !== mode) {
+      stopTimes(true);
+      timesPlay = { mode: mode, running: false, finished: false, asked: 0 };
+    }
+    paintTimes();
+  }
+
+  function paintTimes() {
+    const body = document.getElementById("times-body");
+    if (!body || !timesPlay) return;
+    if (timesPlay.mode === "quiz") paintTimesQuiz(body);
+    else paintTimesAuto(body);
+  }
+
+  function timesSecButtons() {
+    const cur = timesThinkSec();
+    return [2, 3, 4, 5].map((sec) => {
+      const on = sec === cur ? " on" : "";
+      return `<button type="button" class="btn${on}" data-times-sec="${sec}" aria-pressed="${sec === cur ? "true" : "false"}">${sec}秒</button>`;
+    }).join("");
+  }
+
+  function timesMuteButton(extra) {
+    const muted = timesPrefs().muted;
+    const label = muted ? "已静音，点此开启" : "报答案中，点此静音";
+    const cls = muted ? "quiet times-mute is-muted" : "quiet times-mute";
+    return `<button type="button" class="${cls}${extra ? " " + extra : ""}" data-times-mute aria-pressed="${muted ? "true" : "false"}">${label}</button>`;
+  }
+
+  function fmtMs(ms) {
+    const sec = Math.max(0, Number(ms) || 0) / 1000;
+    return (Math.round(sec * 10) / 10).toFixed(1) + " 秒";
+  }
+
+  function paintTimesAuto(body) {
+    const prefs = timesPrefs();
+    if (!timesPlay.running) {
+      const last = timesPlay.asked ? `<p class="times-count">刚才练了 ${timesPlay.asked} 题</p>` : "";
+      body.innerHTML = `<p class="muted">点开始后随机出题。倒计时结束自动报出答案，然后继续下一题，一直抽到你点暂停或结束。</p>
+        <div class="card">
+          <div class="muted">思考时间</div>
+          <div class="row-btns times-secs">${timesSecButtons()}</div>
+        </div>
+        ${timesMuteButton()}
+        <button type="button" class="btn primary times-start" data-times-start>开始</button>
+        ${last}`;
+      bindTimesChrome();
+      return;
+    }
+    const a = timesPlay.a;
+    const b = timesPlay.b;
+    const asked = timesPlay.asked;
+    const round = ((asked - 1) % 81) + 1;
+    const count = `<p class="times-count" id="times-count">已练 ${asked} 题 · 本组 ${round} / 81</p>`;
+    const problem = `<p class="times-q" id="times-q">${a} × ${b}</p>`;
+    let mid = "";
+    if (timesPlay.phase === "think") {
+      const left = Math.max(0, (timesPlay.deadline || 0) - Date.now());
+      const total = timesThinkSec() * 1000;
+      const n = Math.max(1, Math.ceil(left / 1000));
+      const pct = total ? Math.max(0, Math.min(100, (left / total) * 100)) : 0;
+      mid = `<p class="times-tick" id="times-tick">${n}</p>
+        <div class="times-meter" aria-hidden="true"><div class="times-meter-fill" id="times-fill" style="width:${pct}%"></div></div>`;
+    } else {
+      const product = a * b;
+      const rhyme = timesRhyme(a, b);
+      mid = `<p class="times-ans" id="times-ans">${product}</p>
+        <p class="times-rhyme" id="times-rhyme">${esc(rhyme)}</p>`;
+    }
+    const pauseLabel = timesPlay.paused ? "继续" : "暂停";
+    const pauseAttr = timesPlay.paused ? "data-times-resume" : "data-times-pause";
+    const pausedNote = timesPlay.paused ? `<p class="times-paused">已暂停</p>` : "";
+    body.innerHTML = `${count}${problem}${mid}${pausedNote}
+      <div class="row-btns">
+        <button type="button" class="btn primary" ${pauseAttr}>${pauseLabel}</button>
+        <button type="button" class="btn" data-times-stop>结束</button>
+      </div>
+      ${timesMuteButton()}`;
+    bindTimesChrome();
+  }
+
+  function bindTimesChrome() {
+    const body = document.getElementById("times-body");
+    if (!body) return;
+    body.querySelectorAll("[data-times-sec]").forEach((button) => {
+      button.addEventListener("click", () => {
+        timesPrefs().thinkSec = Number(button.dataset.timesSec);
+        saveSoon();
+        paintTimes();
+      });
+    });
+    const mute = body.querySelector("[data-times-mute]");
+    if (mute) {
+      mute.addEventListener("click", () => {
+        timesPrefs().muted = !timesPrefs().muted;
+        saveSoon();
+        if (timesPrefs().muted) {
+          try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) { /* no speech */ }
+        }
+        paintTimes();
+      });
+    }
+    const start = body.querySelector("[data-times-start]");
+    if (start) start.addEventListener("click", () => startTimesAuto());
+    const pause = body.querySelector("[data-times-pause]");
+    if (pause) pause.addEventListener("click", () => pauseTimesAuto());
+    const resume = body.querySelector("[data-times-resume]");
+    if (resume) resume.addEventListener("click", () => resumeTimesAuto());
+    const stop = body.querySelector("[data-times-stop]");
+    if (stop) {
+      stop.addEventListener("click", () => {
+        if (timesPlay && timesPlay.mode === "quiz") finishTimesQuiz();
+        else stopTimesAuto();
+      });
+    }
+    const quiz20 = body.querySelector("[data-times-quiz='20']");
+    if (quiz20) quiz20.addEventListener("click", () => startTimesQuiz("20"));
+    const quiz60 = body.querySelector("[data-times-quiz='60']");
+    if (quiz60) quiz60.addEventListener("click", () => startTimesQuiz("60"));
+    const again = body.querySelector("[data-times-again]");
+    if (again) again.addEventListener("click", () => startTimesQuiz(timesPlay.kind || "20"));
+    body.querySelectorAll("[data-times-key]").forEach((button) => {
+      button.addEventListener("click", () => onTimesKey(button.dataset.timesKey));
+    });
+  }
+
+  function unlockTimesSpeech() {
+    if (!window.speechSynthesis) return;
+    try {
+      speechSynthesis.getVoices();
+      const utter = new SpeechSynthesisUtterance(" ");
+      utter.lang = "zh-CN";
+      utter.volume = 0;
+      utter.rate = 10;
+      speechSynthesis.speak(utter);
+    } catch (err) { /* no speech */ }
+  }
+
+  function pickZhVoice() {
+    if (!window.speechSynthesis) return null;
+    const voices = speechSynthesis.getVoices() || [];
+    return voices.find((item) => /zh-CN|zh_CN|cmn-Hans/i.test(item.lang))
+      || voices.find((item) => /^zh/i.test(item.lang))
+      || voices.find((item) => /Chinese|中文|普通话|国语/i.test(item.name))
+      || null;
+  }
+
+  function speakTimes(text) {
+    return new Promise((resolve) => {
+      if (!window.speechSynthesis || timesPrefs().muted || !text) {
+        resolve();
+        return;
+      }
+      try { speechSynthesis.cancel(); } catch (err) { /* no speech */ }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "zh-CN";
+      const voice = pickZhVoice();
+      if (voice) utter.voice = voice;
+      utter.rate = 0.95;
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        resolve();
+      };
+      utter.onend = finish;
+      utter.onerror = finish;
+      try { speechSynthesis.speak(utter); } catch (err) { finish(); return; }
+      timesTimer = setTimeout(finish, Math.max(2800, String(text).length * 420));
+    });
+  }
+
+  function startTimesAuto() {
+    unlockTimesSpeech();
+    stopTimes(false);
+    timesPlay = {
+      mode: "auto",
+      running: true,
+      paused: false,
+      finished: false,
+      deck: freshTimesDeck(null),
+      last: null,
+      asked: 0,
+      a: 0,
+      b: 0,
+      phase: "think",
+      deadline: 0,
+      remain: 0
+    };
+    nextTimesAuto();
+  }
+
+  function nextTimesAuto() {
+    if (!timesPlay || !timesPlay.running || timesPlay.paused) return;
+    if (!timesPlay.deck.length) timesPlay.deck = freshTimesDeck(timesPlay.last);
+    const pair = timesPlay.deck.shift();
+    timesPlay.a = pair[0];
+    timesPlay.b = pair[1];
+    timesPlay.last = pair;
+    timesPlay.asked += 1;
+    timesPlay.phase = "think";
+    timesPlay.deadline = Date.now() + timesThinkSec() * 1000;
+    timesPlay.remain = 0;
+    paintTimes();
+    armTimesThink();
+  }
+
+  function armTimesThink() {
+    if (timesTick) {
+      clearInterval(timesTick);
+      timesTick = 0;
+    }
+    timesTick = setInterval(() => {
+      if (!timesPlay || timesPlay.paused || timesPlay.phase !== "think") return;
+      paintTimesTick();
+      if (Date.now() >= timesPlay.deadline) {
+        clearInterval(timesTick);
+        timesTick = 0;
+        revealTimesAuto();
+      }
+    }, 100);
+  }
+
+  function paintTimesTick() {
+    if (!timesPlay || timesPlay.phase !== "think") return;
+    const left = Math.max(0, timesPlay.deadline - Date.now());
+    const total = timesThinkSec() * 1000;
+    const tick = document.getElementById("times-tick");
+    const fill = document.getElementById("times-fill");
+    if (tick) tick.textContent = String(Math.max(1, Math.ceil(left / 1000)));
+    if (fill) fill.style.width = (total ? (left / total) * 100 : 0) + "%";
+  }
+
+  async function revealTimesAuto() {
+    if (!timesPlay || timesPlay.paused || !timesPlay.running) return;
+    timesPlay.phase = "reveal";
+    paintTimes();
+    const token = timesPlay.asked;
+    const rhyme = timesRhyme(timesPlay.a, timesPlay.b);
+    await speakTimes(rhyme);
+    if (!timesPlay || timesPlay.paused || timesPlay.asked !== token || timesPlay.phase !== "reveal") return;
+    timesPlay.phase = "wait";
+    timesPlay.deadline = Date.now() + TIMES_PAUSE;
+    timesTimer = setTimeout(() => {
+      timesTimer = 0;
+      if (!timesPlay || timesPlay.paused || timesPlay.asked !== token) return;
+      nextTimesAuto();
+    }, TIMES_PAUSE);
+  }
+
+  function pauseTimesAuto() {
+    if (!timesPlay || timesPlay.paused || !timesPlay.running) return;
+    timesPlay.paused = true;
+    if (timesPlay.phase === "think" || timesPlay.phase === "wait") {
+      timesPlay.remain = Math.max(0, (timesPlay.deadline || 0) - Date.now());
+    } else {
+      timesPlay.remain = TIMES_PAUSE;
+    }
+    if (timesTimer) {
+      clearTimeout(timesTimer);
+      timesTimer = 0;
+    }
+    if (timesTick) {
+      clearInterval(timesTick);
+      timesTick = 0;
+    }
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) { /* no speech */ }
+    paintTimes();
+  }
+
+  function resumeTimesAuto() {
+    if (!timesPlay || !timesPlay.paused || !timesPlay.running) return;
+    unlockTimesSpeech();
+    timesPlay.paused = false;
+    if (timesPlay.phase === "think") {
+      timesPlay.deadline = Date.now() + (timesPlay.remain || timesThinkSec() * 1000);
+      paintTimes();
+      armTimesThink();
+      return;
+    }
+    timesPlay.phase = "wait";
+    timesPlay.deadline = Date.now() + (timesPlay.remain || TIMES_PAUSE);
+    paintTimes();
+    timesTimer = setTimeout(() => {
+      timesTimer = 0;
+      if (!timesPlay || timesPlay.paused) return;
+      nextTimesAuto();
+    }, timesPlay.remain || TIMES_PAUSE);
+  }
+
+  function stopTimesAuto() {
+    const asked = timesPlay ? timesPlay.asked : 0;
+    stopTimes(true);
+    timesPlay = { mode: "auto", running: false, finished: false, asked: asked };
+    paintTimes();
+  }
+
+  function bestLine(kind) {
+    const prefs = timesPrefs();
+    const rec = kind === "60" ? prefs.best60 : prefs.best20;
+    if (!rec || !rec.asked) return "";
+    if (kind === "60") {
+      return `最好：60 秒答对 ${rec.correct} 题，平均 ${fmtMs(rec.avgMs)}`;
+    }
+    return `最好：20 题答对 ${rec.correct} / ${rec.asked}，平均 ${fmtMs(rec.avgMs)}`;
+  }
+
+  function saveTimesBest(kind, rec) {
+    const prefs = timesPrefs();
+    const key = kind === "60" ? "best60" : "best20";
+    const prev = prefs[key];
+    const better = !prev
+      || rec.correct > prev.correct
+      || (rec.correct === prev.correct && rec.avgMs > 0 && rec.avgMs < (prev.avgMs || Infinity));
+    if (better) {
+      prefs[key] = rec;
+      saveSoon();
+    }
+    return better;
+  }
+
+  function paintTimesQuiz(body) {
+    if (timesPlay.finished) {
+      const asked = timesPlay.asked || 0;
+      const correct = timesPlay.correct || 0;
+      const ratio = asked ? Math.round((correct / asked) * 100) : 0;
+      const avg = timesPlay.times && timesPlay.times.length
+        ? timesPlay.times.reduce((sum, item) => sum + item, 0) / timesPlay.times.length
+        : 0;
+      const kind = timesPlay.kind;
+      const rec = { correct: correct, asked: asked, avgMs: avg };
+      const isBest = asked ? saveTimesBest(kind, rec) : false;
+      const title = kind === "60" ? "60 秒到了" : "本组完成";
+      body.innerHTML = `<p class="pass-mark" data-times-result>${correct} / ${asked}</p>
+        <p>${esc(title)}。正确率 ${ratio}%。平均 ${fmtMs(avg)}。</p>
+        ${isBest ? `<p class="times-best">这是目前最好成绩，已保存在这台手机。</p>` : `<p class="muted">${esc(bestLine(kind) || "还没有最好成绩")}</p>`}
+        <button type="button" class="btn primary" data-times-again>再来一组</button>
+        <div class="row-btns">
+          <button type="button" class="btn" data-times-quiz="20">20 题</button>
+          <button type="button" class="btn" data-times-quiz="60">60 秒</button>
+        </div>`;
+      bindTimesChrome();
+      return;
+    }
+    if (!timesPlay.running) {
+      body.innerHTML = `<p class="muted">自己心算，用下面的数字键作答。错了会看到正确答案，稍后再出一次。</p>
+        <p class="small muted">${esc(bestLine("20"))}</p>
+        <p class="small muted">${esc(bestLine("60"))}</p>
+        <button type="button" class="btn primary times-start" data-times-quiz="20">20 题挑战</button>
+        <button type="button" class="btn times-start" data-times-quiz="60">60 秒挑战</button>`;
+      bindTimesChrome();
+      return;
+    }
+    const a = timesPlay.a;
+    const b = timesPlay.b;
+    const clock = timesPlay.kind === "60"
+      ? `<p class="times-count" id="times-clock">还剩 ${fmtTimesLeft(timesPlay.endsAt)}</p>`
+      : `<p class="times-count">第 ${Math.min(timesPlay.uniqueDone + (timesPlay.currentUnique ? 1 : 0), 20)} / 20</p>`;
+    const fb = timesPlay.feedback;
+    const fbHtml = fb
+      ? `<p class="times-feedback ${fb.ok ? "ok" : "bad"}">${fb.ok ? "对" : "不对，答案是 " + fb.answer}</p>`
+      : `<p class="times-entry" id="times-entry">${esc(timesPlay.entry || " ")}</p>`;
+    const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "确定"].map((key) => {
+      const code = key === "⌫" ? "back" : (key === "确定" ? "ok" : key);
+      return `<button type="button" class="times-key" data-times-key="${code}">${key}</button>`;
+    }).join("");
+    body.innerHTML = `${clock}
+      <p class="small muted">已答 ${timesPlay.asked} · 对 ${timesPlay.correct}</p>
+      <p class="times-q">${a} × ${b}</p>
+      ${fbHtml}
+      <div class="times-pad">${keys}</div>
+      <button type="button" class="btn" data-times-stop>结束</button>`;
+    bindTimesChrome();
+  }
+
+  function fmtTimesLeft(endsAt) {
+    const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+    const m = Math.floor(left / 60);
+    const s = left % 60;
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function startTimesQuiz(kind) {
+    stopTimes(false);
+    const deck = freshTimesDeck(null);
+    timesPlay = {
+      mode: "quiz",
+      kind: kind,
+      running: true,
+      finished: false,
+      paused: false,
+      deck: deck,
+      retry: [],
+      untilRetry: 0,
+      last: null,
+      asked: 0,
+      correct: 0,
+      uniqueDone: 0,
+      currentUnique: true,
+      times: [],
+      entry: "",
+      feedback: null,
+      a: 0,
+      b: 0,
+      locked: false,
+      startedAt: Date.now(),
+      endsAt: kind === "60" ? Date.now() + 60000 : 0
+    };
+    nextTimesQuiz();
+    if (kind === "60") armTimesClock();
+  }
+
+  function armTimesClock() {
+    if (timesTick) {
+      clearInterval(timesTick);
+      timesTick = 0;
+    }
+    timesTick = setInterval(() => {
+      if (!timesPlay || timesPlay.mode !== "quiz" || timesPlay.kind !== "60" || timesPlay.finished) return;
+      const clock = document.getElementById("times-clock");
+      if (clock) clock.textContent = "还剩 " + fmtTimesLeft(timesPlay.endsAt);
+      if (Date.now() >= timesPlay.endsAt) finishTimesQuiz();
+    }, 200);
+  }
+
+  function takeTimesQuizPair() {
+    const preferRetry = timesPlay.retry.length && (timesPlay.untilRetry <= 0 || (timesPlay.kind === "20" && timesPlay.uniqueDone >= 20));
+    if (preferRetry) {
+      timesPlay.untilRetry = 2;
+      return { pair: timesPlay.retry.shift(), unique: false };
+    }
+    if (timesPlay.kind === "20" && timesPlay.uniqueDone >= 20) return null;
+    if (!timesPlay.deck.length) timesPlay.deck = freshTimesDeck(timesPlay.last);
+    const pair = timesPlay.deck.shift();
+    if (timesPlay.untilRetry > 0) timesPlay.untilRetry -= 1;
+    return { pair: pair, unique: true };
+  }
+
+  function nextTimesQuiz() {
+    if (!timesPlay || timesPlay.finished) return;
+    if (timesPlay.kind === "60" && Date.now() >= timesPlay.endsAt) {
+      finishTimesQuiz();
+      return;
+    }
+    const next = takeTimesQuizPair();
+    if (!next) {
+      finishTimesQuiz();
+      return;
+    }
+    timesPlay.a = next.pair[0];
+    timesPlay.b = next.pair[1];
+    timesPlay.last = next.pair;
+    timesPlay.currentUnique = next.unique;
+    timesPlay.entry = "";
+    timesPlay.feedback = null;
+    timesPlay.locked = false;
+    timesPlay.qStarted = Date.now();
+    paintTimes();
+  }
+
+  function onTimesKey(key) {
+    if (!timesPlay || timesPlay.mode !== "quiz" || !timesPlay.running || timesPlay.finished || timesPlay.locked) return;
+    if (key === "back") {
+      timesPlay.entry = String(timesPlay.entry || "").slice(0, -1);
+      const el = document.getElementById("times-entry");
+      if (el) el.textContent = timesPlay.entry || " ";
+      return;
+    }
+    if (key === "ok") {
+      if (!timesPlay.entry) return;
+      submitTimesQuiz();
+      return;
+    }
+    if (!/^[0-9]$/.test(key)) return;
+    if (String(timesPlay.entry || "").length >= 2) return;
+    timesPlay.entry = String(timesPlay.entry || "") + key;
+    const el = document.getElementById("times-entry");
+    if (el) el.textContent = timesPlay.entry;
+    if (String(timesPlay.entry).length >= 2) submitTimesQuiz();
+  }
+
+  function submitTimesQuiz() {
+    if (!timesPlay || timesPlay.locked) return;
+    const guess = Number(timesPlay.entry);
+    if (!Number.isFinite(guess)) return;
+    timesPlay.locked = true;
+    const answer = timesPlay.a * timesPlay.b;
+    const ok = guess === answer;
+    const elapsed = Math.max(0, Date.now() - (timesPlay.qStarted || Date.now()));
+    timesPlay.times.push(elapsed);
+    timesPlay.asked += 1;
+    if (ok) timesPlay.correct += 1;
+    else timesPlay.retry.push([timesPlay.a, timesPlay.b]);
+    if (timesPlay.currentUnique) timesPlay.uniqueDone += 1;
+    timesPlay.feedback = { ok: ok, answer: answer };
+    paintTimes();
+    timesTimer = setTimeout(() => {
+      timesTimer = 0;
+      if (!timesPlay || timesPlay.finished) return;
+      if (timesPlay.kind === "60" && Date.now() >= timesPlay.endsAt) {
+        finishTimesQuiz();
+        return;
+      }
+      nextTimesQuiz();
+    }, ok ? 650 : 1100);
+  }
+
+  function finishTimesQuiz() {
+    if (!timesPlay) return;
+    stopTimes(false);
+    timesPlay.running = false;
+    timesPlay.finished = true;
+    timesPlay.locked = true;
+    paintTimes();
+  }
+
+
   function settingsView() {
     const passed = DB.videos.videos.filter((video) => vstat(video.id).passed).length;
     return `<div data-screen="settings">${bar("设置", "#/")}
@@ -1452,6 +2081,7 @@
       if (pick) mountYt(pick);
     }
     if (route.name === "drill" && session) paintDrill();
+    if (route.name === "times") bindTimes(route.mode);
     if (route.name === "english") applyEnglishFilter();
     if (route.name === "notes") {
       document.querySelectorAll("[data-note]").forEach((box) => {
@@ -1511,6 +2141,10 @@
         hits.push({ href: "#/en", title: text, zh: phrase.zh });
       }
     });
+    const gameBlob = "小游戏 九九心算 乘法表 九九乘法 心算 times";
+    if (gameBlob.includes(q) || "九九心算".includes(q)) {
+      hits.push({ href: "#/game/times", title: "九九心算", zh: "小游戏：随机出题，自动报答案" });
+    }
     DB.rules.sections.forEach((section) => {
       if (JSON.stringify(section).toLowerCase().includes(q)) {
         hits.push({ href: "#/rules/" + section.id, title: section.title_zh, zh: section.title_en });
@@ -1838,6 +2472,11 @@
     document.getElementById("light-close").addEventListener("click", () => {
       document.getElementById("lightbox").hidden = true;
     });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && timesPlay && timesPlay.running && !timesPlay.paused && timesPlay.mode === "auto") {
+        pauseTimesAuto();
+      }
+    });
     window.addEventListener("hashchange", render);
     const onFullscreen = () => { syncFullscreen(); };
     document.addEventListener("fullscreenchange", onFullscreen);
@@ -1852,7 +2491,7 @@
 
   // The version this app.js was built as. If meta.json on the server says
   // something newer, this code came from a stale cache: reset and reload.
-  const BUILD = "bj-v16";
+  const BUILD = "bj-v17";
   document.documentElement.dataset.build = BUILD;
   let META = {};
   let REG = null;
@@ -1875,6 +2514,7 @@
     if (pending) return true;
     if (quizRun && !quizRun.done && quizRun.picks && quizRun.picks[quizRun.i] != null) return true;
     if (session && !session.finished && !session.checked && (session.pick != null || session.kind)) return true;
+    if (timesPlay && timesPlay.running && !timesPlay.finished) return true;
     const light = document.getElementById("lightbox");
     if ((light && !light.hidden) || document.querySelector("dialog[open]")) return true;
     const route = parseRoute();
