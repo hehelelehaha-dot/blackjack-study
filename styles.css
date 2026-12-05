@@ -695,3 +695,46 @@ button.times-start { width: 100%; }
   touch-action: manipulation;
 }
 .times-key:active { background: var(--cream-2); }
+
+/* 九九心算 听算 + 错题本 (bj-v18) */
+#times-audio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.times-spoken {
+  text-align: center;
+  font-size: 22px;
+  color: var(--green);
+  margin: 0 0 8px;
+}
+.times-mark {
+  min-height: 42vh;
+  width: 100%;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  border-radius: 20px;
+  border: 2px dashed var(--gold);
+  background: var(--cream-2);
+  color: var(--ink);
+  padding: 24px 16px;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.times-mark.flash {
+  background: var(--green);
+  color: var(--cream);
+  border-style: solid;
+  border-color: var(--green);
+}
+.times-wrong-day { display: flex; flex-direction: column; gap: 10px; }
+.times-wrong-day .row-btns { width: 100%; }
+.times-wrong-day .btn { flex: 1; }
+.times-wrong-day .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.times-wrong-list { margin: 0; padding-left: 18px; }
+.times-wrong-list li { margin: 4px 0; }
+.times-modes { flex-wrap: wrap; }

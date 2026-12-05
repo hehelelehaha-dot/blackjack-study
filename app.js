@@ -281,7 +281,9 @@
     if (parts[0] === "settings") return { name: "settings" };
     if (parts[0] === "yt") return { name: "youtube", id: decodeURIComponent(parts[1] || "") };
     if (parts[0] === "game") {
-      const mode = parts[2] === "quiz" ? "quiz" : "auto";
+      let mode = "auto";
+      if (parts[2] === "quiz") mode = "quiz";
+      else if (parts[2] === "wrongs") mode = "wrongs";
       return { name: "times", mode: mode };
     }
     return { name: "home" };
@@ -417,7 +419,7 @@
         <a class="card gold" href="#/game/times" style="text-decoration:none" data-game-entry>
           <div class="muted">小游戏</div>
           <h2>九九心算</h2>
-          <div class="muted">随机出题，3秒后自动报答案，可以一直练</div>
+          <div class="muted">先读题目，隔两秒报答案，锁屏也能听。还有错题本。</div>
         </a>
         <div class="grid">
           <a class="area" href="#/class"><strong>课堂</strong><span>按台面顺序看视频</span></a>
@@ -1278,8 +1280,8 @@
   function practiceView() {
     const game = `<a class="card gold" style="text-decoration:none" href="#/game/times" data-game-entry>
         <strong>小游戏 · 九九心算</strong>
-        <div class="muted">随机出题，倒计时后自动报答案</div>
-        <p class="small">也可以改成自己按键答题。</p>
+        <div class="muted">先读题目，隔两秒报答案，锁屏也能听</div>
+        <p class="small">也可以自己答题，错题会收进错题本。</p>
       </a>`;
     const cards = DB.drills.drills.map((drill) => {
       const stat = state.drills[drill.id];
@@ -1425,6 +1427,15 @@
 
   const ZH_DIG = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
   const TIMES_PAUSE = 1500;
+  const TIMES_TAIL = 1.2;
+  const TIMES_HEAD = 0.3;
+  let timesCueFile = null;
+  let timesClipFile = null;
+  let timesLastT = 0;
+  let timesLoops = 0;
+  let timesReviewUrl = null;
+  let timesMarkTimer = 0;
+  let timesCtx = null;
 
   function timesPrefs() {
     if (!state.ui.times || typeof state.ui.times !== "object") {
@@ -1433,7 +1444,8 @@
     const prefs = state.ui.times;
     if (typeof prefs.muted !== "boolean") prefs.muted = false;
     const sec = Number(prefs.thinkSec);
-    prefs.thinkSec = [2, 3, 4, 5].includes(sec) ? sec : 3;
+    prefs.thinkSec = [1, 2, 3, 4, 5].includes(sec) ? sec : 2;
+    if (!prefs.wrongs || typeof prefs.wrongs !== "object") prefs.wrongs = {};
     return prefs;
   }
 
@@ -1451,6 +1463,24 @@
     if (product < 20) return left + "十" + ZH_DIG[product - 10];
     if (product % 10 === 0) return left + ZH_DIG[product / 10] + "十";
     return left + ZH_DIG[Math.floor(product / 10)] + "十" + ZH_DIG[product % 10];
+  }
+
+  function timesZhNum(n) {
+    if (n < 10) return ZH_DIG[n];
+    if (n === 10) return "十";
+    if (n < 20) return "十" + ZH_DIG[n - 10];
+    const tens = Math.floor(n / 10);
+    const ones = n % 10;
+    if (ones === 0) return ZH_DIG[tens] + "十";
+    return ZH_DIG[tens] + "十" + ZH_DIG[ones];
+  }
+
+  function timesQuestionText(a, b) {
+    return timesZhNum(a) + "乘" + timesZhNum(b);
+  }
+
+  function timesAnswerText(a, b) {
+    return timesZhNum(a * b);
   }
 
   function allTimesPairs() {
@@ -1482,6 +1512,92 @@
     return deck;
   }
 
+  function localDateKey(date) {
+    const d = date || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function shiftDateKey(key, delta) {
+    const parts = String(key || "").split("-").map(Number);
+    const d = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+    d.setDate(d.getDate() + delta);
+    return localDateKey(d);
+  }
+
+  function timesDateLabel(key) {
+    const today = localDateKey();
+    if (key === "all") return "全部错题";
+    if (key === today) return "今天";
+    if (key === shiftDateKey(today, -1)) return "昨天";
+    const parts = String(key).split("-");
+    if (parts.length === 3) return Number(parts[1]) + "月" + Number(parts[2]) + "日";
+    return key;
+  }
+
+  function timesWrongStore() {
+    return timesPrefs().wrongs;
+  }
+
+  function timesFactsFor(dayKey) {
+    const store = timesWrongStore();
+    const map = {};
+    const add = (entry) => {
+      if (!entry) return;
+      const k = entry.a + "x" + entry.b;
+      if (!map[k]) map[k] = { a: entry.a, b: entry.b, n: 0 };
+      map[k].n += Number(entry.n) || 1;
+    };
+    if (dayKey === "all") {
+      Object.keys(store).forEach((day) => {
+        Object.keys(store[day] || {}).forEach((k) => add(store[day][k]));
+      });
+    } else {
+      Object.keys(store[dayKey] || {}).forEach((k) => add(store[dayKey][k]));
+    }
+    return Object.keys(map).map((k) => map[k]).sort((x, y) => y.n - x.n || x.a - y.a || x.b - y.b);
+  }
+
+  function logTimesWrong(a, b) {
+    const aa = Number(a);
+    const bb = Number(b);
+    if (!(aa >= 1 && aa <= 9 && bb >= 1 && bb <= 9)) return;
+    const store = timesWrongStore();
+    const day = localDateKey();
+    if (!store[day] || typeof store[day] !== "object") store[day] = {};
+    const key = aa + "x" + bb;
+    const cur = store[day][key] || { a: aa, b: bb, n: 0 };
+    cur.a = aa;
+    cur.b = bb;
+    cur.n = (Number(cur.n) || 0) + 1;
+    cur.last = Date.now();
+    store[day][key] = cur;
+    saveSoon();
+  }
+
+  function timesAudioEl() {
+    return document.getElementById("times-audio");
+  }
+
+  function clearTimesReviewUrl() {
+    if (timesReviewUrl) {
+      try { URL.revokeObjectURL(timesReviewUrl); } catch (err) { /* ignore */ }
+      timesReviewUrl = null;
+    }
+  }
+
+  function clearTimesSession() {
+    if (!navigator.mediaSession) return;
+    try {
+      navigator.mediaSession.metadata = null;
+      ["play", "pause", "stop", "nexttrack", "previoustrack", "seekbackward", "seekforward"].forEach((action) => {
+        try { navigator.mediaSession.setActionHandler(action, null); } catch (err) { /* unsupported */ }
+      });
+    } catch (err) { /* no media session */ }
+  }
+
   function stopTimes(clear) {
     if (timesTimer) {
       clearTimeout(timesTimer);
@@ -1492,44 +1608,98 @@
       timesTick = 0;
     }
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) { /* no speech */ }
-    if (clear && timesPlay) {
-      timesPlay.running = false;
+    const audio = timesAudioEl();
+    if (audio) {
+      audio.ontimeupdate = null;
+      audio.onended = null;
+      try { audio.pause(); } catch (err) { /* ignore */ }
+      if (clear) {
+        try {
+          audio.removeAttribute("src");
+          audio.load();
+        } catch (err) { /* ignore */ }
+        clearTimesReviewUrl();
+        clearTimesSession();
+      }
     }
+    if (clear && timesPlay) timesPlay.running = false;
+  }
+
+  async function loadTimesCues() {
+    if (timesCueFile) return timesCueFile;
+    const res = await fetch("./audio/times/cues.json");
+    if (!res.ok) throw new Error("cues");
+    timesCueFile = await res.json();
+    return timesCueFile;
+  }
+
+  async function loadTimesClips() {
+    if (timesClipFile) return timesClipFile;
+    const res = await fetch("./audio/times/clips.json");
+    if (!res.ok) throw new Error("clips");
+    timesClipFile = await res.json();
+    return timesClipFile;
   }
 
   function timesView(mode) {
-    const quiz = mode === "quiz";
-    const autoHref = quiz ? "" : " on";
-    const quizHref = quiz ? " on" : "";
+    const autoOn = mode === "quiz" || mode === "wrongs" ? "" : " on";
+    const quizOn = mode === "quiz" ? " on" : "";
+    const wrongOn = mode === "wrongs" ? " on" : "";
     return `<div data-screen="times">${bar("九九心算", "#/")}
       <div class="page times-page">
         <div class="toggles times-modes">
-          <a class="btn${autoHref}" href="#/game/times">自动报数</a>
-          <a class="btn${quizHref}" href="#/game/times/quiz">自己答题</a>
+          <a class="btn${autoOn}" href="#/game/times">听算</a>
+          <a class="btn${quizOn}" href="#/game/times/quiz">自己答题</a>
+          <a class="btn${wrongOn}" href="#/game/times/wrongs">错题本</a>
         </div>
+        <audio id="times-audio" playsinline webkit-playsinline preload="auto"></audio>
         <div id="times-body"></div>
       </div>
     </div>`;
   }
 
   function bindTimes(mode) {
-    if (!timesPlay || timesPlay.mode !== mode) {
+    const keep = timesPlay
+      && timesPlay.mode === mode
+      && !timesPlay.review
+      && (timesPlay.running || (!timesPlay.finished && timesPlay.mode !== "wrongs"));
+    if (!keep) {
       stopTimes(true);
       timesPlay = { mode: mode, running: false, finished: false, asked: 0 };
     }
     paintTimes();
+    loadTimesCues().catch(() => {});
+    loadTimesClips().catch(() => {});
+    const audio = timesAudioEl();
+    const pack = timesCueFile && timesCueFile.gaps && timesCueFile.gaps[String(timesThinkSec())];
+    if (audio && pack && mode === "auto" && !timesPlay.running) {
+      audio.preload = "auto";
+      if (!audio.getAttribute("src")) audio.src = pack.src;
+    }
   }
 
   function paintTimes() {
     const body = document.getElementById("times-body");
     if (!body || !timesPlay) return;
+    if (timesPlay.running && (timesPlay.mode === "auto" || (timesPlay.review && timesPlay.review.kind === "listen"))) {
+      paintTimesAuto(body);
+      return;
+    }
+    if (timesPlay.mode === "quiz" || (timesPlay.review && timesPlay.review.kind === "quiz" && (timesPlay.running || timesPlay.finished))) {
+      paintTimesQuiz(body);
+      return;
+    }
+    if (timesPlay.mode === "wrongs") {
+      paintTimesWrongs(body);
+      return;
+    }
     if (timesPlay.mode === "quiz") paintTimesQuiz(body);
     else paintTimesAuto(body);
   }
 
   function timesSecButtons() {
     const cur = timesThinkSec();
-    return [2, 3, 4, 5].map((sec) => {
+    return [1, 2, 3, 4, 5].map((sec) => {
       const on = sec === cur ? " on" : "";
       return `<button type="button" class="btn${on}" data-times-sec="${sec}" aria-pressed="${sec === cur ? "true" : "false"}">${sec}秒</button>`;
     }).join("");
@@ -1537,7 +1707,7 @@
 
   function timesMuteButton(extra) {
     const muted = timesPrefs().muted;
-    const label = muted ? "已静音，点此开启" : "报答案中，点此静音";
+    const label = muted ? "已静音，点此开启" : "正在朗读，点此静音";
     const cls = muted ? "quiet times-mute is-muted" : "quiet times-mute";
     return `<button type="button" class="${cls}${extra ? " " + extra : ""}" data-times-mute aria-pressed="${muted ? "true" : "false"}">${label}</button>`;
   }
@@ -1550,10 +1720,11 @@
   function paintTimesAuto(body) {
     const prefs = timesPrefs();
     if (!timesPlay.running) {
-      const last = timesPlay.asked ? `<p class="times-count">刚才练了 ${timesPlay.asked} 题</p>` : "";
-      body.innerHTML = `<p class="muted">点开始后随机出题。倒计时结束自动报出答案，然后继续下一题，一直抽到你点暂停或结束。</p>
+      const last = timesPlay.asked ? `<p class="times-count">刚才听了 ${timesPlay.asked} 题</p>` : "";
+      const reviewNote = "";
+      body.innerHTML = `<p class="muted">先读「几乘几」，隔一会儿再报答案。开始后可以锁屏或把手机放进口袋听，不必看屏幕。</p>
         <div class="card">
-          <div class="muted">思考时间</div>
+          <div class="muted">题目和答案之间的间隔</div>
           <div class="row-btns times-secs">${timesSecButtons()}</div>
         </div>
         ${timesMuteButton()}
@@ -1565,33 +1736,38 @@
     const a = timesPlay.a;
     const b = timesPlay.b;
     const asked = timesPlay.asked;
-    const round = ((asked - 1) % 81) + 1;
-    const count = `<p class="times-count" id="times-count">已练 ${asked} 题 · 本组 ${round} / 81</p>`;
-    const problem = `<p class="times-q" id="times-q">${a} × ${b}</p>`;
+    const review = timesPlay.review;
+    const block = review ? (timesPlay.items ? timesPlay.items.length : 0) : 81;
+    const round = block ? ((asked - 1) % block) + 1 : asked;
+    const countLabel = review
+      ? `巩固 · ${esc(review.label)} · 已练 ${asked} 题 · 这组 ${round} / ${block}`
+      : `已练 ${asked} 题 · 本组 ${round} / 81`;
+    const count = `<p class="times-count" id="times-count">${countLabel}</p>`;
+    const problem = `<p class="times-q" id="times-q" data-times-fact="${a}x${b}">${a} × ${b}</p>`;
     let mid = "";
-    if (timesPlay.phase === "think") {
-      const left = Math.max(0, (timesPlay.deadline || 0) - Date.now());
-      const total = timesThinkSec() * 1000;
-      const n = Math.max(1, Math.ceil(left / 1000));
-      const pct = total ? Math.max(0, Math.min(100, (left / total) * 100)) : 0;
-      mid = `<p class="times-tick" id="times-tick">${n}</p>
-        <div class="times-meter" aria-hidden="true"><div class="times-meter-fill" id="times-fill" style="width:${pct}%"></div></div>`;
+    if (timesPlay.phase === "answer") {
+      mid = `<p class="times-ans" id="times-ans">${a * b}</p>
+        <p class="times-rhyme" id="times-rhyme">${esc(timesAnswerText(a, b))}</p>`;
     } else {
-      const product = a * b;
-      const rhyme = timesRhyme(a, b);
-      mid = `<p class="times-ans" id="times-ans">${product}</p>
-        <p class="times-rhyme" id="times-rhyme">${esc(rhyme)}</p>`;
+      mid = `<p class="times-spoken" id="times-spoken">${esc(timesQuestionText(a, b))}</p>
+        <p class="times-tick" id="times-tick"></p>
+        <div class="times-meter" aria-hidden="true"><div class="times-meter-fill" id="times-fill" style="width:100%"></div></div>`;
     }
     const pauseLabel = timesPlay.paused ? "继续" : "暂停";
     const pauseAttr = timesPlay.paused ? "data-times-resume" : "data-times-pause";
     const pausedNote = timesPlay.paused ? `<p class="times-paused">已暂停</p>` : "";
+    const back = review ? `<button type="button" class="btn" data-times-back-wrongs>返回错题本</button>` : "";
     body.innerHTML = `${count}${problem}${mid}${pausedNote}
+      <div class="times-phase" data-times-phase="${esc(timesPlay.phase || "question")}" hidden></div>
+      <button type="button" class="times-mark" id="times-mark" data-times-mark>刚才那题我错了</button>
       <div class="row-btns">
         <button type="button" class="btn primary" ${pauseAttr}>${pauseLabel}</button>
         <button type="button" class="btn" data-times-stop>结束</button>
       </div>
-      ${timesMuteButton()}`;
+      ${timesMuteButton()}
+      ${back}`;
     bindTimesChrome();
+    paintTimesTick();
   }
 
   function bindTimesChrome() {
@@ -1601,6 +1777,11 @@
       button.addEventListener("click", () => {
         timesPrefs().thinkSec = Number(button.dataset.timesSec);
         saveSoon();
+        const audio = timesAudioEl();
+        if (audio && !timesPlay.running && timesCueFile && timesCueFile.gaps) {
+          const pack = timesCueFile.gaps[String(timesThinkSec())];
+          if (pack) audio.src = pack.src;
+        }
         paintTimes();
       });
     });
@@ -1609,9 +1790,8 @@
       mute.addEventListener("click", () => {
         timesPrefs().muted = !timesPrefs().muted;
         saveSoon();
-        if (timesPrefs().muted) {
-          try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) { /* no speech */ }
-        }
+        const audio = timesAudioEl();
+        if (audio) audio.muted = timesPrefs().muted;
         paintTimes();
       });
     }
@@ -1625,189 +1805,495 @@
     if (stop) {
       stop.addEventListener("click", () => {
         if (timesPlay && timesPlay.mode === "quiz") finishTimesQuiz();
+        else if (timesPlay && timesPlay.review && timesPlay.review.kind === "quiz") finishTimesQuiz();
         else stopTimesAuto();
       });
     }
+    const mark = body.querySelector("[data-times-mark]");
+    if (mark) mark.addEventListener("click", () => markTimesWrong());
+    const back = body.querySelector("[data-times-back-wrongs]");
+    if (back) back.addEventListener("click", () => backToTimesWrongs());
     const quiz20 = body.querySelector("[data-times-quiz='20']");
     if (quiz20) quiz20.addEventListener("click", () => startTimesQuiz("20"));
     const quiz60 = body.querySelector("[data-times-quiz='60']");
     if (quiz60) quiz60.addEventListener("click", () => startTimesQuiz("60"));
     const again = body.querySelector("[data-times-again]");
-    if (again) again.addEventListener("click", () => startTimesQuiz(timesPlay.kind || "20"));
+    if (again) {
+      again.addEventListener("click", () => {
+        if (timesPlay && timesPlay.review) startTimesReviewQuiz(timesPlay.review.key);
+        else startTimesQuiz(timesPlay.kind || "20");
+      });
+    }
     body.querySelectorAll("[data-times-key]").forEach((button) => {
       button.addEventListener("click", () => onTimesKey(button.dataset.timesKey));
     });
-  }
-
-  function unlockTimesSpeech() {
-    if (!window.speechSynthesis) return;
-    try {
-      speechSynthesis.getVoices();
-      const utter = new SpeechSynthesisUtterance(" ");
-      utter.lang = "zh-CN";
-      utter.volume = 0;
-      utter.rate = 10;
-      speechSynthesis.speak(utter);
-    } catch (err) { /* no speech */ }
-  }
-
-  function pickZhVoice() {
-    if (!window.speechSynthesis) return null;
-    const voices = speechSynthesis.getVoices() || [];
-    return voices.find((item) => /zh-CN|zh_CN|cmn-Hans/i.test(item.lang))
-      || voices.find((item) => /^zh/i.test(item.lang))
-      || voices.find((item) => /Chinese|中文|普通话|国语/i.test(item.name))
-      || null;
-  }
-
-  function speakTimes(text) {
-    return new Promise((resolve) => {
-      if (!window.speechSynthesis || timesPrefs().muted || !text) {
-        resolve();
-        return;
-      }
-      try { speechSynthesis.cancel(); } catch (err) { /* no speech */ }
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "zh-CN";
-      const voice = pickZhVoice();
-      if (voice) utter.voice = voice;
-      utter.rate = 0.95;
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        resolve();
-      };
-      utter.onend = finish;
-      utter.onerror = finish;
-      try { speechSynthesis.speak(utter); } catch (err) { finish(); return; }
-      timesTimer = setTimeout(finish, Math.max(2800, String(text).length * 420));
+    body.querySelectorAll("[data-times-review]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const day = button.dataset.timesReview;
+        const kind = button.dataset.timesKind || "listen";
+        if (kind === "quiz") startTimesReviewQuiz(day);
+        else startTimesReviewListen(day);
+      });
     });
   }
 
-  function startTimesAuto() {
-    unlockTimesSpeech();
+  function wavBlob(float32, sampleRate) {
+    const n = float32.length;
+    const buf = new ArrayBuffer(44 + n * 2);
+    const view = new DataView(buf);
+    const write = (offset, text) => {
+      for (let i = 0; i < text.length; i += 1) view.setUint8(offset + i, text.charCodeAt(i));
+    };
+    write(0, "RIFF");
+    view.setUint32(4, 36 + n * 2, true);
+    write(8, "WAVE");
+    write(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    write(36, "data");
+    view.setUint32(40, n * 2, true);
+    const out = new Int16Array(buf, 44);
+    for (let i = 0; i < n; i += 1) {
+      const s = Math.max(-1, Math.min(1, float32[i]));
+      out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+    }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  function monoAtRate(buf, sr) {
+    const data = buf.getChannelData(0);
+    if (buf.sampleRate === sr) return data;
+    const ratio = buf.sampleRate / sr;
+    const n = Math.max(1, Math.round(buf.length / ratio));
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i += 1) {
+      out[i] = data[Math.min(buf.length - 1, Math.floor(i * ratio))];
+    }
+    return out;
+  }
+
+  async function stitchTimesFacts(facts, gapSec) {
+    const clips = await loadTimesClips();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error("no AudioContext");
+    if (!timesCtx) timesCtx = new AC();
+    if (timesCtx.state === "suspended") {
+      try { await timesCtx.resume(); } catch (err) { /* ignore */ }
+    }
+    const sr = timesCtx.sampleRate;
+    const decode = async (url) => {
+      const res = await fetch(url);
+      const raw = await res.arrayBuffer();
+      return await timesCtx.decodeAudioData(raw.slice(0));
+    };
+    const silence = (sec) => new Float32Array(Math.round(sr * sec));
+    const qCache = {};
+    const aCache = {};
+    const parts = [silence(TIMES_HEAD)];
+    const items = [];
+    let t = TIMES_HEAD;
+    for (let i = 0; i < facts.length; i += 1) {
+      const a = facts[i].a;
+      const b = facts[i].b;
+      const qk = a + "x" + b;
+      const pk = String(a * b);
+      if (!clips.questions[qk] || !clips.answers[pk]) continue;
+      if (!qCache[qk]) qCache[qk] = monoAtRate(await decode(clips.questions[qk].src), sr);
+      if (!aCache[pk]) aCache[pk] = monoAtRate(await decode(clips.answers[pk].src), sr);
+      const qArr = qCache[qk];
+      const aArr = aCache[pk];
+      const qStart = t;
+      parts.push(qArr);
+      t += qArr.length / sr;
+      const qEnd = t;
+      parts.push(silence(gapSec));
+      t += gapSec;
+      const aStart = t;
+      parts.push(aArr);
+      t += aArr.length / sr;
+      const aEnd = t;
+      parts.push(silence(TIMES_TAIL));
+      t += TIMES_TAIL;
+      items.push({
+        a: a,
+        b: b,
+        product: a * b,
+        q: clips.questions[qk].text,
+        ans: clips.answers[pk].text,
+        qStart: Math.round(qStart * 1000) / 1000,
+        qEnd: Math.round(qEnd * 1000) / 1000,
+        aStart: Math.round(aStart * 1000) / 1000,
+        aEnd: Math.round(aEnd * 1000) / 1000,
+        end: Math.round(t * 1000) / 1000
+      });
+    }
+    if (!items.length) throw new Error("empty stitch");
+    const total = parts.reduce((sum, part) => sum + part.length, 0);
+    const pcm = new Float32Array(total);
+    let offset = 0;
+    parts.forEach((part) => {
+      pcm.set(part, offset);
+      offset += part.length;
+    });
+    const url = URL.createObjectURL(wavBlob(pcm, sr));
+    return { url: url, items: items, duration: t };
+  }
+
+  async function unlockTimesAudio(audio) {
+    if (!audio) return;
+    try {
+      const clips = timesClipFile || await loadTimesClips();
+      const src = (clips.silence && clips.silence.src) || "./audio/times/clips/silence.mp3";
+      audio.src = src;
+      audio.muted = false;
+      await audio.play();
+      audio.pause();
+    } catch (err) { /* unlock best-effort */ }
+  }
+
+  function armTimesSession(label) {
+    if (!navigator.mediaSession) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: label || "九九心算 · 听算",
+        artist: "Blackjack 学习app",
+        album: "听算",
+        artwork: [
+          { src: new URL("./icons/icon-192.png", document.baseURI).href, sizes: "192x192", type: "image/png" },
+          { src: new URL("./icons/icon-512.png", document.baseURI).href, sizes: "512x512", type: "image/png" }
+        ]
+      });
+      navigator.mediaSession.setActionHandler("play", () => { resumeTimesAuto(); });
+      navigator.mediaSession.setActionHandler("pause", () => { pauseTimesAuto(); });
+      navigator.mediaSession.setActionHandler("stop", () => { stopTimesAuto(); });
+      // nexttrack is not mapped to 记错题: iOS lock-screen next is unreliable
+      // and usually means skip, not "I got it wrong".
+    } catch (err) { /* media session optional */ }
+  }
+
+  function updateTimesSessionTitle(item, phase) {
+    if (!navigator.mediaSession || !item) return;
+    const q = timesQuestionText(item.a, item.b);
+    const title = phase === "answer" ? q + "，" + timesAnswerText(item.a, item.b) : q;
+    try {
+      const review = timesPlay && timesPlay.review ? "巩固 · " + timesPlay.review.label : "听算";
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: title,
+        artist: "九九心算 · " + review,
+        album: "听算",
+        artwork: [
+          { src: new URL("./icons/icon-192.png", document.baseURI).href, sizes: "192x192", type: "image/png" },
+          { src: new URL("./icons/icon-512.png", document.baseURI).href, sizes: "512x512", type: "image/png" }
+        ]
+      });
+    } catch (err) { /* ignore */ }
+  }
+
+  function armTimesAudio() {
+    const audio = timesAudioEl();
+    if (!audio) return;
+    audio.ontimeupdate = () => syncTimesFromAudio();
+    audio.onended = () => {
+      if (!timesPlay || !timesPlay.running) return;
+      try {
+        audio.currentTime = 0;
+        audio.play();
+      } catch (err) { /* loop fallback */ }
+    };
+    if (timesTick) clearInterval(timesTick);
+    timesTick = setInterval(() => {
+      if (timesPlay && timesPlay.running && !timesPlay.paused) syncTimesFromAudio();
+    }, 200);
+  }
+
+  function syncTimesFromAudio() {
+    if (!timesPlay || !timesPlay.running || !timesPlay.items || !timesPlay.items.length) return;
+    const audio = timesAudioEl();
+    if (!audio) return;
+    const t = audio.currentTime || 0;
+    if (t + 1 < timesLastT) timesLoops += 1;
+    timesLastT = t;
+    const items = timesPlay.items;
+    let idx = 0;
+    for (let i = 0; i < items.length; i += 1) {
+      if (t >= items[i].qStart) idx = i;
+      else break;
+    }
+    const item = items[idx];
+    const phase = t >= item.aStart ? "answer" : "question";
+    if (phase === "answer") {
+      const last = timesPlay.lastRevealed;
+      if (!last || last.a !== item.a || last.b !== item.b) {
+        timesPlay.prevRevealed = last || null;
+        timesPlay.lastRevealed = { a: item.a, b: item.b, at: Date.now() };
+      }
+    }
+    const changed = timesPlay.a !== item.a || timesPlay.b !== item.b || timesPlay.phase !== phase;
+    timesPlay.a = item.a;
+    timesPlay.b = item.b;
+    timesPlay.phase = phase;
+    timesPlay.itemIndex = idx;
+    timesPlay.deadline = (timesPlay.itemStart = item.qEnd, item.aStart);
+    timesPlay.asked = timesLoops * items.length + idx + 1;
+    if (changed) {
+      paintTimes();
+      updateTimesSessionTitle(item, phase);
+    } else if (phase === "question") {
+      paintTimesTick();
+    }
+  }
+
+  function paintTimesTick() {
+    if (!timesPlay || timesPlay.phase !== "question" || !timesPlay.items) return;
+    const audio = timesAudioEl();
+    const item = timesPlay.items[timesPlay.itemIndex || 0];
+    if (!item) return;
+    const now = audio ? audio.currentTime : 0;
+    const left = Math.max(0, item.aStart - now);
+    const total = Math.max(0.01, item.aStart - item.qEnd);
+    const tick = document.getElementById("times-tick");
+    const fill = document.getElementById("times-fill");
+    if (tick) tick.textContent = left > 0.05 ? String(Math.max(1, Math.ceil(left))) : "";
+    if (fill) fill.style.width = (Math.max(0, Math.min(100, (left / total) * 100))) + "%";
+  }
+
+  async function startTimesAuto() {
+    try {
+      const cues = await loadTimesCues();
+      const gap = timesThinkSec();
+      const pack = cues.gaps && cues.gaps[String(gap)];
+      if (!pack || !pack.items || !pack.items.length) {
+        toast("听算音频还没有准备好");
+        return;
+      }
+      const audio = timesAudioEl();
+      if (!audio) return;
+      stopTimes(false);
+      timesPlay = {
+        mode: "auto",
+        running: true,
+        paused: false,
+        finished: false,
+        asked: 0,
+        gap: gap,
+        items: pack.items,
+        a: pack.items[0].a,
+        b: pack.items[0].b,
+        phase: "question",
+        lastRevealed: null,
+        prevRevealed: null,
+        review: null
+      };
+      timesLoops = 0;
+      timesLastT = 0;
+      audio.loop = true;
+      audio.muted = timesPrefs().muted;
+      audio.src = pack.src;
+      audio.currentTime = 0;
+      await audio.play();
+      armTimesSession("九九心算 · 听算");
+      armTimesAudio();
+      syncTimesFromAudio();
+      paintTimes();
+    } catch (err) {
+      toast("这一次没能开始播放，请再点一次开始");
+    }
+  }
+
+  async function startTimesReviewListen(dayKey) {
+    const rows = timesFactsFor(dayKey);
+    if (!rows.length) {
+      toast(timesDateLabel(dayKey) + "还没有错题");
+      return;
+    }
+    const audio = timesAudioEl();
+    if (!audio) return;
+    try { await unlockTimesAudio(audio); } catch (err) { /* continue */ }
+    toast("正在准备这组听算…");
+    let facts = shuffleTimes(rows.map((row) => ({ a: row.a, b: row.b })));
+    if (facts.length > 1 && timesPlay && timesPlay.last && facts[0].a === timesPlay.last.a && facts[0].b === timesPlay.last.b) {
+      const tmp = facts[0];
+      facts[0] = facts[1];
+      facts[1] = tmp;
+    }
+    let stitched = null;
+    try {
+      stitched = await stitchTimesFacts(facts, timesThinkSec());
+    } catch (err) {
+      toast("这组听算准备失败，请稍后再试");
+      return;
+    }
     stopTimes(false);
+    clearTimesReviewUrl();
+    timesReviewUrl = stitched.url;
     timesPlay = {
       mode: "auto",
       running: true,
       paused: false,
       finished: false,
-      deck: freshTimesDeck(null),
-      last: null,
       asked: 0,
-      a: 0,
-      b: 0,
-      phase: "think",
-      deadline: 0,
-      remain: 0
+      gap: timesThinkSec(),
+      items: stitched.items,
+      a: stitched.items[0].a,
+      b: stitched.items[0].b,
+      phase: "question",
+      lastRevealed: null,
+      prevRevealed: null,
+      review: { key: dayKey, label: timesDateLabel(dayKey), kind: "listen" }
     };
-    nextTimesAuto();
-  }
-
-  function nextTimesAuto() {
-    if (!timesPlay || !timesPlay.running || timesPlay.paused) return;
-    if (!timesPlay.deck.length) timesPlay.deck = freshTimesDeck(timesPlay.last);
-    const pair = timesPlay.deck.shift();
-    timesPlay.a = pair[0];
-    timesPlay.b = pair[1];
-    timesPlay.last = pair;
-    timesPlay.asked += 1;
-    timesPlay.phase = "think";
-    timesPlay.deadline = Date.now() + timesThinkSec() * 1000;
-    timesPlay.remain = 0;
-    paintTimes();
-    armTimesThink();
-  }
-
-  function armTimesThink() {
-    if (timesTick) {
-      clearInterval(timesTick);
-      timesTick = 0;
+    timesLoops = 0;
+    timesLastT = 0;
+    audio.loop = true;
+    audio.muted = timesPrefs().muted;
+    audio.src = stitched.url;
+    audio.currentTime = 0;
+    try {
+      await audio.play();
+    } catch (err) {
+      toast("请再点一次开始听算");
+      return;
     }
-    timesTick = setInterval(() => {
-      if (!timesPlay || timesPlay.paused || timesPlay.phase !== "think") return;
-      paintTimesTick();
-      if (Date.now() >= timesPlay.deadline) {
-        clearInterval(timesTick);
-        timesTick = 0;
-        revealTimesAuto();
-      }
-    }, 100);
-  }
-
-  function paintTimesTick() {
-    if (!timesPlay || timesPlay.phase !== "think") return;
-    const left = Math.max(0, timesPlay.deadline - Date.now());
-    const total = timesThinkSec() * 1000;
-    const tick = document.getElementById("times-tick");
-    const fill = document.getElementById("times-fill");
-    if (tick) tick.textContent = String(Math.max(1, Math.ceil(left / 1000)));
-    if (fill) fill.style.width = (total ? (left / total) * 100 : 0) + "%";
-  }
-
-  async function revealTimesAuto() {
-    if (!timesPlay || timesPlay.paused || !timesPlay.running) return;
-    timesPlay.phase = "reveal";
+    armTimesSession("巩固 · " + timesDateLabel(dayKey));
+    armTimesAudio();
+    syncTimesFromAudio();
     paintTimes();
-    const token = timesPlay.asked;
-    const rhyme = timesRhyme(timesPlay.a, timesPlay.b);
-    await speakTimes(rhyme);
-    if (!timesPlay || timesPlay.paused || timesPlay.asked !== token || timesPlay.phase !== "reveal") return;
-    timesPlay.phase = "wait";
-    timesPlay.deadline = Date.now() + TIMES_PAUSE;
-    timesTimer = setTimeout(() => {
-      timesTimer = 0;
-      if (!timesPlay || timesPlay.paused || timesPlay.asked !== token) return;
-      nextTimesAuto();
-    }, TIMES_PAUSE);
+  }
+
+  function startTimesReviewQuiz(dayKey) {
+    const rows = timesFactsFor(dayKey);
+    if (!rows.length) {
+      toast(timesDateLabel(dayKey) + "还没有错题");
+      return;
+    }
+    const facts = shuffleTimes(rows.map((row) => [row.a, row.b]));
+    startTimesQuiz("review", facts, { key: dayKey, label: timesDateLabel(dayKey), kind: "quiz" });
+  }
+
+  function backToTimesWrongs() {
+    const asked = timesPlay ? timesPlay.asked : 0;
+    stopTimes(true);
+    timesPlay = { mode: "wrongs", running: false, finished: false, asked: asked };
+    paintTimes();
   }
 
   function pauseTimesAuto() {
     if (!timesPlay || timesPlay.paused || !timesPlay.running) return;
     timesPlay.paused = true;
-    if (timesPlay.phase === "think" || timesPlay.phase === "wait") {
-      timesPlay.remain = Math.max(0, (timesPlay.deadline || 0) - Date.now());
-    } else {
-      timesPlay.remain = TIMES_PAUSE;
+    const audio = timesAudioEl();
+    if (audio) try { audio.pause(); } catch (err) { /* ignore */ }
+    if (navigator.mediaSession) {
+      try { navigator.mediaSession.playbackState = "paused"; } catch (err) { /* ignore */ }
     }
-    if (timesTimer) {
-      clearTimeout(timesTimer);
-      timesTimer = 0;
-    }
-    if (timesTick) {
-      clearInterval(timesTick);
-      timesTick = 0;
-    }
-    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) { /* no speech */ }
     paintTimes();
   }
 
   function resumeTimesAuto() {
     if (!timesPlay || !timesPlay.paused || !timesPlay.running) return;
-    unlockTimesSpeech();
-    timesPlay.paused = false;
-    if (timesPlay.phase === "think") {
-      timesPlay.deadline = Date.now() + (timesPlay.remain || timesThinkSec() * 1000);
+    const audio = timesAudioEl();
+    const go = async () => {
+      try { if (audio) await audio.play(); } catch (err) { toast("请再点一次继续"); return; }
+      timesPlay.paused = false;
+      if (navigator.mediaSession) {
+        try { navigator.mediaSession.playbackState = "playing"; } catch (e2) { /* ignore */ }
+      }
       paintTimes();
-      armTimesThink();
-      return;
-    }
-    timesPlay.phase = "wait";
-    timesPlay.deadline = Date.now() + (timesPlay.remain || TIMES_PAUSE);
-    paintTimes();
-    timesTimer = setTimeout(() => {
-      timesTimer = 0;
-      if (!timesPlay || timesPlay.paused) return;
-      nextTimesAuto();
-    }, timesPlay.remain || TIMES_PAUSE);
+    };
+    go();
   }
 
   function stopTimesAuto() {
     const asked = timesPlay ? timesPlay.asked : 0;
+    const review = timesPlay && timesPlay.review;
     stopTimes(true);
-    timesPlay = { mode: "auto", running: false, finished: false, asked: asked };
+    if (review) {
+      timesPlay = { mode: "wrongs", running: false, finished: false, asked: asked };
+    } else {
+      timesPlay = { mode: "auto", running: false, finished: false, asked: asked };
+    }
     paintTimes();
+  }
+
+  function markTimesWrong() {
+    if (!timesPlay || !timesPlay.running) return;
+    const now = Date.now();
+    let target = timesPlay.lastRevealed;
+    const audio = timesAudioEl();
+    const item = timesPlay.items && timesPlay.items[timesPlay.itemIndex || 0];
+    if (item && timesPlay.phase === "question" && audio) {
+      const into = audio.currentTime - item.qStart;
+      if (into < 1 && timesPlay.prevRevealed) target = timesPlay.prevRevealed;
+    }
+    if (!target) {
+      flashTimesMark("还没报答案");
+      return;
+    }
+    if (timesPlay.markAt && now - timesPlay.markAt < 1200 && timesPlay.marked && timesPlay.marked.a === target.a && timesPlay.marked.b === target.b) {
+      flashTimesMark("已记下");
+      return;
+    }
+    logTimesWrong(target.a, target.b);
+    timesPlay.marked = target;
+    timesPlay.markAt = now;
+    flashTimesMark("已记下");
+  }
+
+  function flashTimesMark(text) {
+    const btn = document.getElementById("times-mark");
+    if (!btn) return;
+    btn.classList.add("flash");
+    btn.textContent = text;
+    clearTimeout(timesMarkTimer);
+    timesMarkTimer = setTimeout(() => {
+      if (!btn.isConnected) return;
+      btn.classList.remove("flash");
+      btn.textContent = "刚才那题我错了";
+    }, 1100);
+  }
+
+  function paintTimesWrongs(body) {
+    const today = localDateKey();
+    const yesterday = shiftDateKey(today, -1);
+    const todayN = timesFactsFor(today).length;
+    const yestN = timesFactsFor(yesterday).length;
+    const allN = timesFactsFor("all").length;
+    const store = timesWrongStore();
+    const days = Object.keys(store).filter((key) => key !== today && key !== yesterday && timesFactsFor(key).length).sort().reverse();
+    const dayRow = (key, title, count) => {
+      const disabled = count ? "" : " disabled";
+      return `<div class="card times-wrong-day">
+        <div><strong>${esc(title)}</strong><div class="muted">${count ? count + " 道错题" : "还没有记错题"}</div></div>
+        <div class="row-btns">
+          <button type="button" class="btn primary" data-times-review="${esc(key)}" data-times-kind="listen"${disabled}>听算巩固</button>
+          <button type="button" class="btn" data-times-review="${esc(key)}" data-times-kind="quiz"${disabled}>答题巩固</button>
+        </div>
+        ${count ? timesWrongFactList(key) : ""}
+      </div>`;
+    };
+    const earlier = days.map((key) => dayRow(key, timesDateLabel(key), timesFactsFor(key).length)).join("");
+    body.innerHTML = `<p class="muted">自己答题时算错的，或听算时点「刚才那题我错了」的，都会按本机日期收在这里。只存在这台手机。</p>
+      ${dayRow(today, "今天", todayN)}
+      ${dayRow(yesterday, "昨天", yestN)}
+      ${allN ? `<div class="card times-wrong-day">
+        <div><strong>全部错题</strong><div class="muted">一共 ${allN} 道不同的题</div></div>
+        <div class="row-btns">
+          <button type="button" class="btn primary" data-times-review="all" data-times-kind="listen">听算巩固</button>
+          <button type="button" class="btn" data-times-review="all" data-times-kind="quiz">答题巩固</button>
+        </div>
+      </div>` : ""}
+      ${earlier ? `<h2 class="sec">更早</h2>${earlier}` : ""}`;
+    bindTimesChrome();
+  }
+
+  function timesWrongFactList(dayKey) {
+    const rows = timesFactsFor(dayKey);
+    if (!rows.length) return "";
+    const items = rows.map((row) => `<li>${row.a} × ${row.b}　${timesAnswerText(row.a, row.b)}　<span class="muted">错了 ${row.n} 次</span></li>`).join("");
+    return `<ul class="clean times-wrong-list">${items}</ul>`;
   }
 
   function bestLine(kind) {
@@ -1843,22 +2329,29 @@
         ? timesPlay.times.reduce((sum, item) => sum + item, 0) / timesPlay.times.length
         : 0;
       const kind = timesPlay.kind;
+      const review = timesPlay.review;
       const rec = { correct: correct, asked: asked, avgMs: avg };
-      const isBest = asked ? saveTimesBest(kind, rec) : false;
-      const title = kind === "60" ? "60 秒到了" : "本组完成";
-      body.innerHTML = `<p class="pass-mark" data-times-result>${correct} / ${asked}</p>
-        <p>${esc(title)}。正确率 ${ratio}%。平均 ${fmtMs(avg)}。</p>
-        ${isBest ? `<p class="times-best">这是目前最好成绩，已保存在这台手机。</p>` : `<p class="muted">${esc(bestLine(kind) || "还没有最好成绩")}</p>`}
-        <button type="button" class="btn primary" data-times-again>再来一组</button>
-        <div class="row-btns">
+      const isBest = asked && kind !== "review" ? saveTimesBest(kind, rec) : false;
+      const title = review ? "这组巩固完成" : (kind === "60" ? "60 秒到了" : "本组完成");
+      const keep = review ? `<p class="muted">答对的题会打勾，但仍留在这天的错题里，方便再练。</p>` : "";
+      const again = `<button type="button" class="btn primary" data-times-again>再来一组</button>`;
+      const extra = review
+        ? `<button type="button" class="btn" data-times-back-wrongs>返回错题本</button>`
+        : `<div class="row-btns">
           <button type="button" class="btn" data-times-quiz="20">20 题</button>
           <button type="button" class="btn" data-times-quiz="60">60 秒</button>
         </div>`;
+      body.innerHTML = `<p class="pass-mark" data-times-result>${correct} / ${asked}</p>
+        <p>${esc(title)}。正确率 ${ratio}%。平均 ${fmtMs(avg)}。</p>
+        ${keep}
+        ${!review && isBest ? `<p class="times-best">这是目前最好成绩，已保存在这台手机。</p>` : (!review ? `<p class="muted">${esc(bestLine(kind) || "还没有最好成绩")}</p>` : "")}
+        ${again}
+        ${extra}`;
       bindTimesChrome();
       return;
     }
     if (!timesPlay.running) {
-      body.innerHTML = `<p class="muted">自己心算，用下面的数字键作答。错了会看到正确答案，稍后再出一次。</p>
+      body.innerHTML = `<p class="muted">自己心算，用下面的数字键作答。错了会看到正确答案，并记进今天的错题本，稍后再出一次。</p>
         <p class="small muted">${esc(bestLine("20"))}</p>
         <p class="small muted">${esc(bestLine("60"))}</p>
         <button type="button" class="btn primary times-start" data-times-quiz="20">20 题挑战</button>
@@ -1868,23 +2361,27 @@
     }
     const a = timesPlay.a;
     const b = timesPlay.b;
+    const review = timesPlay.review;
+    const target = timesPlay.uniqueTarget || 20;
     const clock = timesPlay.kind === "60"
       ? `<p class="times-count" id="times-clock">还剩 ${fmtTimesLeft(timesPlay.endsAt)}</p>`
-      : `<p class="times-count">第 ${Math.min(timesPlay.uniqueDone + (timesPlay.currentUnique ? 1 : 0), 20)} / 20</p>`;
+      : `<p class="times-count">${review ? "巩固 · " + esc(review.label) + " · " : ""}第 ${Math.min(timesPlay.uniqueDone + (timesPlay.currentUnique ? 1 : 0), target)} / ${target}</p>`;
     const fb = timesPlay.feedback;
     const fbHtml = fb
-      ? `<p class="times-feedback ${fb.ok ? "ok" : "bad"}">${fb.ok ? "对" : "不对，答案是 " + fb.answer}</p>`
+      ? `<p class="times-feedback ${fb.ok ? "ok" : "bad"}">${fb.ok ? (review ? "对 ✓" : "对") : "不对，答案是 " + fb.answer}</p>`
       : `<p class="times-entry" id="times-entry">${esc(timesPlay.entry || " ")}</p>`;
     const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "确定"].map((key) => {
       const code = key === "⌫" ? "back" : (key === "确定" ? "ok" : key);
       return `<button type="button" class="times-key" data-times-key="${code}">${key}</button>`;
     }).join("");
+    const back = review ? `<button type="button" class="btn" data-times-back-wrongs>返回错题本</button>` : "";
     body.innerHTML = `${clock}
       <p class="small muted">已答 ${timesPlay.asked} · 对 ${timesPlay.correct}</p>
-      <p class="times-q">${a} × ${b}</p>
+      <p class="times-q" data-times-fact="${a}x${b}">${a} × ${b}</p>
       ${fbHtml}
       <div class="times-pad">${keys}</div>
-      <button type="button" class="btn" data-times-stop>结束</button>`;
+      <button type="button" class="btn" data-times-stop>结束</button>
+      ${back}`;
     bindTimesChrome();
   }
 
@@ -1895,9 +2392,16 @@
     return m + ":" + String(s).padStart(2, "0");
   }
 
-  function startTimesQuiz(kind) {
+  function startTimesQuiz(kind, facts, review) {
     stopTimes(false);
-    const deck = freshTimesDeck(null);
+    let deck;
+    let uniqueTarget = 20;
+    if (kind === "review" && facts && facts.length) {
+      deck = facts.slice();
+      uniqueTarget = facts.length;
+    } else {
+      deck = freshTimesDeck(null);
+    }
     timesPlay = {
       mode: "quiz",
       kind: kind,
@@ -1911,6 +2415,7 @@
       asked: 0,
       correct: 0,
       uniqueDone: 0,
+      uniqueTarget: uniqueTarget,
       currentUnique: true,
       times: [],
       entry: "",
@@ -1919,7 +2424,8 @@
       b: 0,
       locked: false,
       startedAt: Date.now(),
-      endsAt: kind === "60" ? Date.now() + 60000 : 0
+      endsAt: kind === "60" ? Date.now() + 60000 : 0,
+      review: review || null
     };
     nextTimesQuiz();
     if (kind === "60") armTimesClock();
@@ -1939,13 +2445,17 @@
   }
 
   function takeTimesQuizPair() {
-    const preferRetry = timesPlay.retry.length && (timesPlay.untilRetry <= 0 || (timesPlay.kind === "20" && timesPlay.uniqueDone >= 20));
+    const target = timesPlay.uniqueTarget || 20;
+    const preferRetry = timesPlay.retry.length && (timesPlay.untilRetry <= 0 || (timesPlay.kind !== "60" && timesPlay.uniqueDone >= target));
     if (preferRetry) {
       timesPlay.untilRetry = 2;
       return { pair: timesPlay.retry.shift(), unique: false };
     }
-    if (timesPlay.kind === "20" && timesPlay.uniqueDone >= 20) return null;
-    if (!timesPlay.deck.length) timesPlay.deck = freshTimesDeck(timesPlay.last);
+    if (timesPlay.kind !== "60" && timesPlay.uniqueDone >= target) return null;
+    if (!timesPlay.deck.length) {
+      if (timesPlay.kind === "review") return null;
+      timesPlay.deck = freshTimesDeck(timesPlay.last);
+    }
     const pair = timesPlay.deck.shift();
     if (timesPlay.untilRetry > 0) timesPlay.untilRetry -= 1;
     return { pair: pair, unique: true };
@@ -2005,7 +2515,10 @@
     timesPlay.times.push(elapsed);
     timesPlay.asked += 1;
     if (ok) timesPlay.correct += 1;
-    else timesPlay.retry.push([timesPlay.a, timesPlay.b]);
+    else {
+      timesPlay.retry.push([timesPlay.a, timesPlay.b]);
+      logTimesWrong(timesPlay.a, timesPlay.b);
+    }
     if (timesPlay.currentUnique) timesPlay.uniqueDone += 1;
     timesPlay.feedback = { ok: ok, answer: answer };
     paintTimes();
@@ -2141,9 +2654,9 @@
         hits.push({ href: "#/en", title: text, zh: phrase.zh });
       }
     });
-    const gameBlob = "小游戏 九九心算 乘法表 九九乘法 心算 times";
+    const gameBlob = "小游戏 九九心算 乘法表 九九乘法 心算 听算 错题本 times";
     if (gameBlob.includes(q) || "九九心算".includes(q)) {
-      hits.push({ href: "#/game/times", title: "九九心算", zh: "小游戏：随机出题，自动报答案" });
+      hits.push({ href: "#/game/times", title: "九九心算", zh: "听算、自己答题、错题本" });
     }
     DB.rules.sections.forEach((section) => {
       if (JSON.stringify(section).toLowerCase().includes(q)) {
@@ -2472,11 +2985,6 @@
     document.getElementById("light-close").addEventListener("click", () => {
       document.getElementById("lightbox").hidden = true;
     });
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden" && timesPlay && timesPlay.running && !timesPlay.paused && timesPlay.mode === "auto") {
-        pauseTimesAuto();
-      }
-    });
     window.addEventListener("hashchange", render);
     const onFullscreen = () => { syncFullscreen(); };
     document.addEventListener("fullscreenchange", onFullscreen);
@@ -2491,7 +2999,7 @@
 
   // The version this app.js was built as. If meta.json on the server says
   // something newer, this code came from a stale cache: reset and reload.
-  const BUILD = "bj-v17";
+  const BUILD = "bj-v18";
   document.documentElement.dataset.build = BUILD;
   let META = {};
   let REG = null;
