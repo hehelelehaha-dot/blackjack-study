@@ -1,0 +1,601 @@
+{
+  "questions": {
+    "1x1": {
+      "src": "./audio/times/clips/q-1x1.mp3",
+      "text": "一乘一",
+      "duration": 0.94
+    },
+    "1x2": {
+      "src": "./audio/times/clips/q-1x2.mp3",
+      "text": "一乘二",
+      "duration": 0.418
+    },
+    "1x3": {
+      "src": "./audio/times/clips/q-1x3.mp3",
+      "text": "一乘三",
+      "duration": 0.418
+    },
+    "1x4": {
+      "src": "./audio/times/clips/q-1x4.mp3",
+      "text": "一乘四",
+      "duration": 0.418
+    },
+    "1x5": {
+      "src": "./audio/times/clips/q-1x5.mp3",
+      "text": "一乘五",
+      "duration": 0.993
+    },
+    "1x6": {
+      "src": "./audio/times/clips/q-1x6.mp3",
+      "text": "一乘六",
+      "duration": 0.967
+    },
+    "1x7": {
+      "src": "./audio/times/clips/q-1x7.mp3",
+      "text": "一乘七",
+      "duration": 1.019
+    },
+    "1x8": {
+      "src": "./audio/times/clips/q-1x8.mp3",
+      "text": "一乘八",
+      "duration": 0.418
+    },
+    "1x9": {
+      "src": "./audio/times/clips/q-1x9.mp3",
+      "text": "一乘九",
+      "duration": 1.019
+    },
+    "2x1": {
+      "src": "./audio/times/clips/q-2x1.mp3",
+      "text": "二乘一",
+      "duration": 0.993
+    },
+    "2x2": {
+      "src": "./audio/times/clips/q-2x2.mp3",
+      "text": "二乘二",
+      "duration": 0.444
+    },
+    "2x3": {
+      "src": "./audio/times/clips/q-2x3.mp3",
+      "text": "二乘三",
+      "duration": 0.47
+    },
+    "2x4": {
+      "src": "./audio/times/clips/q-2x4.mp3",
+      "text": "二乘四",
+      "duration": 0.444
+    },
+    "2x5": {
+      "src": "./audio/times/clips/q-2x5.mp3",
+      "text": "二乘五",
+      "duration": 0.993
+    },
+    "2x6": {
+      "src": "./audio/times/clips/q-2x6.mp3",
+      "text": "二乘六",
+      "duration": 0.444
+    },
+    "2x7": {
+      "src": "./audio/times/clips/q-2x7.mp3",
+      "text": "二乘七",
+      "duration": 1.045
+    },
+    "2x8": {
+      "src": "./audio/times/clips/q-2x8.mp3",
+      "text": "二乘八",
+      "duration": 0.47
+    },
+    "2x9": {
+      "src": "./audio/times/clips/q-2x9.mp3",
+      "text": "二乘九",
+      "duration": 1.045
+    },
+    "3x1": {
+      "src": "./audio/times/clips/q-3x1.mp3",
+      "text": "三乘一",
+      "duration": 1.045
+    },
+    "3x2": {
+      "src": "./audio/times/clips/q-3x2.mp3",
+      "text": "三乘二",
+      "duration": 0.993
+    },
+    "3x3": {
+      "src": "./audio/times/clips/q-3x3.mp3",
+      "text": "三乘三",
+      "duration": 1.071
+    },
+    "3x4": {
+      "src": "./audio/times/clips/q-3x4.mp3",
+      "text": "三乘四",
+      "duration": 1.097
+    },
+    "3x5": {
+      "src": "./audio/times/clips/q-3x5.mp3",
+      "text": "三乘五",
+      "duration": 1.071
+    },
+    "3x6": {
+      "src": "./audio/times/clips/q-3x6.mp3",
+      "text": "三乘六",
+      "duration": 1.045
+    },
+    "3x7": {
+      "src": "./audio/times/clips/q-3x7.mp3",
+      "text": "三乘七",
+      "duration": 1.097
+    },
+    "3x8": {
+      "src": "./audio/times/clips/q-3x8.mp3",
+      "text": "三乘八",
+      "duration": 0.81
+    },
+    "3x9": {
+      "src": "./audio/times/clips/q-3x9.mp3",
+      "text": "三乘九",
+      "duration": 1.071
+    },
+    "4x1": {
+      "src": "./audio/times/clips/q-4x1.mp3",
+      "text": "四乘一",
+      "duration": 1.045
+    },
+    "4x2": {
+      "src": "./audio/times/clips/q-4x2.mp3",
+      "text": "四乘二",
+      "duration": 0.993
+    },
+    "4x3": {
+      "src": "./audio/times/clips/q-4x3.mp3",
+      "text": "四乘三",
+      "duration": 1.071
+    },
+    "4x4": {
+      "src": "./audio/times/clips/q-4x4.mp3",
+      "text": "四乘四",
+      "duration": 1.123
+    },
+    "4x5": {
+      "src": "./audio/times/clips/q-4x5.mp3",
+      "text": "四乘五",
+      "duration": 1.045
+    },
+    "4x6": {
+      "src": "./audio/times/clips/q-4x6.mp3",
+      "text": "四乘六",
+      "duration": 1.045
+    },
+    "4x7": {
+      "src": "./audio/times/clips/q-4x7.mp3",
+      "text": "四乘七",
+      "duration": 1.071
+    },
+    "4x8": {
+      "src": "./audio/times/clips/q-4x8.mp3",
+      "text": "四乘八",
+      "duration": 1.045
+    },
+    "4x9": {
+      "src": "./audio/times/clips/q-4x9.mp3",
+      "text": "四乘九",
+      "duration": 1.071
+    },
+    "5x1": {
+      "src": "./audio/times/clips/q-5x1.mp3",
+      "text": "五乘一",
+      "duration": 0.392
+    },
+    "5x2": {
+      "src": "./audio/times/clips/q-5x2.mp3",
+      "text": "五乘二",
+      "duration": 0.418
+    },
+    "5x3": {
+      "src": "./audio/times/clips/q-5x3.mp3",
+      "text": "五乘三",
+      "duration": 0.392
+    },
+    "5x4": {
+      "src": "./audio/times/clips/q-5x4.mp3",
+      "text": "五乘四",
+      "duration": 0.392
+    },
+    "5x5": {
+      "src": "./audio/times/clips/q-5x5.mp3",
+      "text": "五乘五",
+      "duration": 0.392
+    },
+    "5x6": {
+      "src": "./audio/times/clips/q-5x6.mp3",
+      "text": "五乘六",
+      "duration": 0.418
+    },
+    "5x7": {
+      "src": "./audio/times/clips/q-5x7.mp3",
+      "text": "五乘七",
+      "duration": 0.392
+    },
+    "5x8": {
+      "src": "./audio/times/clips/q-5x8.mp3",
+      "text": "五乘八",
+      "duration": 0.418
+    },
+    "5x9": {
+      "src": "./audio/times/clips/q-5x9.mp3",
+      "text": "五乘九",
+      "duration": 0.993
+    },
+    "6x1": {
+      "src": "./audio/times/clips/q-6x1.mp3",
+      "text": "六乘一",
+      "duration": 0.993
+    },
+    "6x2": {
+      "src": "./audio/times/clips/q-6x2.mp3",
+      "text": "六乘二",
+      "duration": 0.967
+    },
+    "6x3": {
+      "src": "./audio/times/clips/q-6x3.mp3",
+      "text": "六乘三",
+      "duration": 1.019
+    },
+    "6x4": {
+      "src": "./audio/times/clips/q-6x4.mp3",
+      "text": "六乘四",
+      "duration": 1.045
+    },
+    "6x5": {
+      "src": "./audio/times/clips/q-6x5.mp3",
+      "text": "六乘五",
+      "duration": 1.019
+    },
+    "6x6": {
+      "src": "./audio/times/clips/q-6x6.mp3",
+      "text": "六乘六",
+      "duration": 0.993
+    },
+    "6x7": {
+      "src": "./audio/times/clips/q-6x7.mp3",
+      "text": "六乘七",
+      "duration": 1.045
+    },
+    "6x8": {
+      "src": "./audio/times/clips/q-6x8.mp3",
+      "text": "六乘八",
+      "duration": 0.758
+    },
+    "6x9": {
+      "src": "./audio/times/clips/q-6x9.mp3",
+      "text": "六乘九",
+      "duration": 1.045
+    },
+    "7x1": {
+      "src": "./audio/times/clips/q-7x1.mp3",
+      "text": "七乘一",
+      "duration": 1.045
+    },
+    "7x2": {
+      "src": "./audio/times/clips/q-7x2.mp3",
+      "text": "七乘二",
+      "duration": 0.993
+    },
+    "7x3": {
+      "src": "./audio/times/clips/q-7x3.mp3",
+      "text": "七乘三",
+      "duration": 1.045
+    },
+    "7x4": {
+      "src": "./audio/times/clips/q-7x4.mp3",
+      "text": "七乘四",
+      "duration": 1.071
+    },
+    "7x5": {
+      "src": "./audio/times/clips/q-7x5.mp3",
+      "text": "七乘五",
+      "duration": 1.019
+    },
+    "7x6": {
+      "src": "./audio/times/clips/q-7x6.mp3",
+      "text": "七乘六",
+      "duration": 1.045
+    },
+    "7x7": {
+      "src": "./audio/times/clips/q-7x7.mp3",
+      "text": "七乘七",
+      "duration": 1.045
+    },
+    "7x8": {
+      "src": "./audio/times/clips/q-7x8.mp3",
+      "text": "七乘八",
+      "duration": 1.019
+    },
+    "7x9": {
+      "src": "./audio/times/clips/q-7x9.mp3",
+      "text": "七乘九",
+      "duration": 1.019
+    },
+    "8x1": {
+      "src": "./audio/times/clips/q-8x1.mp3",
+      "text": "八乘一",
+      "duration": 0.418
+    },
+    "8x2": {
+      "src": "./audio/times/clips/q-8x2.mp3",
+      "text": "八乘二",
+      "duration": 0.444
+    },
+    "8x3": {
+      "src": "./audio/times/clips/q-8x3.mp3",
+      "text": "八乘三",
+      "duration": 0.444
+    },
+    "8x4": {
+      "src": "./audio/times/clips/q-8x4.mp3",
+      "text": "八乘四",
+      "duration": 0.418
+    },
+    "8x5": {
+      "src": "./audio/times/clips/q-8x5.mp3",
+      "text": "八乘五",
+      "duration": 0.993
+    },
+    "8x6": {
+      "src": "./audio/times/clips/q-8x6.mp3",
+      "text": "八乘六",
+      "duration": 0.444
+    },
+    "8x7": {
+      "src": "./audio/times/clips/q-8x7.mp3",
+      "text": "八乘七",
+      "duration": 1.019
+    },
+    "8x8": {
+      "src": "./audio/times/clips/q-8x8.mp3",
+      "text": "八乘八",
+      "duration": 0.444
+    },
+    "8x9": {
+      "src": "./audio/times/clips/q-8x9.mp3",
+      "text": "八乘九",
+      "duration": 0.993
+    },
+    "9x1": {
+      "src": "./audio/times/clips/q-9x1.mp3",
+      "text": "九乘一",
+      "duration": 0.47
+    },
+    "9x2": {
+      "src": "./audio/times/clips/q-9x2.mp3",
+      "text": "九乘二",
+      "duration": 0.47
+    },
+    "9x3": {
+      "src": "./audio/times/clips/q-9x3.mp3",
+      "text": "九乘三",
+      "duration": 0.47
+    },
+    "9x4": {
+      "src": "./audio/times/clips/q-9x4.mp3",
+      "text": "九乘四",
+      "duration": 1.019
+    },
+    "9x5": {
+      "src": "./audio/times/clips/q-9x5.mp3",
+      "text": "九乘五",
+      "duration": 0.993
+    },
+    "9x6": {
+      "src": "./audio/times/clips/q-9x6.mp3",
+      "text": "九乘六",
+      "duration": 0.993
+    },
+    "9x7": {
+      "src": "./audio/times/clips/q-9x7.mp3",
+      "text": "九乘七",
+      "duration": 1.019
+    },
+    "9x8": {
+      "src": "./audio/times/clips/q-9x8.mp3",
+      "text": "九乘八",
+      "duration": 0.758
+    },
+    "9x9": {
+      "src": "./audio/times/clips/q-9x9.mp3",
+      "text": "九乘九",
+      "duration": 1.019
+    }
+  },
+  "answers": {
+    "1": {
+      "src": "./audio/times/clips/a-1.mp3",
+      "text": "一",
+      "duration": 0.549
+    },
+    "2": {
+      "src": "./audio/times/clips/a-2.mp3",
+      "text": "二",
+      "duration": 0.601
+    },
+    "3": {
+      "src": "./audio/times/clips/a-3.mp3",
+      "text": "三",
+      "duration": 0.653
+    },
+    "4": {
+      "src": "./audio/times/clips/a-4.mp3",
+      "text": "四",
+      "duration": 0.653
+    },
+    "5": {
+      "src": "./audio/times/clips/a-5.mp3",
+      "text": "五",
+      "duration": 0.575
+    },
+    "6": {
+      "src": "./audio/times/clips/a-6.mp3",
+      "text": "六",
+      "duration": 0.575
+    },
+    "7": {
+      "src": "./audio/times/clips/a-7.mp3",
+      "text": "七",
+      "duration": 0.627
+    },
+    "8": {
+      "src": "./audio/times/clips/a-8.mp3",
+      "text": "八",
+      "duration": 0.575
+    },
+    "9": {
+      "src": "./audio/times/clips/a-9.mp3",
+      "text": "九",
+      "duration": 0.575
+    },
+    "10": {
+      "src": "./audio/times/clips/a-10.mp3",
+      "text": "十",
+      "duration": 0.679
+    },
+    "12": {
+      "src": "./audio/times/clips/a-12.mp3",
+      "text": "十二",
+      "duration": 0.81
+    },
+    "14": {
+      "src": "./audio/times/clips/a-14.mp3",
+      "text": "十四",
+      "duration": 0.862
+    },
+    "16": {
+      "src": "./audio/times/clips/a-16.mp3",
+      "text": "十六",
+      "duration": 0.888
+    },
+    "18": {
+      "src": "./audio/times/clips/a-18.mp3",
+      "text": "十八",
+      "duration": 0.522
+    },
+    "15": {
+      "src": "./audio/times/clips/a-15.mp3",
+      "text": "十五",
+      "duration": 0.862
+    },
+    "21": {
+      "src": "./audio/times/clips/a-21.mp3",
+      "text": "二十一",
+      "duration": 0.914
+    },
+    "24": {
+      "src": "./audio/times/clips/a-24.mp3",
+      "text": "二十四",
+      "duration": 0.94
+    },
+    "27": {
+      "src": "./audio/times/clips/a-27.mp3",
+      "text": "二十七",
+      "duration": 0.94
+    },
+    "20": {
+      "src": "./audio/times/clips/a-20.mp3",
+      "text": "二十",
+      "duration": 0.836
+    },
+    "28": {
+      "src": "./audio/times/clips/a-28.mp3",
+      "text": "二十八",
+      "duration": 0.627
+    },
+    "32": {
+      "src": "./audio/times/clips/a-32.mp3",
+      "text": "三十二",
+      "duration": 0.993
+    },
+    "36": {
+      "src": "./audio/times/clips/a-36.mp3",
+      "text": "三十六",
+      "duration": 0.993
+    },
+    "25": {
+      "src": "./audio/times/clips/a-25.mp3",
+      "text": "二十五",
+      "duration": 0.94
+    },
+    "30": {
+      "src": "./audio/times/clips/a-30.mp3",
+      "text": "三十",
+      "duration": 0.94
+    },
+    "35": {
+      "src": "./audio/times/clips/a-35.mp3",
+      "text": "三十五",
+      "duration": 1.045
+    },
+    "40": {
+      "src": "./audio/times/clips/a-40.mp3",
+      "text": "四十",
+      "duration": 0.888
+    },
+    "45": {
+      "src": "./audio/times/clips/a-45.mp3",
+      "text": "四十五",
+      "duration": 1.045
+    },
+    "42": {
+      "src": "./audio/times/clips/a-42.mp3",
+      "text": "四十二",
+      "duration": 0.993
+    },
+    "48": {
+      "src": "./audio/times/clips/a-48.mp3",
+      "text": "四十八",
+      "duration": 0.705
+    },
+    "54": {
+      "src": "./audio/times/clips/a-54.mp3",
+      "text": "五十四",
+      "duration": 0.914
+    },
+    "49": {
+      "src": "./audio/times/clips/a-49.mp3",
+      "text": "四十九",
+      "duration": 1.019
+    },
+    "56": {
+      "src": "./audio/times/clips/a-56.mp3",
+      "text": "五十六",
+      "duration": 0.914
+    },
+    "63": {
+      "src": "./audio/times/clips/a-63.mp3",
+      "text": "六十三",
+      "duration": 0.94
+    },
+    "64": {
+      "src": "./audio/times/clips/a-64.mp3",
+      "text": "六十四",
+      "duration": 0.967
+    },
+    "72": {
+      "src": "./audio/times/clips/a-72.mp3",
+      "text": "七十二",
+      "duration": 0.94
+    },
+    "81": {
+      "src": "./audio/times/clips/a-81.mp3",
+      "text": "八十一",
+      "duration": 0.94
+    }
+  },
+  "ok": {
+    "src": "./audio/times/clips/ok.mp3",
+    "text": "已记下",
+    "duration": 0.862
+  },
+  "silence": {
+    "src": "./audio/times/clips/silence.mp3",
+    "text": "",
+    "duration": 0.15
+  }
+}
