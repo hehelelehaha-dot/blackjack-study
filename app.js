@@ -2999,7 +2999,7 @@
 
   // The version this app.js was built as. If meta.json on the server says
   // something newer, this code came from a stale cache: reset and reload.
-  const BUILD = "bj-v18";
+  const BUILD = "bj-v19";
   document.documentElement.dataset.build = BUILD;
   let META = {};
   let REG = null;

@@ -35,56 +35,62 @@
       "title_en": "Dealing: shoe or pitch"
     },
     {
-      "id": "peek",
+      "id": "sidebets",
       "order": 5,
+      "title_zh": "边注：Match the Dealer",
+      "title_en": "Side bets: Match the Dealer"
+    },
+    {
+      "id": "peek",
+      "order": 6,
       "title_zh": "底牌、偷看与保险",
       "title_en": "Hole card, peek, and insurance"
     },
     {
       "id": "signals",
-      "order": 6,
+      "order": 7,
       "title_zh": "读手势与给牌",
       "title_en": "Reading signals, hitting, doubles and splits"
     },
     {
       "id": "dealer-hand",
-      "order": 7,
+      "order": 8,
       "title_zh": "荷官补牌与停牌",
       "title_en": "Dealer hits and stands"
     },
     {
       "id": "payouts",
-      "order": 8,
+      "order": 9,
       "title_zh": "赔付与切筹码",
       "title_en": "Payouts and chip cutting"
     },
     {
       "id": "take",
-      "order": 9,
+      "order": 10,
       "title_zh": "收走输掉的注",
       "title_en": "Taking losing bets"
     },
     {
       "id": "clear-cards",
-      "order": 10,
+      "order": 11,
       "title_zh": "收牌",
       "title_en": "Clearing cards"
     },
     {
       "id": "palms",
-      "order": 11,
+      "order": 12,
       "title_zh": "亮掌",
       "title_en": "Showing palms"
     },
     {
       "id": "full-round",
-      "order": 12,
+      "order": 13,
       "title_zh": "完整一圈",
       "title_en": "Full-round run-through"
     },
     {
       "id": "mock",
-      "order": 13,
+      "order": 14,
       "title_zh": "综合模拟",
       "title_en": "Final mock"
     }
@@ -10165,6 +10171,4817 @@
           "zh": "用拇指把筹码搓开，大面额朝那边。",
           "audio_id": "d-v19-cheques"
         }
+      ]
+    },
+    {
+      "id": "v24",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 1,
+      "title": "Match the Dealer basics",
+      "note": "Match the Dealer 入门：最低 $1、最高 $100，不能超过主注。发牌前先扫台面。翻开明牌后从右到左先收输的，再从右到左赔赢的；同花/不同花，3 比 1；赔额放在原注上面，说出来再交出去。",
+      "path": "school/v24-match-the-dealer-basics.mp4",
+      "duration": "6:18",
+      "duration_sec": 378.4,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。“lag check is very vocal” 按上下文是 Blackjack is very vocal；“uncertain match” 是 unsuited match；“never to exceed your bet” 指边注不能超过主注（讲师 1:39 又说了一次）。课堂上点到的学员名字没有写进字幕。3:59 起讲师边切边说，几处只记了结果。视频在讲 “anything over 150” 时截断，下一句见 “Over 150” 那一条。",
+      "transcript_en": "What's the max bet on this for Match the Dealer? 100. $100, okay. So remember that: never to exceed your bet, okay. And what's the minimum? A dollar. Very good. Now, people place these bets in the circle where it says Match the Dealer. They do this before the cards come out, so pretend no cards, okay? They place their bets. And we know scanning your layout is important, right? What kind of things are we looking for again? The bigger cheques are going to be on the bottom. That's something we're looking out for, right? We want to make sure: whatever the table minimum is, $10, make sure everyone's playing the minimum, right? We're going to make sure no one's playing more than the maximum. This is another thing we're looking out for: if someone's doing this... These are things that you guys can catch before the cards come out. Because, do we allow this? No, we don't. But if you don't catch this, and I flip this up right here, we're going to have an angry person, okay? So instead of getting into arguments, we want to avoid that, okay? You don't want them getting mad at you. So instead, when there's no cards out, you say: \"Oh, sir, you can't have more on your match than your bet.\" And most of the time they might just throw another nickel on there, or they'll take it off, whatever you offer, okay? But these are the things that you're scanning the layout for before the cards come out. Take care of these situations before they become a huge problem, okay? All right, so: Match the Dealer. Whatever the player's two up cards: if they match the dealer's up card, they win. If they don't, they lose. It's that simple. Now, you already know the casino only cares about its own money, right? So when it comes to Match the Dealer, we are going to take care of everything that has to do with it before we even start the deal. Okay? So I will be dealing. I give everyone their cards, and I flip over my card. Now, with the regular bets we've got pay, take, push, one at a time, right? Match the Dealer: we're going to take all the losing bets first. Then we're going to go back and pay the winning bets, okay? So how do we do that? We just look. I'm looking for a 3, that's all I'm doing. Is this a winner or a loser? Is this a winner or a loser? 3 and a 3: it's a winner, right? I don't care about that. I'm just asking, is it a winner or a loser? That's all I care about. Winner. So leave it alone. Winner or loser? Leave it alone. Winner or loser? Winner or loser? Stop. You've got to use your other hand. Winner or loser? Winner. Winner or loser? Loser. Take it and lock it up, top of the rack. So you go from right to left. Pick up all the losing bets. Now we're going to pay all the winning bets, right to left. Okay? Now it matters what kind of 3 we have. Now it matters. Remember, I told you these are pips, right? They're also called suits: spades, hearts, diamonds, and clubs. So we have what you want to call one unsuited match, right? We have hearts and we have clubs. So that's unsuited. If it was suited, it would be what? Hearts and hearts. That's suited. This is unsuited, okay? And an unsuited match pays what? Three to one. That's how simple it is. You put the pay out here. Now remember, Blackjack is very vocal. We talk our game. So I don't care what you say, but say something. 15 going out on a match, right? Because it pays three to one. This is the only time you're going to take the payout and put it on top of the bet, the wager. 15 going out on a match. You're going to put it right on top, and you're going to hand it off to the player. So if this person had $15, and we have one unsuited match, how much is it going to pay? 45. Remember, you don't have to do all that work. Work smarter. What's easier for you guys. What am I going to say? (45 going out on a match.) That's it. Perfect. And hand it off, okay? Now, if the payout is more than 100... Let's do this. How much is that going to pay? 150, right? It's 50 times 3. How do we cut out 150? (Students: 3 and 3.) I love it. There you go. Make sure... now, anything over...",
+      "transcript_zh": "Match the Dealer 最高能下多少？100。$100。记住：边注不能超过主注。最低呢？$1。很好。客人把这个注放在写着 Match the Dealer 的圈里。这是在发牌之前下的，所以先当作桌上没牌。客人下注。我们知道扫台面很重要，对吧？要看哪些东西？大筹要在最下面，这是要看的一点。要确认：桌子最低是多少，比如 $10，每个人都下够最低。还要确认没有人超过最高限额。还有一种要看：如果有人这样下……这些都是发牌之前就能发现的。因为，这样允许吗？不允许。可是你没发现，等我把牌翻开，客人就会很生气。与其吵起来，不如事先避免。你不想让客人冲你发火。所以没发牌的时候就说：“先生，配对注不能比主注多。”大多数时候客人会在主注上再加一个红的，或者把多的拿走，看你怎么建议。这些就是发牌前扫台面要看的。在变成大问题之前就处理掉。好，现在讲 Match the Dealer。客人的两张明牌，只要和荷官的明牌点数相同就赢，不同就输。就这么简单。你们都知道，赌场只在乎自己的钱，对吧？所以 Match the Dealer 的一切，都要在开始这一局之前处理完。我发牌，每个人发好，然后翻开我的明牌。常规注是赔、收、平，一个一个来，对吧？Match the Dealer 不一样：先把输的全部收掉。再回头赔赢的。怎么做？就看。我只找 3，别的不管。这个赢还是输？这个赢还是输？3 和 3：赢，对吧？其他不管，我只问赢还是输。赢。那就先别动。赢还是输？先别动。赢还是输？赢还是输？停。要用另一只手。赢还是输？赢。赢还是输？输。收走，放进筹码架上面锁好。从右到左，把输的全收掉。再从右到左，赔所有赢的。这时候才要看是哪种 3。现在才有关系。记得我说过这些叫 pips 吗？也叫花色：黑桃、红心、方块、梅花。这里是一对不同花：一张红心、一张梅花，所以是不同花。同花是什么样？红心和红心。那是同花。这个是不同花。不同花配对赔多少？3 比 1。就这么简单。赔额摆在这里。记住，Blackjack 是要出声的游戏。我们边做边说。说什么都行，但一定要说。配对赔出 15，因为是 3 比 1。只有这时候，赔额是放在原注上面的。配对赔出 15。放在原注上面，交给客人。如果这位客人下 $15，一对不同花，赔多少？45。记住，不用那么费劲。聪明一点，怎么简单怎么来。我要说什么？（配对赔出 45。）就这样。很好。交出去。如果赔额超过 100……我们来试一下。这个赔多少？150，对吧？50 乘 3。150 怎么切？（学员：3 个和 3 个。）很好，就这样。要注意……超过……的话",
+      "cues": [
+        {
+          "t": 2.2,
+          "en": "What's the max bet on this for Match the Dealer? 100. $100, okay.",
+          "zh": "Match the Dealer 最高能下多少？100。$100。"
+        },
+        {
+          "t": 6.1,
+          "en": "So remember that: never to exceed your bet, okay.",
+          "zh": "记住：边注不能超过主注。"
+        },
+        {
+          "t": 9.8,
+          "en": "And what's the minimum? A dollar. Very good.",
+          "zh": "最低呢？$1。很好。"
+        },
+        {
+          "t": 19.0,
+          "en": "Now, people place these bets in the circle where it says Match the Dealer.",
+          "zh": "客人把这个注放在写着 Match the Dealer 的圈里。"
+        },
+        {
+          "t": 25.7,
+          "en": "They do this before the cards come out, so pretend no cards, okay? They place their bets.",
+          "zh": "这是在发牌之前下的，所以先当作桌上没牌。客人下注。"
+        },
+        {
+          "t": 31.5,
+          "en": "And we know scanning your layout is important, right? What kind of things are we looking for again?",
+          "zh": "我们知道扫台面很重要，对吧？要看哪些东西？"
+        },
+        {
+          "t": 42.5,
+          "en": "The bigger cheques are going to be on the bottom. That's something we're looking out for, right?",
+          "zh": "大筹要在最下面，这是要看的一点。"
+        },
+        {
+          "t": 46.6,
+          "en": "We want to make sure: whatever the table minimum is, $10, make sure everyone's playing the minimum, right?",
+          "zh": "要确认：桌子最低是多少，比如 $10，每个人都下够最低。"
+        },
+        {
+          "t": 52.5,
+          "en": "We're going to make sure no one's playing more than the maximum.",
+          "zh": "还要确认没有人超过最高限额。"
+        },
+        {
+          "t": 57.2,
+          "en": "This is another thing we're looking out for: if someone's doing this...",
+          "zh": "还有一种要看：如果有人这样下……"
+        },
+        {
+          "t": 66.9,
+          "en": "These are things that you guys can catch before the cards come out.",
+          "zh": "这些都是发牌之前就能发现的。"
+        },
+        {
+          "t": 71.0,
+          "en": "Because, do we allow this? No, we don't.",
+          "zh": "因为，这样允许吗？不允许。"
+        },
+        {
+          "t": 75.1,
+          "en": "But if you don't catch this, and I flip this up right here, we're going to have an angry person, okay?",
+          "zh": "可是你没发现，等我把牌翻开，客人就会很生气。"
+        },
+        {
+          "t": 84.2,
+          "en": "So instead of getting into arguments, we want to avoid that, okay? You don't want them getting mad at you.",
+          "zh": "与其吵起来，不如事先避免。你不想让客人冲你发火。"
+        },
+        {
+          "t": 99.9,
+          "en": "So instead, when there's no cards out, you say: \"Oh, sir, you can't have more on your match than your bet.\"",
+          "zh": "所以没发牌的时候就说：“先生，配对注不能比主注多。”"
+        },
+        {
+          "t": 106.7,
+          "en": "And most of the time they might just throw another nickel on there, or they'll take it off, whatever you offer, okay?",
+          "zh": "大多数时候客人会在主注上再加一个红的，或者把多的拿走，看你怎么建议。"
+        },
+        {
+          "t": 114.2,
+          "en": "But these are the things that you're scanning the layout for before the cards come out.",
+          "zh": "这些就是发牌前扫台面要看的。"
+        },
+        {
+          "t": 119.4,
+          "en": "Take care of these situations before they become a huge problem, okay?",
+          "zh": "在变成大问题之前就处理掉。"
+        },
+        {
+          "t": 126.6,
+          "en": "All right, so: Match the Dealer.",
+          "zh": "好，现在讲 Match the Dealer。"
+        },
+        {
+          "t": 132.3,
+          "en": "Whatever the player's two up cards: if they match the dealer's up card, they win. If they don't, they lose. It's that simple.",
+          "zh": "客人的两张明牌，只要和荷官的明牌点数相同就赢，不同就输。就这么简单。"
+        },
+        {
+          "t": 144.2,
+          "en": "Now, you already know the casino only cares about its own money, right?",
+          "zh": "你们都知道，赌场只在乎自己的钱，对吧？"
+        },
+        {
+          "t": 155.6,
+          "en": "So when it comes to Match the Dealer, we are going to take care of everything that has to do with it before we even start the deal.",
+          "zh": "所以 Match the Dealer 的一切，都要在开始这一局之前处理完。"
+        },
+        {
+          "t": 165.6,
+          "en": "Okay? So I will be dealing. I give everyone their cards, and I flip over my card.",
+          "zh": "我发牌，每个人发好，然后翻开我的明牌。"
+        },
+        {
+          "t": 175.3,
+          "en": "Now, with the regular bets we've got pay, take, push, one at a time, right?",
+          "zh": "常规注是赔、收、平，一个一个来，对吧？"
+        },
+        {
+          "t": 182.2,
+          "en": "Match the Dealer: we're going to take all the losing bets first.",
+          "zh": "Match the Dealer 不一样：先把输的全部收掉。"
+        },
+        {
+          "t": 187.3,
+          "en": "Then we're going to go back and pay the winning bets, okay?",
+          "zh": "再回头赔赢的。"
+        },
+        {
+          "t": 191.6,
+          "en": "So how do we do that? We just look. I'm looking for a 3, that's all I'm doing.",
+          "zh": "怎么做？就看。我只找 3，别的不管。"
+        },
+        {
+          "t": 196.7,
+          "en": "Is this a winner or a loser? Is this a winner or a loser?",
+          "zh": "这个赢还是输？这个赢还是输？"
+        },
+        {
+          "t": 202.6,
+          "en": "3 and a 3: it's a winner, right?",
+          "zh": "3 和 3：赢，对吧？"
+        },
+        {
+          "t": 208.2,
+          "en": "I don't care about that. I'm just asking, is it a winner or a loser? That's all I care about. Winner.",
+          "zh": "其他不管，我只问赢还是输。赢。"
+        },
+        {
+          "t": 213.3,
+          "en": "So leave it alone. Winner or loser? Leave it alone.",
+          "zh": "那就先别动。赢还是输？先别动。"
+        },
+        {
+          "t": 216.5,
+          "en": "Winner or loser? Winner or loser?",
+          "zh": "赢还是输？赢还是输？"
+        },
+        {
+          "t": 219.8,
+          "en": "Stop. You've got to use your other hand.",
+          "zh": "停。要用另一只手。"
+        },
+        {
+          "t": 222.1,
+          "en": "Winner or loser? Winner. Winner or loser? Loser.",
+          "zh": "赢还是输？赢。赢还是输？输。"
+        },
+        {
+          "t": 225.3,
+          "en": "Take it and lock it up, top of the rack.",
+          "zh": "收走，放进筹码架上面锁好。"
+        },
+        {
+          "t": 229.4,
+          "en": "So you go from right to left. Pick up all the losing bets.",
+          "zh": "从右到左，把输的全收掉。"
+        },
+        {
+          "t": 234.5,
+          "en": "Now we're going to pay all the winning bets, right to left.",
+          "zh": "再从右到左，赔所有赢的。"
+        },
+        {
+          "t": 238.7,
+          "en": "Okay? Now it matters what kind of 3 we have. Now it matters.",
+          "zh": "这时候才要看是哪种 3。现在才有关系。"
+        },
+        {
+          "t": 244.0,
+          "en": "Remember, I told you these are pips, right? They're also called suits: spades, hearts, diamonds, and clubs.",
+          "zh": "记得我说过这些叫 pips 吗？也叫花色：黑桃、红心、方块、梅花。"
+        },
+        {
+          "t": 253.4,
+          "en": "So we have what you want to call one unsuited match, right? We have hearts and we have clubs. So that's unsuited.",
+          "zh": "这里是一对不同花：一张红心、一张梅花，所以是不同花。"
+        },
+        {
+          "t": 263.3,
+          "en": "If it was suited, it would be what? Hearts and hearts. That's suited. This is unsuited, okay?",
+          "zh": "同花是什么样？红心和红心。那是同花。这个是不同花。"
+        },
+        {
+          "t": 270.2,
+          "en": "And an unsuited match pays what? Three to one. That's how simple it is.",
+          "zh": "不同花配对赔多少？3 比 1。就这么简单。"
+        },
+        {
+          "t": 279.3,
+          "en": "You put the pay out here.",
+          "zh": "赔额摆在这里。"
+        },
+        {
+          "t": 280.8,
+          "en": "Now remember, Blackjack is very vocal. We talk our game.",
+          "zh": "记住，Blackjack 是要出声的游戏。我们边做边说。"
+        },
+        {
+          "t": 291.5,
+          "en": "So I don't care what you say, but say something.",
+          "zh": "说什么都行，但一定要说。"
+        },
+        {
+          "t": 295.7,
+          "en": "15 going out on a match, right? Because it pays three to one.",
+          "zh": "配对赔出 15，因为是 3 比 1。"
+        },
+        {
+          "t": 302.5,
+          "en": "This is the only time you're going to take the payout and put it on top of the bet, the wager.",
+          "zh": "只有这时候，赔额是放在原注上面的。"
+        },
+        {
+          "t": 309.2,
+          "en": "15 going out on a match. You're going to put it right on top, and you're going to hand it off to the player.",
+          "zh": "配对赔出 15。放在原注上面，交给客人。"
+        },
+        {
+          "t": 319.5,
+          "en": "So if this person had $15, and we have one unsuited match, how much is it going to pay? 45.",
+          "zh": "如果这位客人下 $15，一对不同花，赔多少？45。"
+        },
+        {
+          "t": 330.4,
+          "en": "Remember, you don't have to do all that work. Work smarter. What's easier for you guys.",
+          "zh": "记住，不用那么费劲。聪明一点，怎么简单怎么来。"
+        },
+        {
+          "t": 336.7,
+          "en": "What am I going to say? (45 going out on a match.) That's it. Perfect. And hand it off, okay?",
+          "zh": "我要说什么？（配对赔出 45。）就这样。很好。交出去。"
+        },
+        {
+          "t": 346.8,
+          "en": "Now, if the payout is more than 100... Let's do this.",
+          "zh": "如果赔额超过 100……我们来试一下。"
+        },
+        {
+          "t": 354.6,
+          "en": "How much is that going to pay? 150, right? It's 50 times 3.",
+          "zh": "这个赔多少？150，对吧？50 乘 3。"
+        },
+        {
+          "t": 360.8,
+          "en": "How do we cut out 150? (Students: 3 and 3.) I love it. There you go.",
+          "zh": "150 怎么切？（学员：3 个和 3 个。）很好，就这样。"
+        },
+        {
+          "t": 366.4,
+          "en": "Make sure... now, anything over...",
+          "zh": "要注意……超过……的话"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "Match the Dealer",
+          "term_zh": "边注：客人的明牌和荷官明牌点数相同就赢",
+          "heard_as": "Match the Dealer"
+        },
+        {
+          "term_en": "scan the layout",
+          "term_zh": "发牌前扫一遍台面",
+          "heard_as": "scanning your layout is important"
+        },
+        {
+          "term_en": "table minimum / maximum",
+          "term_zh": "桌子的最低、最高限额",
+          "heard_as": "make sure everyone's playing the minimum"
+        },
+        {
+          "term_en": "up card",
+          "term_zh": "明牌",
+          "heard_as": "match the dealer's up card"
+        },
+        {
+          "term_en": "lock it up",
+          "term_zh": "把收来的注放进筹码架",
+          "heard_as": "take it and lock it up, top of the rack"
+        },
+        {
+          "term_en": "right to left",
+          "term_zh": "从右到左",
+          "heard_as": "you go from right to left"
+        },
+        {
+          "term_en": "pips / suits",
+          "term_zh": "花色：黑桃、红心、方块、梅花",
+          "heard_as": "these are pips... also called suits"
+        },
+        {
+          "term_en": "unsuited / suited",
+          "term_zh": "不同花 / 同花",
+          "heard_as": "hearts and clubs, that's unsuited"
+        },
+        {
+          "term_en": "vocal",
+          "term_zh": "要出声的",
+          "heard_as": "Blackjack is very vocal"
+        },
+        {
+          "term_en": "on top of the bet",
+          "term_zh": "赔额放在原注上面",
+          "heard_as": "put it on top of the bet, the wager"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "So remember that: never to exceed your bet, okay.",
+          "zh": "记住：边注不能超过主注。"
+        },
+        {
+          "en": "So instead, when there's no cards out, you say: \"Oh, sir, you can't have more on your match than your bet.\"",
+          "zh": "所以没发牌的时候就说：“先生，配对注不能比主注多。”"
+        },
+        {
+          "en": "Match the Dealer: we're going to take all the losing bets first.",
+          "zh": "Match the Dealer 不一样：先把输的全部收掉。"
+        },
+        {
+          "en": "Then we're going to go back and pay the winning bets, okay?",
+          "zh": "再回头赔赢的。"
+        },
+        {
+          "en": "So you go from right to left. Pick up all the losing bets.",
+          "zh": "从右到左，把输的全收掉。"
+        },
+        {
+          "en": "You put the pay out here.",
+          "zh": "赔额摆在这里。"
+        },
+        {
+          "en": "This is the only time you're going to take the payout and put it on top of the bet, the wager.",
+          "zh": "只有这时候，赔额是放在原注上面的。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "What are the max and min for Match the Dealer here?",
+          "q_zh": "这里 Match the Dealer 最高、最低是多少？",
+          "answer_en": "$100 max, $1 min.",
+          "answer_zh": "最高 $100，最低 $1。",
+          "choices": [
+            {
+              "en": "$5 and $500.",
+              "zh": "$5 和 $500。"
+            },
+            {
+              "en": "$100 max, $1 min.",
+              "zh": "最高 $100，最低 $1。"
+            },
+            {
+              "en": "$25 and $1,000.",
+              "zh": "$25 和 $1,000。"
+            },
+            {
+              "en": "No limit.",
+              "zh": "不限。"
+            }
+          ]
+        },
+        {
+          "q_en": "Can the match bet be more than the main bet?",
+          "q_zh": "配对注可以比主注多吗？",
+          "answer_en": "No. Catch it before the cards come out.",
+          "answer_zh": "不可以。发牌前就要发现。",
+          "choices": [
+            {
+              "en": "No. Catch it before the cards come out.",
+              "zh": "不可以。发牌前就要发现。"
+            },
+            {
+              "en": "Yes, any amount.",
+              "zh": "可以，多少都行。"
+            },
+            {
+              "en": "Only on black.",
+              "zh": "只有黑筹可以。"
+            },
+            {
+              "en": "Only if the floor is away.",
+              "zh": "楼面不在就可以。"
+            }
+          ]
+        },
+        {
+          "q_en": "After you flip your card, what do you do first?",
+          "q_zh": "翻开明牌之后，先做什么？",
+          "answer_en": "Take all the losing bets first.",
+          "answer_zh": "先把输的全部收掉。",
+          "choices": [
+            {
+              "en": "Pay the winners first.",
+              "zh": "先赔赢的。"
+            },
+            {
+              "en": "Offer insurance.",
+              "zh": "开保险。"
+            },
+            {
+              "en": "Take all the losing bets first.",
+              "zh": "先把输的全部收掉。"
+            },
+            {
+              "en": "Shuffle.",
+              "zh": "洗牌。"
+            }
+          ]
+        },
+        {
+          "q_en": "Which direction do you go?",
+          "q_zh": "按什么方向做？",
+          "answer_en": "Right to left.",
+          "answer_zh": "从右到左。",
+          "choices": [
+            {
+              "en": "Left to right.",
+              "zh": "从左到右。"
+            },
+            {
+              "en": "Biggest bet first.",
+              "zh": "先做最大的注。"
+            },
+            {
+              "en": "Any order.",
+              "zh": "随便。"
+            },
+            {
+              "en": "Right to left.",
+              "zh": "从右到左。"
+            }
+          ]
+        },
+        {
+          "q_en": "A heart and a club matching the dealer's 3 is what?",
+          "q_zh": "红心和梅花配上荷官的 3，算什么？",
+          "answer_en": "An unsuited match.",
+          "answer_zh": "不同花配对。",
+          "choices": [
+            {
+              "en": "A suited match.",
+              "zh": "同花配对。"
+            },
+            {
+              "en": "An unsuited match.",
+              "zh": "不同花配对。"
+            },
+            {
+              "en": "A push.",
+              "zh": "平局。"
+            },
+            {
+              "en": "A loser.",
+              "zh": "输。"
+            }
+          ]
+        },
+        {
+          "q_en": "One unsuited match pays what?",
+          "q_zh": "一对不同花赔多少？",
+          "answer_en": "3 to 1.",
+          "answer_zh": "3 比 1。",
+          "choices": [
+            {
+              "en": "3 to 1.",
+              "zh": "3 比 1。"
+            },
+            {
+              "en": "6 to 1.",
+              "zh": "6 比 1。"
+            },
+            {
+              "en": "14 to 1.",
+              "zh": "14 比 1。"
+            },
+            {
+              "en": "Even money.",
+              "zh": "1 比 1。"
+            }
+          ]
+        },
+        {
+          "q_en": "Where does the match payout go?",
+          "q_zh": "配对的赔额放在哪里？",
+          "answer_en": "Right on top of the bet.",
+          "answer_zh": "原注上面。",
+          "choices": [
+            {
+              "en": "Next to the bet.",
+              "zh": "原注旁边。"
+            },
+            {
+              "en": "In the rack.",
+              "zh": "筹码架里。"
+            },
+            {
+              "en": "Right on top of the bet.",
+              "zh": "原注上面。"
+            },
+            {
+              "en": "On the insurance line.",
+              "zh": "保险线上。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did he say about talking?",
+          "q_zh": "关于说话，他怎么说？",
+          "answer_en": "Say something. Blackjack is very vocal.",
+          "answer_zh": "一定要说，Blackjack 是要出声的。",
+          "choices": [
+            {
+              "en": "Stay quiet.",
+              "zh": "保持安静。"
+            },
+            {
+              "en": "Only talk to the floor.",
+              "zh": "只跟楼面说。"
+            },
+            {
+              "en": "Whisper the amount.",
+              "zh": "小声说数。"
+            },
+            {
+              "en": "Say something. Blackjack is very vocal.",
+              "zh": "一定要说，Blackjack 是要出声的。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "Match the Dealer 的入门课。这里最高 $100、最低 $1，边注不能超过主注。发牌前扫台面：大筹在下、够不够最低、有没有超最高、边注有没有比主注多。有问题发牌前就说（“先生，配对注不能比主注多”），客人会加主注或拿走多的，免得翻牌后吵起来。规则：客人两张明牌和荷官明牌点数相同就赢。翻开明牌后，常规注是一个个赔、收、平；Match the Dealer 是先从右到左把输的全收掉，再从右到左赔赢的。赔的时候才看花色：红心配梅花是不同花，3 比 1。说 “15 going out on a match”，只有这里赔额放在原注上面，再交给客人。$15 → 45，$50 → 150（切 3 个和 3 个）。",
+        "points": [
+          {
+            "t": 2.2,
+            "zh": "最高 $100，最低 $1，不能超过主注。"
+          },
+          {
+            "t": 31.5,
+            "zh": "发牌前扫台面。"
+          },
+          {
+            "t": 99.9,
+            "zh": "没发牌时就提醒客人。"
+          },
+          {
+            "t": 132.3,
+            "zh": "两张明牌和荷官明牌同点就赢。"
+          },
+          {
+            "t": 182.2,
+            "zh": "先收输的，再赔赢的。"
+          },
+          {
+            "t": 229.4,
+            "zh": "都从右到左。"
+          },
+          {
+            "t": 253.4,
+            "zh": "不同花 3 比 1。"
+          },
+          {
+            "t": 280.8,
+            "zh": "要出声：说出赔额。"
+          },
+          {
+            "t": 302.5,
+            "zh": "赔额放在原注上面。"
+          }
+        ],
+        "mistakes_zh": [
+          "边注比主注多，发牌前没发现。",
+          "像常规注一样赢一个赔一个，不先收输的。",
+          "从左往右做。",
+          "赔额放在原注旁边。",
+          "不出声就赔。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义 Match the Dealer 赔率表",
+          "text_zh": "讲义：1 Unsuited Match 3 to 1。$5 → $15，$15 → $45，$50 → $150，和视频一致。最高 $100、最低 $1 是讲师说的，讲义 Match the Dealer 页没写限额，以现场为准。"
+        },
+        {
+          "source_zh": "讲义 Insurance",
+          "text_zh": "讲义：荷官明牌是 A 时，先结 Match the Dealer 和 Kings Bounty，再喊 Insurance Open。和视频的“开局前处理完”一致。"
+        },
+        {
+          "source_zh": "讲义 Breaking Down Cheques",
+          "text_zh": "扫台面时看大筹在不在最下面。讲义的切筹规则见筹码颜色页。"
+        }
+      ],
+      "rule_ids": [
+        "match",
+        "insurance",
+        "cheques",
+        "policies"
+      ]
+    },
+    {
+      "id": "v25",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 2,
+      "title": "Match the Dealer comes first",
+      "note": "开局前先结完 Match the Dealer：先收输的，再赔赢的。两对不同花 6 比 1，一对同花（他叫 perfect match）14 比 1，一对不同花 3 比 1。",
+      "path": "school/v25-match-the-dealer-first.mp4",
+      "duration": "2:11",
+      "duration_sec": 130.8,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en，带逐词时间），不是讲义。录音里的 backs、butts 按上下文改成 bets，four 改成 floor。讲师嘴里的 perfect match 指一对同花配对，按讲义是 14 to 1；他用 $45 = $25 + $20 分开算：7×5 → 350，4×7 → 280，合计 630，正好是 45×14。“it's more than 150” 之后他就向楼面报赔额；$60 那手他说不用 check。下一条视频（超过 150 要楼面同意）讲师说：超过 150 要先喊出来、等楼面同意。",
+      "transcript_en": "Everything to do with Match the Dealer is done and over with before we start the game. So, losing bets. Winner, this lost. Winner, this lost. Lock up the bets. This won, this lost. Lock up the bets. Now, I'm going to pay the winners. I have two non-suited matches, paid 6 to 1. So, 50 times 6. Well, 50 times 3 is 150. Double it: 300. And it's more than 150. 300 going out on the match. Very nice job, sir. Go to the next one. Different colors. Break it down. It looks like I have 45, right? Well, this is a perfect match. Not a problem. 7 times 5: 350. And she goes, \"Can I get black, please?\" Sure. 350. Twenty times... or, I'm sorry, 4 times 7 is 28: 280. 280. Make it look pretty. Put it together. Break it down. 630 going out on a match, six black by request. Now notice, I'm not saying \"perfect match.\" The floor should know what they're doing, okay? They say go ahead. Very nice job. And then I keep going down the line. 13. This is a non-suited match, $20. How much is it going to pay? 60? 60. I'm using the money off my left side of the rack, because I'm on the left side of the table. I'm just going to cut out 60. 60 going out on the match. Very nice job. Do I need to check? No. Game on. 12. And now we're starting the game. Okay.",
+      "transcript_zh": "Match the Dealer 的事，全部要在开始这一局之前做完。先处理输的注。这个赢，这个输；这个赢，这个输。把输的注收进去。这个赢了，这个输了。输的收进去。现在来赔赢的。这里是两对不同花色的配对（non-suited match），赔 6 比 1。所以是 50 乘 6。50 乘 3 是 150。再翻倍：300。而且超过 150 了。（向楼面喊）配对赔出 300。做得好，先生。看下一个。颜色不一样，拆开来算。看起来这里是 45，对吧？这是一对同花配对（perfect match）。没问题。7 乘 5：350（25 的部分）。她说：“可以给我黑色的吗？”当然可以。350。20 乘……不对，4 乘 7 是 28：280（20 的部分）。280。摆整齐好看。合在一起，再拆开给人看。配对赔出 630，客人要求给 6 个黑的。注意，我没有喊 perfect match。楼面自己知道该怎么看。楼面说可以。做得好。然后我沿着桌子继续往下。13。这是一对不同花色的配对，$20。要赔多少？60？对，60。我用筹码架左边的钱，因为我在桌子左边。直接切出 60。配对赔出 60。做得好。要请楼面确认吗？不用。开始这局。12。现在才开始这一局。",
+      "cues": [
+        {
+          "t": 1.0,
+          "en": "Everything to do with Match the Dealer is done and over with before we start the game.",
+          "zh": "Match the Dealer 的事，全部要在开始这一局之前做完。"
+        },
+        {
+          "t": 6.7,
+          "en": "So, losing bets.",
+          "zh": "先处理输的注。"
+        },
+        {
+          "t": 8.8,
+          "en": "Winner, this lost. Winner, this lost.",
+          "zh": "这个赢，这个输；这个赢，这个输。"
+        },
+        {
+          "t": 12.8,
+          "en": "Lock up the bets.",
+          "zh": "把输的注收进去。"
+        },
+        {
+          "t": 15.2,
+          "en": "This won, this lost.",
+          "zh": "这个赢了，这个输了。"
+        },
+        {
+          "t": 17.1,
+          "en": "Lock up the bets.",
+          "zh": "输的收进去。"
+        },
+        {
+          "t": 18.8,
+          "en": "Now, I'm going to pay the winners.",
+          "zh": "现在来赔赢的。"
+        },
+        {
+          "t": 21.1,
+          "en": "I have two non-suited matches, paid 6 to 1.",
+          "zh": "这里是两对不同花色的配对（non-suited match），赔 6 比 1。"
+        },
+        {
+          "t": 25.1,
+          "en": "So, 50 times 6.",
+          "zh": "所以是 50 乘 6。"
+        },
+        {
+          "t": 26.7,
+          "en": "Well, 50 times 3 is 150.",
+          "zh": "50 乘 3 是 150。"
+        },
+        {
+          "t": 29.3,
+          "en": "Double it: 300. And it's more than 150.",
+          "zh": "再翻倍：300。而且超过 150 了。"
+        },
+        {
+          "t": 37.5,
+          "en": "300 going out on the match.",
+          "zh": "（向楼面喊）配对赔出 300。"
+        },
+        {
+          "t": 39.7,
+          "en": "Very nice job, sir.",
+          "zh": "做得好，先生。"
+        },
+        {
+          "t": 43.4,
+          "en": "Go to the next one.",
+          "zh": "看下一个。"
+        },
+        {
+          "t": 45.0,
+          "en": "Different colors. Break it down.",
+          "zh": "颜色不一样，拆开来算。"
+        },
+        {
+          "t": 47.4,
+          "en": "It looks like I have 45, right?",
+          "zh": "看起来这里是 45，对吧？"
+        },
+        {
+          "t": 51.9,
+          "en": "Well, this is a perfect match. Not a problem.",
+          "zh": "这是一对同花配对（perfect match）。没问题。"
+        },
+        {
+          "t": 55.8,
+          "en": "7 times 5: 350.",
+          "zh": "7 乘 5：350（25 的部分）。"
+        },
+        {
+          "t": 57.9,
+          "en": "And she goes, \"Can I get black, please?\" Sure.",
+          "zh": "她说：“可以给我黑色的吗？”当然可以。"
+        },
+        {
+          "t": 59.7,
+          "en": "350. Twenty times... or, I'm sorry, 4 times 7 is 28: 280.",
+          "zh": "350。20 乘……不对，4 乘 7 是 28：280（20 的部分）。"
+        },
+        {
+          "t": 72.5,
+          "en": "280. Make it look pretty.",
+          "zh": "280。摆整齐好看。"
+        },
+        {
+          "t": 76.4,
+          "en": "Put it together. Break it down.",
+          "zh": "合在一起，再拆开给人看。"
+        },
+        {
+          "t": 83.7,
+          "en": "630 going out on a match, six black by request.",
+          "zh": "配对赔出 630，客人要求给 6 个黑的。"
+        },
+        {
+          "t": 89.1,
+          "en": "Now notice, I'm not saying \"perfect match.\" The floor should know what they're doing, okay?",
+          "zh": "注意，我没有喊 perfect match。楼面自己知道该怎么看。"
+        },
+        {
+          "t": 94.3,
+          "en": "They say go ahead. Very nice job.",
+          "zh": "楼面说可以。做得好。"
+        },
+        {
+          "t": 99.6,
+          "en": "And then I keep going down the line.",
+          "zh": "然后我沿着桌子继续往下。"
+        },
+        {
+          "t": 101.7,
+          "en": "13. This is a non-suited match, $20. How much is it going to pay?",
+          "zh": "13。这是一对不同花色的配对，$20。要赔多少？"
+        },
+        {
+          "t": 105.9,
+          "en": "60? 60.",
+          "zh": "60？对，60。"
+        },
+        {
+          "t": 108.5,
+          "en": "I'm using the money off my left side of the rack, because I'm on the left side of the table.",
+          "zh": "我用筹码架左边的钱，因为我在桌子左边。"
+        },
+        {
+          "t": 113.3,
+          "en": "I'm just going to cut out 60.",
+          "zh": "直接切出 60。"
+        },
+        {
+          "t": 117.5,
+          "en": "60 going out on the match. Very nice job.",
+          "zh": "配对赔出 60。做得好。"
+        },
+        {
+          "t": 122.2,
+          "en": "Do I need to check? No. Game on.",
+          "zh": "要请楼面确认吗？不用。开始这局。"
+        },
+        {
+          "t": 125.0,
+          "en": "12. And now we're starting the game. Okay.",
+          "zh": "12。现在才开始这一局。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "Match the Dealer",
+          "term_zh": "边注：客人的牌和荷官明牌配对",
+          "heard_as": "everything to do with Match the Dealer"
+        },
+        {
+          "term_en": "non-suited match",
+          "term_zh": "点数相同、花色不同的配对",
+          "heard_as": "two non-suited matches, paid 6 to 1"
+        },
+        {
+          "term_en": "perfect match",
+          "term_zh": "讲师对同花配对的叫法（讲义写 Suited Match）",
+          "heard_as": "this is a perfect match"
+        },
+        {
+          "term_en": "lock up",
+          "term_zh": "把输的注收进筹码架",
+          "heard_as": "lock up the bets"
+        },
+        {
+          "term_en": "going out on the match",
+          "term_zh": "向楼面报：这笔配对赔出去了",
+          "heard_as": "300 going out on the match"
+        },
+        {
+          "term_en": "break it down",
+          "term_zh": "把一笔注按颜色拆开算",
+          "heard_as": "different colors, break it down"
+        },
+        {
+          "term_en": "by request",
+          "term_zh": "按客人要求（换颜色）",
+          "heard_as": "six black by request"
+        },
+        {
+          "term_en": "game on",
+          "term_zh": "边注结完，开始这一局",
+          "heard_as": "do I need to check? No. Game on."
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "Everything to do with Match the Dealer is done and over with before we start the game.",
+          "zh": "Match the Dealer 的事，全部要在开始这一局之前做完。"
+        },
+        {
+          "en": "I have two non-suited matches, paid 6 to 1.",
+          "zh": "这里是两对不同花色的配对（non-suited match），赔 6 比 1。"
+        },
+        {
+          "en": "300 going out on the match.",
+          "zh": "（向楼面喊）配对赔出 300。"
+        },
+        {
+          "en": "7 times 5: 350.",
+          "zh": "7 乘 5：350（25 的部分）。"
+        },
+        {
+          "en": "630 going out on a match, six black by request.",
+          "zh": "配对赔出 630，客人要求给 6 个黑的。"
+        },
+        {
+          "en": "13. This is a non-suited match, $20. How much is it going to pay?",
+          "zh": "13。这是一对不同花色的配对，$20。要赔多少？"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "When is everything to do with Match the Dealer finished?",
+          "q_zh": "Match the Dealer 什么时候要全部做完？",
+          "answer_en": "Before we start the game.",
+          "answer_zh": "开始这一局之前。",
+          "choices": [
+            {
+              "en": "Before we start the game.",
+              "zh": "开始这一局之前。"
+            },
+            {
+              "en": "After the dealer hits.",
+              "zh": "荷官补完牌之后。"
+            },
+            {
+              "en": "After insurance is paid.",
+              "zh": "保险赔完之后。"
+            },
+            {
+              "en": "At the end of the shoe.",
+              "zh": "一靴牌结束时。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did he do first: pay winners or take losing bets?",
+          "q_zh": "他先做哪一步：赔赢的，还是收输的？",
+          "answer_en": "Take the losing bets first.",
+          "answer_zh": "先收输的注。",
+          "choices": [
+            {
+              "en": "Pay the winners first.",
+              "zh": "先赔赢的。"
+            },
+            {
+              "en": "Take the losing bets first.",
+              "zh": "先收输的注。"
+            },
+            {
+              "en": "Call the floor first.",
+              "zh": "先叫楼面。"
+            },
+            {
+              "en": "Start the game first.",
+              "zh": "先开局。"
+            }
+          ]
+        },
+        {
+          "q_en": "Two non-suited matches on $50. How did he get the payout?",
+          "q_zh": "$50 中两对不同花，他是怎么算的？",
+          "answer_en": "50 times 3 is 150, double it: 300.",
+          "answer_zh": "50 乘 3 是 150，再翻倍：300。",
+          "choices": [
+            {
+              "en": "50 times 3, that's it: 150.",
+              "zh": "50 乘 3，就是 150。"
+            },
+            {
+              "en": "50 times 14: 700.",
+              "zh": "50 乘 14：700。"
+            },
+            {
+              "en": "50 times 3 is 150, double it: 300.",
+              "zh": "50 乘 3 是 150，再翻倍：300。"
+            },
+            {
+              "en": "50 times 28: 1,400.",
+              "zh": "50 乘 28：1,400。"
+            }
+          ]
+        },
+        {
+          "q_en": "The $45 perfect match paid 630. How did he break it down?",
+          "q_zh": "$45 的 perfect match 赔 630，他怎么拆？",
+          "answer_en": "350 for the 25, and 280 for the 20.",
+          "answer_zh": "25 的部分 350，20 的部分 280。",
+          "choices": [
+            {
+              "en": "350 for the 25, and 280 for the 20.",
+              "zh": "25 的部分 350，20 的部分 280。"
+            },
+            {
+              "en": "45 times 6.",
+              "zh": "45 乘 6。"
+            },
+            {
+              "en": "600 plus 30.",
+              "zh": "600 加 30。"
+            },
+            {
+              "en": "He asked the floor.",
+              "zh": "他问了楼面。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did the guest ask for?",
+          "q_zh": "客人要求什么？",
+          "answer_en": "Black, please.",
+          "answer_zh": "请给黑色的。",
+          "choices": [
+            {
+              "en": "All green.",
+              "zh": "全给绿的。"
+            },
+            {
+              "en": "Cash.",
+              "zh": "现金。"
+            },
+            {
+              "en": "A new shoe.",
+              "zh": "换一靴牌。"
+            },
+            {
+              "en": "Black, please.",
+              "zh": "请给黑色的。"
+            }
+          ]
+        },
+        {
+          "q_en": "Why did he use money from the left side of the rack?",
+          "q_zh": "他为什么用筹码架左边的钱？",
+          "answer_en": "Because he was on the left side of the table.",
+          "answer_zh": "因为他在桌子左边。",
+          "choices": [
+            {
+              "en": "Because the floor said so.",
+              "zh": "因为楼面让他这样。"
+            },
+            {
+              "en": "Because he was on the left side of the table.",
+              "zh": "因为他在桌子左边。"
+            },
+            {
+              "en": "Because it was all reds.",
+              "zh": "因为那边全是红的。"
+            },
+            {
+              "en": "Because it was a side bet.",
+              "zh": "因为是边注。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "开局前先把 Match the Dealer 结掉：先收输的边注，再从近的一边赔赢的。两对不同花赔 6 比 1，$50 就是 50×3=150 再翻倍 300。$45 的同花配对（讲师叫 perfect match）按颜色拆：25 的部分 350，20 的部分 280，合计 630，客人要黑的就给 6 个黑。大额要向楼面报“630 going out on a match”，但不用喊 perfect match。一对不同花 $20 赔 60，小额不用 check。全部结完才 Game on。",
+        "points": [
+          {
+            "t": 1.0,
+            "zh": "Match the Dealer 在开局前做完。"
+          },
+          {
+            "t": 6.7,
+            "zh": "先收输的，再赔赢的。"
+          },
+          {
+            "t": 21.1,
+            "zh": "两对不同花 6 比 1：50×3 再翻倍 = 300。"
+          },
+          {
+            "t": 45.0,
+            "zh": "不同颜色的注拆开算：25 和 20 分别算。"
+          },
+          {
+            "t": 83.7,
+            "zh": "向楼面报赔额，按客人要求给黑筹。"
+          },
+          {
+            "t": 89.1,
+            "zh": "不用喊 perfect match，楼面自己会看。"
+          },
+          {
+            "t": 101.7,
+            "zh": "一对不同花 $20 赔 60。"
+          },
+          {
+            "t": 108.5,
+            "zh": "坐在哪边就用筹码架哪边的钱。"
+          },
+          {
+            "t": 122.2,
+            "zh": "小额不用 check，结完才开局。"
+          }
+        ],
+        "mistakes_zh": [
+          "还没结完 Match the Dealer 就开始发牌。",
+          "先赔后收，桌面乱。",
+          "$45 当一个数硬乘，不按颜色拆。",
+          "大额赔付不向楼面报。",
+          "跨到筹码架另一边拿钱。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义 Match the Dealer 赔率表",
+          "text_zh": "讲义：1 Unsuited 3 to 1，2 Unsuited 6 to 1，1 Suited 14 to 1，1 Suited + 1 Unsuited 17 to 1，2 Suited 28 to 1。这条视频里：两对不同花 6 比 1（$50→$300），一对同花 $45→$630（=14 比 1），一对不同花 $20→$60（=3 比 1），都和讲义一致。讲师把同花配对叫 perfect match，讲义叫 Suited Match。"
+        },
+        {
+          "source_zh": "讲义 Insurance",
+          "text_zh": "讲义写：荷官明牌是 A 时，先结 Match the Dealer 和 Kings Bounty，再喊 Insurance Open。这条视频说边注在开局前全部结完，两者不冲突。讲义没写多少钱以上要报楼面；讲师在另一条里说超过 150 要楼面同意，以学校为准。"
+        }
+      ],
+      "rule_ids": [
+        "match",
+        "insurance",
+        "cheques"
+      ]
+    },
+    {
+      "id": "v26",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 3,
+      "title": "Over 150: call it, wait for the floor",
+      "note": "150 以内喊完就赔。超过 150 要先喊 “180 going out on the match”，等楼面看过再给。不主动给黑筹；大筹在下，放在原注上面交出去。",
+      "path": "school/v26-over-150-wait-for-floor.mp4",
+      "duration": "1:20",
+      "duration_sec": 80.0,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。0:21 学员的回答听不清（录成 thumb rule），字幕没写。0:51 讲师边切边数，录到的 175 是数到一半的数，字幕只写结果 180。“on top of the back / bread” 按上下文是 bet、red。150 这个线是讲师说的，讲义没写，以学校为准。",
+      "transcript_en": "So if it's 150, say it and go. 150 going out on a match. And you're going to put it and hand it off. And if it's multicolored, what do we have to do? First thing we have to do? (A student answers.) Exactly. How much is it going to pay? 180, right? 60 times 3 is 180. Now, am I going to give out black? No. You don't give out black unless they ask for it or your floor tells you to. See, now look: I'm cutting it out. This is how we count as dealers: 180. Now, it's more than 150. Do we need permission? Yes. 180 going out on a match. They'll look over and say \"send it.\" Stack it up. Always biggest cheques at the bottom. And you're going to put it on top of the bet. Put it right on top of the red, right on top of the green. Really nice job. So I can hand it off, okay?",
+      "transcript_zh": "所以 150 的话，喊出来就赔。配对赔出 150。摆好，交出去。如果是几种颜色混在一起，要怎么做？第一件事是什么？（学员回答。）没错。赔多少？180，对吧？60 乘 3 是 180。那我要给黑筹吗？不给。除非客人要，或者楼面叫你给，否则不给黑的。看，我在切。荷官就是这样数的：180。现在超过 150 了。要不要得到允许？要。（向楼面喊）配对赔出 180。楼面看过，说可以给。摞起来。大筹永远放最下面。然后放在原注上面。就放在红的上面、绿的上面。做得很好。这样就可以交出去了。",
+      "cues": [
+        {
+          "t": 0.0,
+          "en": "So if it's 150, say it and go.",
+          "zh": "所以 150 的话，喊出来就赔。"
+        },
+        {
+          "t": 3.8,
+          "en": "150 going out on a match. And you're going to put it and hand it off.",
+          "zh": "配对赔出 150。摆好，交出去。"
+        },
+        {
+          "t": 12.1,
+          "en": "And if it's multicolored, what do we have to do? First thing we have to do?",
+          "zh": "如果是几种颜色混在一起，要怎么做？第一件事是什么？"
+        },
+        {
+          "t": 20.9,
+          "en": "(A student answers.) Exactly. How much is it going to pay?",
+          "zh": "（学员回答。）没错。赔多少？"
+        },
+        {
+          "t": 27.6,
+          "en": "180, right? 60 times 3 is 180.",
+          "zh": "180，对吧？60 乘 3 是 180。"
+        },
+        {
+          "t": 36.7,
+          "en": "Now, am I going to give out black?",
+          "zh": "那我要给黑筹吗？"
+        },
+        {
+          "t": 40.1,
+          "en": "No. You don't give out black unless they ask for it or your floor tells you to.",
+          "zh": "不给。除非客人要，或者楼面叫你给，否则不给黑的。"
+        },
+        {
+          "t": 46.6,
+          "en": "See, now look: I'm cutting it out. This is how we count as dealers: 180.",
+          "zh": "看，我在切。荷官就是这样数的：180。"
+        },
+        {
+          "t": 56.4,
+          "en": "Now, it's more than 150. Do we need permission? Yes.",
+          "zh": "现在超过 150 了。要不要得到允许？要。"
+        },
+        {
+          "t": 61.7,
+          "en": "180 going out on a match.",
+          "zh": "（向楼面喊）配对赔出 180。"
+        },
+        {
+          "t": 63.4,
+          "en": "They'll look over and say \"send it.\"",
+          "zh": "楼面看过，说可以给。"
+        },
+        {
+          "t": 65.7,
+          "en": "Stack it up. Always biggest cheques at the bottom.",
+          "zh": "摞起来。大筹永远放最下面。"
+        },
+        {
+          "t": 69.6,
+          "en": "And you're going to put it on top of the bet.",
+          "zh": "然后放在原注上面。"
+        },
+        {
+          "t": 72.8,
+          "en": "Put it right on top of the red, right on top of the green. Really nice job.",
+          "zh": "就放在红的上面、绿的上面。做得很好。"
+        },
+        {
+          "t": 77.1,
+          "en": "So I can hand it off, okay?",
+          "zh": "这样就可以交出去了。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "say it and go",
+          "term_zh": "喊出来就赔",
+          "heard_as": "if it's 150, say it and go"
+        },
+        {
+          "term_en": "multicolored",
+          "term_zh": "几种颜色混在一起的注",
+          "heard_as": "if it's multicolored"
+        },
+        {
+          "term_en": "permission",
+          "term_zh": "楼面的同意",
+          "heard_as": "do we need permission"
+        },
+        {
+          "term_en": "send it",
+          "term_zh": "楼面说可以给",
+          "heard_as": "they'll look over and say send it"
+        },
+        {
+          "term_en": "biggest cheques at the bottom",
+          "term_zh": "大面额筹码放最下面",
+          "heard_as": "always biggest cheques at the bottom"
+        },
+        {
+          "term_en": "on top of the bet",
+          "term_zh": "放在原注上面",
+          "heard_as": "put it on top of the bet"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "So if it's 150, say it and go.",
+          "zh": "所以 150 的话，喊出来就赔。"
+        },
+        {
+          "en": "No. You don't give out black unless they ask for it or your floor tells you to.",
+          "zh": "不给。除非客人要，或者楼面叫你给，否则不给黑的。"
+        },
+        {
+          "en": "Now, it's more than 150. Do we need permission? Yes.",
+          "zh": "现在超过 150 了。要不要得到允许？要。"
+        },
+        {
+          "en": "Stack it up. Always biggest cheques at the bottom.",
+          "zh": "摞起来。大筹永远放最下面。"
+        },
+        {
+          "en": "And you're going to put it on top of the bet.",
+          "zh": "然后放在原注上面。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "If the pay is 150, what do you do?",
+          "q_zh": "赔额是 150 时怎么做？",
+          "answer_en": "Say it and go.",
+          "answer_zh": "喊出来就赔。",
+          "choices": [
+            {
+              "en": "Say it and go.",
+              "zh": "喊出来就赔。"
+            },
+            {
+              "en": "Wait for the floor.",
+              "zh": "等楼面。"
+            },
+            {
+              "en": "Pay in black.",
+              "zh": "用黑筹赔。"
+            },
+            {
+              "en": "Ask the guest.",
+              "zh": "问客人。"
+            }
+          ]
+        },
+        {
+          "q_en": "A $60 non-suited match pays what?",
+          "q_zh": "$60 一对不同花赔多少？",
+          "answer_en": "180.",
+          "answer_zh": "180。",
+          "choices": [
+            {
+              "en": "120.",
+              "zh": "120。"
+            },
+            {
+              "en": "360.",
+              "zh": "360。"
+            },
+            {
+              "en": "180.",
+              "zh": "180。"
+            },
+            {
+              "en": "840.",
+              "zh": "840。"
+            }
+          ]
+        },
+        {
+          "q_en": "When do you give out black?",
+          "q_zh": "什么时候给黑筹？",
+          "answer_en": "Only if they ask or the floor tells you to.",
+          "answer_zh": "只有客人要或楼面叫你给时。",
+          "choices": [
+            {
+              "en": "Always on big pays.",
+              "zh": "大额都给。"
+            },
+            {
+              "en": "Only if they ask or the floor tells you to.",
+              "zh": "只有客人要或楼面叫你给时。"
+            },
+            {
+              "en": "Never.",
+              "zh": "从来不给。"
+            },
+            {
+              "en": "Only on insurance.",
+              "zh": "只有保险。"
+            }
+          ]
+        },
+        {
+          "q_en": "The pay is over 150. What do you need?",
+          "q_zh": "赔额超过 150，需要什么？",
+          "answer_en": "Permission from the floor.",
+          "answer_zh": "楼面的同意。",
+          "choices": [
+            {
+              "en": "A new deck.",
+              "zh": "新牌。"
+            },
+            {
+              "en": "The guest's ID.",
+              "zh": "客人证件。"
+            },
+            {
+              "en": "Nothing.",
+              "zh": "什么都不用。"
+            },
+            {
+              "en": "Permission from the floor.",
+              "zh": "楼面的同意。"
+            }
+          ]
+        },
+        {
+          "q_en": "How do you stack the pay?",
+          "q_zh": "赔额怎么摞？",
+          "answer_en": "Biggest cheques at the bottom.",
+          "answer_zh": "大筹在最下面。",
+          "choices": [
+            {
+              "en": "Biggest cheques at the bottom.",
+              "zh": "大筹在最下面。"
+            },
+            {
+              "en": "Smallest at the bottom.",
+              "zh": "小筹在最下面。"
+            },
+            {
+              "en": "Any order.",
+              "zh": "随便。"
+            },
+            {
+              "en": "Reds on top of black only.",
+              "zh": "只能红在黑上。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "赔 Match the Dealer 时说的话和摆法。150 以内：喊 “150 going out on a match” 就赔。几种颜色混在一起的注先拆开算：$60 一对不同花 = 180。除非客人要或楼面叫你给，否则不给黑筹。超过 150 要得到允许：喊 “180 going out on a match”，楼面看过说可以再给。摞的时候大筹在最下面，放在原注上面（红的、绿的上面），再交出去。",
+        "points": [
+          {
+            "t": 0.0,
+            "zh": "150 以内喊完就赔。"
+          },
+          {
+            "t": 12.1,
+            "zh": "多种颜色的注先拆开算。"
+          },
+          {
+            "t": 40.1,
+            "zh": "不主动给黑筹。"
+          },
+          {
+            "t": 56.4,
+            "zh": "超过 150 要楼面同意。"
+          },
+          {
+            "t": 65.7,
+            "zh": "大筹在下，放原注上。"
+          }
+        ],
+        "mistakes_zh": [
+          "超过 150 没等楼面就给。",
+          "客人没要就给黑筹。",
+          "小筹压在大筹下面。",
+          "赔额放在原注旁边，不放上面。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义未写",
+          "text_zh": "讲义没写多少钱以上要楼面同意。这条里讲师说超过 150 要得到允许，以学校为准。"
+        },
+        {
+          "source_zh": "讲义 Match the Dealer 赔率表",
+          "text_zh": "讲义：1 Unsuited Match 3 to 1。$60 → $180，和视频一致。"
+        }
+      ],
+      "rule_ids": [
+        "match",
+        "policies",
+        "cheques"
+      ]
+    },
+    {
+      "id": "v27",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 4,
+      "title": "The key: 7 times the reds, add a zero",
+      "note": "同花配对的窍门：每个红筹（$5）赔 70。几个红就 7 乘几，再补个 0：1 个 70，2 个 140，3 个 210，4 个 280。不用 70+70+70 地加。",
+      "path": "school/v27-match-key-seven-times-add-zero.mp4",
+      "duration": "3:40",
+      "duration_sec": 220.0,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。“$14” 按上下文是 14 to 1。“Jack it up” 按上下文写成 stack it up。1:10 讲师问“记不记得之前给你们的窍门”，后面一个词听不清（录成 a full statues），字幕写成 earlier；后面的 “5 plus 2, 10 plus 0 / double the check and add a zero” 是那个旧窍门，视频里没讲完整。1:51 学员答的数听不清，字幕没写具体数。结尾 3:17 之后是学员七嘴八舌（5、5、25……），字幕只写大意。",
+      "transcript_en": "Start the game, right? All right, what do we have here? One suited match. And what does that pay? 14 to 1. So you know what? You could grab a bunch of red. You could cut out 5, 10, 14, right? 14 to 1. We're using units. How much is it? $70 going out on a match. And then hand it off, right? Or here's another way. How many nickels are in a quarter? Five, right? Five, ten, fourteen... seventy going out on a match. Stack it up and hand it off, right? That's okay. But what happens if you get bigger numbers like this? You're not going to cut out 14 nickels four different times, okay? So I have a key for you. Does anyone remember the key I gave you earlier? 5 plus 2... Double the cheque and then add a zero, remember that? I'm going to give you a key. It's going to make things very simple. It's probably one of the simplest ways of doing it. I want you to think of something. If we had this right here, and I asked you, how much does that pay? $70. Yeah, it does. $70, right? Okay. What happens if I did this? $140, right? What happens if I asked you again? (Students answer.) And what happens if I asked you one more time? $280. Okay, 280. Right now what you're doing in your head is: 70 plus 70 is 140, and then when I add another one, 140 plus 70 is 210, right? Is that what you're doing? I'm going to simplify it for you guys, and here's my key. The key is this: 7 times how many red cheques, add a 0. So, 7 times what? 7 times 1, right? Is 7, add a 0: 70. 7 times what? 2. Is what? 14. Add a 0: 140. Seven times what? Three. Three is what? Twenty-one, zero. You see where we're going with this? Instead of going 70, 140, 210, 280, what I'm doing is 7, 14, 21, 28, and you just add the zero. Does that make sense? So if we had something like this, how much is it going to pay? Don't make it harder than what it is. How did you do that? (Students talk it through: 5, 5, 25...) Because I said: what's the key?",
+      "transcript_zh": "开始这局，对吧？好，这里是什么？一对同花配对。赔多少？14 比 1。那你知道吗，你可以抓一把红的。可以切出 5、10、14 个，对吧？14 比 1，按“个”来数。多少？配对赔出 $70。然后交给客人。或者换个方法。一个 25 里有几个 5？5 个，对吧？5、10、14……配对赔出 70。摞好，交出去，对吧？这样也行。但注大了怎么办？你不会切四次 14 个红的吧？所以我给你们一个窍门。还记得我之前给的窍门吗？5 加 2……把筹码翻倍再补个 0，记得吗？我给你们一个窍门，会让事情变得很简单。大概是最简单的做法之一。你们想一想。如果这里放这个，我问你赔多少？$70。没错。$70，对吧？好。如果我这样放呢？$140，对吧？再加一个呢？（学员回答。）再加一个呢？$280。好，280。你们现在脑子里是在算：70 加 70 是 140，再加一个就是 140 加 70 等于 210，对吧？是不是这样算的？我给你们简化一下，这是我的窍门。窍门就是：7 乘几个红筹，再补一个 0。7 乘几？7 乘 1，对吧？是 7，补 0：70。7 乘几？2。等于？14。补 0：140。7 乘几？3。等于？21，补 0。看出来了吧？不用 70、140、210、280 这样一路加，我只想 7、14、21、28，再补个 0。明白吗？那如果是这样，赔多少？别把它想得比实际更难。你是怎么算的？（学员们边说边算：5、5、25……）因为我说了：窍门是什么？",
+      "cues": [
+        {
+          "t": 0.0,
+          "en": "Start the game, right? All right, what do we have here?",
+          "zh": "开始这局，对吧？好，这里是什么？"
+        },
+        {
+          "t": 4.8,
+          "en": "One suited match. And what does that pay?",
+          "zh": "一对同花配对。赔多少？"
+        },
+        {
+          "t": 9.2,
+          "en": "14 to 1. So you know what? You could grab a bunch of red.",
+          "zh": "14 比 1。那你知道吗，你可以抓一把红的。"
+        },
+        {
+          "t": 17.1,
+          "en": "You could cut out 5, 10, 14, right? 14 to 1. We're using units.",
+          "zh": "可以切出 5、10、14 个，对吧？14 比 1，按“个”来数。"
+        },
+        {
+          "t": 26.9,
+          "en": "How much is it? $70 going out on a match. And then hand it off, right?",
+          "zh": "多少？配对赔出 $70。然后交给客人。"
+        },
+        {
+          "t": 36.9,
+          "en": "Or here's another way. How many nickels are in a quarter? Five, right?",
+          "zh": "或者换个方法。一个 25 里有几个 5？5 个，对吧？"
+        },
+        {
+          "t": 48.2,
+          "en": "Five, ten, fourteen... seventy going out on a match.",
+          "zh": "5、10、14……配对赔出 70。"
+        },
+        {
+          "t": 56.4,
+          "en": "Stack it up and hand it off, right? That's okay.",
+          "zh": "摞好，交出去，对吧？这样也行。"
+        },
+        {
+          "t": 60.0,
+          "en": "But what happens if you get bigger numbers like this? You're not going to cut out 14 nickels four different times, okay?",
+          "zh": "但注大了怎么办？你不会切四次 14 个红的吧？"
+        },
+        {
+          "t": 67.2,
+          "en": "So I have a key for you. Does anyone remember the key I gave you earlier?",
+          "zh": "所以我给你们一个窍门。还记得我之前给的窍门吗？"
+        },
+        {
+          "t": 75.2,
+          "en": "5 plus 2... Double the cheque and then add a zero, remember that?",
+          "zh": "5 加 2……把筹码翻倍再补个 0，记得吗？"
+        },
+        {
+          "t": 84.0,
+          "en": "I'm going to give you a key. It's going to make things very simple.",
+          "zh": "我给你们一个窍门，会让事情变得很简单。"
+        },
+        {
+          "t": 88.8,
+          "en": "It's probably one of the simplest ways of doing it.",
+          "zh": "大概是最简单的做法之一。"
+        },
+        {
+          "t": 91.4,
+          "en": "I want you to think of something.",
+          "zh": "你们想一想。"
+        },
+        {
+          "t": 94.4,
+          "en": "If we had this right here, and I asked you, how much does that pay?",
+          "zh": "如果这里放这个，我问你赔多少？"
+        },
+        {
+          "t": 99.8,
+          "en": "$70. Yeah, it does. $70, right?",
+          "zh": "$70。没错。$70，对吧？"
+        },
+        {
+          "t": 104.8,
+          "en": "Okay. What happens if I did this? $140, right?",
+          "zh": "好。如果我这样放呢？$140，对吧？"
+        },
+        {
+          "t": 109.5,
+          "en": "What happens if I asked you again? (Students answer.)",
+          "zh": "再加一个呢？（学员回答。）"
+        },
+        {
+          "t": 112.1,
+          "en": "And what happens if I asked you one more time? $280.",
+          "zh": "再加一个呢？$280。"
+        },
+        {
+          "t": 114.1,
+          "en": "Okay, 280. Right now what you're doing in your head is: 70 plus 70 is 140,",
+          "zh": "好，280。你们现在脑子里是在算：70 加 70 是 140，"
+        },
+        {
+          "t": 121.9,
+          "en": "and then when I add another one, 140 plus 70 is 210, right? Is that what you're doing?",
+          "zh": "再加一个就是 140 加 70 等于 210，对吧？是不是这样算的？"
+        },
+        {
+          "t": 129.7,
+          "en": "I'm going to simplify it for you guys, and here's my key.",
+          "zh": "我给你们简化一下，这是我的窍门。"
+        },
+        {
+          "t": 143.0,
+          "en": "The key is this: 7 times how many red cheques, add a 0.",
+          "zh": "窍门就是：7 乘几个红筹，再补一个 0。"
+        },
+        {
+          "t": 151.7,
+          "en": "So, 7 times what? 7 times 1, right? Is 7, add a 0: 70.",
+          "zh": "7 乘几？7 乘 1，对吧？是 7，补 0：70。"
+        },
+        {
+          "t": 159.9,
+          "en": "7 times what? 2. Is what? 14. Add a 0: 140.",
+          "zh": "7 乘几？2。等于？14。补 0：140。"
+        },
+        {
+          "t": 166.7,
+          "en": "Seven times what? Three. Three is what? Twenty-one, zero.",
+          "zh": "7 乘几？3。等于？21，补 0。"
+        },
+        {
+          "t": 172.3,
+          "en": "You see where we're going with this?",
+          "zh": "看出来了吧？"
+        },
+        {
+          "t": 174.6,
+          "en": "Instead of going 70, 140, 210, 280,",
+          "zh": "不用 70、140、210、280 这样一路加，"
+        },
+        {
+          "t": 181.5,
+          "en": "what I'm doing is 7, 14, 21, 28, and you just add the zero. Does that make sense?",
+          "zh": "我只想 7、14、21、28，再补个 0。明白吗？"
+        },
+        {
+          "t": 189.1,
+          "en": "So if we had something like this, how much is it going to pay?",
+          "zh": "那如果是这样，赔多少？"
+        },
+        {
+          "t": 197.5,
+          "en": "Don't make it harder than what it is.",
+          "zh": "别把它想得比实际更难。"
+        },
+        {
+          "t": 202.4,
+          "en": "How did you do that?",
+          "zh": "你是怎么算的？"
+        },
+        {
+          "t": 210.0,
+          "en": "(Students talk it through: 5, 5, 25...)",
+          "zh": "（学员们边说边算：5、5、25……）"
+        },
+        {
+          "t": 217.4,
+          "en": "Because I said: what's the key?",
+          "zh": "因为我说了：窍门是什么？"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "key",
+          "term_zh": "窍门、口诀",
+          "heard_as": "here's my key"
+        },
+        {
+          "term_en": "nickel",
+          "term_zh": "红筹 $5 的俗称",
+          "heard_as": "how many nickels are in a quarter"
+        },
+        {
+          "term_en": "quarter",
+          "term_zh": "绿筹 $25 的俗称",
+          "heard_as": "how many nickels are in a quarter"
+        },
+        {
+          "term_en": "units",
+          "term_zh": "按“个”来数",
+          "heard_as": "we're using units"
+        },
+        {
+          "term_en": "add a zero",
+          "term_zh": "后面补个 0",
+          "heard_as": "7 times how many red cheques, add a 0"
+        },
+        {
+          "term_en": "multiples of 7",
+          "term_zh": "7 的倍数",
+          "heard_as": "7, 14, 21, 28"
+        },
+        {
+          "term_en": "hand it off",
+          "term_zh": "交给客人",
+          "heard_as": "and then hand it off"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "How much is it? $70 going out on a match. And then hand it off, right?",
+          "zh": "多少？配对赔出 $70。然后交给客人。"
+        },
+        {
+          "en": "Or here's another way. How many nickels are in a quarter? Five, right?",
+          "zh": "或者换个方法。一个 25 里有几个 5？5 个，对吧？"
+        },
+        {
+          "en": "The key is this: 7 times how many red cheques, add a 0.",
+          "zh": "窍门就是：7 乘几个红筹，再补一个 0。"
+        },
+        {
+          "en": "what I'm doing is 7, 14, 21, 28, and you just add the zero. Does that make sense?",
+          "zh": "我只想 7、14、21、28，再补个 0。明白吗？"
+        },
+        {
+          "en": "So if we had something like this, how much is it going to pay?",
+          "zh": "那如果是这样，赔多少？"
+        },
+        {
+          "en": "Don't make it harder than what it is.",
+          "zh": "别把它想得比实际更难。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "One red cheque ($5) on a perfect match pays what?",
+          "q_zh": "1 个红筹（$5）的同花配对赔多少？",
+          "answer_en": "$70.",
+          "answer_zh": "$70。",
+          "choices": [
+            {
+              "en": "$14.",
+              "zh": "$14。"
+            },
+            {
+              "en": "$70.",
+              "zh": "$70。"
+            },
+            {
+              "en": "$15.",
+              "zh": "$15。"
+            },
+            {
+              "en": "$140.",
+              "zh": "$140。"
+            }
+          ]
+        },
+        {
+          "q_en": "What is his key?",
+          "q_zh": "他的窍门是什么？",
+          "answer_en": "7 times how many red cheques, add a zero.",
+          "answer_zh": "7 乘几个红筹，再补个 0。",
+          "choices": [
+            {
+              "en": "Count 70 plus 70 plus 70.",
+              "zh": "70 加 70 加 70 地数。"
+            },
+            {
+              "en": "Ask the floor.",
+              "zh": "问楼面。"
+            },
+            {
+              "en": "7 times how many red cheques, add a zero.",
+              "zh": "7 乘几个红筹，再补个 0。"
+            },
+            {
+              "en": "Multiply by 28.",
+              "zh": "乘 28。"
+            }
+          ]
+        },
+        {
+          "q_en": "Using the key, three red cheques pays what?",
+          "q_zh": "用这个窍门，3 个红筹赔多少？",
+          "answer_en": "210.",
+          "answer_zh": "210。",
+          "choices": [
+            {
+              "en": "210.",
+              "zh": "210。"
+            },
+            {
+              "en": "225.",
+              "zh": "225。"
+            },
+            {
+              "en": "150.",
+              "zh": "150。"
+            },
+            {
+              "en": "280.",
+              "zh": "280。"
+            }
+          ]
+        },
+        {
+          "q_en": "How many nickels are in a quarter?",
+          "q_zh": "一个 25 里有几个 5？",
+          "answer_en": "Five.",
+          "answer_zh": "5 个。",
+          "choices": [
+            {
+              "en": "Two.",
+              "zh": "2 个。"
+            },
+            {
+              "en": "Four.",
+              "zh": "4 个。"
+            },
+            {
+              "en": "Ten.",
+              "zh": "10 个。"
+            },
+            {
+              "en": "Five.",
+              "zh": "5 个。"
+            }
+          ]
+        },
+        {
+          "q_en": "Why not cut out 14 nickels for every unit?",
+          "q_zh": "为什么不每次切 14 个红的？",
+          "answer_en": "With bigger bets you'd cut 14 nickels many times.",
+          "answer_zh": "注大了就要切好多次 14 个。",
+          "choices": [
+            {
+              "en": "The guest won't like it.",
+              "zh": "客人不喜欢。"
+            },
+            {
+              "en": "With bigger bets you'd cut 14 nickels many times.",
+              "zh": "注大了就要切好多次 14 个。"
+            },
+            {
+              "en": "It's against the rules.",
+              "zh": "违反规定。"
+            },
+            {
+              "en": "Reds are for the floor.",
+              "zh": "红的是给楼面的。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did he say at the end?",
+          "q_zh": "他最后说了什么？",
+          "answer_en": "Don't make it harder than what it is.",
+          "answer_zh": "别把它想得更难。",
+          "choices": [
+            {
+              "en": "Don't make it harder than what it is.",
+              "zh": "别把它想得更难。"
+            },
+            {
+              "en": "Always use green.",
+              "zh": "永远用绿的。"
+            },
+            {
+              "en": "Call the floor first.",
+              "zh": "先叫楼面。"
+            },
+            {
+              "en": "Memorize 14 to 1.",
+              "zh": "背熟 14 比 1。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "这一条讲同花配对的窍门。一对同花赔 14 比 1：$5 赔 $70。小注可以抓一把红的数 14 个，或者想一个 25 里有 5 个 5。注一大就不能每次数 14 个。窍门：7 乘几个红筹，再补一个 0。1 个红 → 70，2 个 → 140，3 个 → 210，4 个 → 280。不要在脑子里 70 加 70 加 70，只想 7、14、21、28，再补 0。别把它想得更难。",
+        "points": [
+          {
+            "t": 4.8,
+            "zh": "一对同花 14 比 1，$5 赔 $70。"
+          },
+          {
+            "t": 36.9,
+            "zh": "一个 25 里有 5 个 5。"
+          },
+          {
+            "t": 60.0,
+            "zh": "注大了不能一直数 14 个。"
+          },
+          {
+            "t": 143.0,
+            "zh": "窍门：7 × 红筹个数，补 0。"
+          },
+          {
+            "t": 174.6,
+            "zh": "不要 70、140、210 这样加。"
+          },
+          {
+            "t": 197.5,
+            "zh": "别把它想得更难。"
+          }
+        ],
+        "mistakes_zh": [
+          "70 加 70 加 70 一路累加，加错。",
+          "大注也一个一个数 14 个红。",
+          "把一个 25 当成 1 个单位算，忘了它是 5 个 5。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义 Match the Dealer 赔率表",
+          "text_zh": "讲义：1 Suited Match 14 to 1。$5 → $70，$10 → $140，$15 → $210，$20 → $280，讲义的赔付卡也是这些数，和视频的窍门一致。"
+        }
+      ],
+      "rule_ids": [
+        "match",
+        "cheques"
+      ]
+    },
+    {
+      "id": "v28",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 5,
+      "title": "Keep the match pay simple",
+      "note": "同花配对 $20 赔 280；两对同花就是 280 加 280 = 560。别念 28 to 1，拆成自己会的数。",
+      "path": "school/v28-match-pay-keep-it-simple.mp4",
+      "duration": "1:27",
+      "duration_sec": 86.6,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。开头 0:03–0:30 是几个学员同时抢答，录音里只听得出 28、29、45、56 之类的数字，字幕只写大意。讲师说的 perfect match 指一对同花配对（讲义 Suited Match，14 to 1）。“7 times what” 是把 14×20 想成 7×40。“that pays 7.4 to 28 / 2.8 plus 2.8” 按上下文理解为 280 加 280。",
+      "transcript_en": "How much is that here? (Students call out numbers: 28, 29, 28 to 1, 45...) Close, but no. (More guesses: 29, 27, 28...) See, you guys are not doing what I said. (Guesses: 56, 80...) Perfect match: how much does that pay? 7 times... whatever it is? 7 times what? 280. So that pays 280, right? 280. That pays 280. So how much does it pay? 560. 560. See, you've got to do that key. You've got to break it down to what you know. It's very, very simple. Don't overcomplicate things. You're over here saying \"28 to 1.\" Who cares? Don't put 28 to 1. It's just: that pays 280, plus 280. That's how simple it is. Over here, whatever pays for the perfect match, cut it out. Whatever pays for this, cut it out. And it's over with. Okay? I'll write the key on the board.",
+      "transcript_zh": "这里要赔多少？（学员抢着报数：28、29、28 to 1、45……）接近了，但不对。（又有人猜：29、27、28……）你们看，你们没照我说的做。（有人猜：56、80……）同花配对（perfect match）：赔多少？7 乘……乘什么？7 乘多少？280。所以这个赔 280，对吧？280。这个赔 280。那这个（两对）赔多少？560。560。看到没，要用那个窍门。要拆成你自己会算的数。非常非常简单。别把事情搞复杂。你在这边念 “28 to 1”。谁管它？别去想 28 to 1。就是：这个赔 280，再加 280。就这么简单。这边，同花配对该赔多少，就切出来。这边该赔多少，切出来。就结束了。好吗？我把窍门写到板上。",
+      "cues": [
+        {
+          "t": 0.0,
+          "en": "How much is that here?",
+          "zh": "这里要赔多少？"
+        },
+        {
+          "t": 3.6,
+          "en": "(Students call out numbers: 28, 29, 28 to 1, 45...)",
+          "zh": "（学员抢着报数：28、29、28 to 1、45……）"
+        },
+        {
+          "t": 15.6,
+          "en": "Close, but no.",
+          "zh": "接近了，但不对。"
+        },
+        {
+          "t": 16.6,
+          "en": "(More guesses: 29, 27, 28...)",
+          "zh": "（又有人猜：29、27、28……）"
+        },
+        {
+          "t": 23.4,
+          "en": "See, you guys are not doing what I said.",
+          "zh": "你们看，你们没照我说的做。"
+        },
+        {
+          "t": 26.4,
+          "en": "(Guesses: 56, 80...)",
+          "zh": "（有人猜：56、80……）"
+        },
+        {
+          "t": 31.1,
+          "en": "Perfect match: how much does that pay?",
+          "zh": "同花配对（perfect match）：赔多少？"
+        },
+        {
+          "t": 33.9,
+          "en": "7 times... whatever it is? 7 times what?",
+          "zh": "7 乘……乘什么？7 乘多少？"
+        },
+        {
+          "t": 38.8,
+          "en": "280. So that pays 280, right?",
+          "zh": "280。所以这个赔 280，对吧？"
+        },
+        {
+          "t": 41.7,
+          "en": "280. That pays 280.",
+          "zh": "280。这个赔 280。"
+        },
+        {
+          "t": 44.4,
+          "en": "So how much does it pay?",
+          "zh": "那这个（两对）赔多少？"
+        },
+        {
+          "t": 46.8,
+          "en": "560. 560.",
+          "zh": "560。560。"
+        },
+        {
+          "t": 49.9,
+          "en": "See, you've got to do that key.",
+          "zh": "看到没，要用那个窍门。"
+        },
+        {
+          "t": 52.8,
+          "en": "You've got to break it down to what you know.",
+          "zh": "要拆成你自己会算的数。"
+        },
+        {
+          "t": 55.3,
+          "en": "It's very, very simple. Don't overcomplicate things.",
+          "zh": "非常非常简单。别把事情搞复杂。"
+        },
+        {
+          "t": 60.3,
+          "en": "You're over here saying \"28 to 1.\" Who cares? Don't put 28 to 1.",
+          "zh": "你在这边念 “28 to 1”。谁管它？别去想 28 to 1。"
+        },
+        {
+          "t": 64.4,
+          "en": "It's just: that pays 280, plus 280.",
+          "zh": "就是：这个赔 280，再加 280。"
+        },
+        {
+          "t": 70.0,
+          "en": "That's how simple it is.",
+          "zh": "就这么简单。"
+        },
+        {
+          "t": 72.3,
+          "en": "Over here, whatever pays for the perfect match, cut it out.",
+          "zh": "这边，同花配对该赔多少，就切出来。"
+        },
+        {
+          "t": 76.5,
+          "en": "Whatever pays for this, cut it out. And it's over with.",
+          "zh": "这边该赔多少，切出来。就结束了。"
+        },
+        {
+          "t": 81.2,
+          "en": "Okay? I'll write the key on the board.",
+          "zh": "好吗？我把窍门写到板上。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "perfect match",
+          "term_zh": "讲师对一对同花配对的叫法（讲义 Suited Match）",
+          "heard_as": "perfect match, how much does that pay"
+        },
+        {
+          "term_en": "28 to 1",
+          "term_zh": "两对同花的赔率",
+          "heard_as": "you're over here saying 28 to 1"
+        },
+        {
+          "term_en": "break it down",
+          "term_zh": "拆成会算的数",
+          "heard_as": "break it down to what you know"
+        },
+        {
+          "term_en": "overcomplicate",
+          "term_zh": "把事情搞复杂",
+          "heard_as": "don't overcomplicate things"
+        },
+        {
+          "term_en": "cut it out",
+          "term_zh": "从筹码里切出这个数",
+          "heard_as": "whatever pays, cut it out"
+        },
+        {
+          "term_en": "key",
+          "term_zh": "窍门、口诀",
+          "heard_as": "you've got to do that key"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "Perfect match: how much does that pay?",
+          "zh": "同花配对（perfect match）：赔多少？"
+        },
+        {
+          "en": "You've got to break it down to what you know.",
+          "zh": "要拆成你自己会算的数。"
+        },
+        {
+          "en": "It's very, very simple. Don't overcomplicate things.",
+          "zh": "非常非常简单。别把事情搞复杂。"
+        },
+        {
+          "en": "You're over here saying \"28 to 1.\" Who cares? Don't put 28 to 1.",
+          "zh": "你在这边念 “28 to 1”。谁管它？别去想 28 to 1。"
+        },
+        {
+          "en": "It's just: that pays 280, plus 280.",
+          "zh": "就是：这个赔 280，再加 280。"
+        },
+        {
+          "en": "Over here, whatever pays for the perfect match, cut it out.",
+          "zh": "这边，同花配对该赔多少，就切出来。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "One perfect match on $20. What does it pay?",
+          "q_zh": "$20 一对同花配对，赔多少？",
+          "answer_en": "280.",
+          "answer_zh": "280。",
+          "choices": [
+            {
+              "en": "60.",
+              "zh": "60。"
+            },
+            {
+              "en": "280.",
+              "zh": "280。"
+            },
+            {
+              "en": "560.",
+              "zh": "560。"
+            },
+            {
+              "en": "28.",
+              "zh": "28。"
+            }
+          ]
+        },
+        {
+          "q_en": "How did he get 560?",
+          "q_zh": "560 是怎么来的？",
+          "answer_en": "280 plus 280.",
+          "answer_zh": "280 加 280。",
+          "choices": [
+            {
+              "en": "280 plus 280.",
+              "zh": "280 加 280。"
+            },
+            {
+              "en": "20 times 30.",
+              "zh": "20 乘 30。"
+            },
+            {
+              "en": "56 times 100.",
+              "zh": "56 乘 100。"
+            },
+            {
+              "en": "He asked the floor.",
+              "zh": "问了楼面。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did he say about saying \"28 to 1\"?",
+          "q_zh": "他对念 “28 to 1” 怎么说？",
+          "answer_en": "Who cares? Don't put 28 to 1.",
+          "answer_zh": "谁管它，别去想 28 to 1。",
+          "choices": [
+            {
+              "en": "Always say it out loud.",
+              "zh": "一定要大声念出来。"
+            },
+            {
+              "en": "Write it on the felt.",
+              "zh": "写在毡上。"
+            },
+            {
+              "en": "Who cares? Don't put 28 to 1.",
+              "zh": "谁管它，别去想 28 to 1。"
+            },
+            {
+              "en": "Say it to the floor.",
+              "zh": "念给楼面听。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did he tell the students not to do?",
+          "q_zh": "他叫学员不要做什么？",
+          "answer_en": "Don't overcomplicate things.",
+          "answer_zh": "别把事情搞复杂。",
+          "choices": [
+            {
+              "en": "Don't cut chips.",
+              "zh": "别切筹码。"
+            },
+            {
+              "en": "Don't pay side bets.",
+              "zh": "别赔边注。"
+            },
+            {
+              "en": "Don't use the rack.",
+              "zh": "别用筹码架。"
+            },
+            {
+              "en": "Don't overcomplicate things.",
+              "zh": "别把事情搞复杂。"
+            }
+          ]
+        },
+        {
+          "q_en": "After you cut out the pay for each bet, what happens?",
+          "q_zh": "每个注的赔额切出来之后呢？",
+          "answer_en": "It's over with.",
+          "answer_zh": "就结束了。",
+          "choices": [
+            {
+              "en": "You start over.",
+              "zh": "从头再来。"
+            },
+            {
+              "en": "It's over with.",
+              "zh": "就结束了。"
+            },
+            {
+              "en": "You call insurance.",
+              "zh": "喊保险。"
+            },
+            {
+              "en": "You shuffle.",
+              "zh": "洗牌。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "课堂上让学员算 Match the Dealer 赔额，大家乱报数。讲师的做法：$20 的同花配对（他叫 perfect match）赔 280，可以想成 7×40；两对同花不要去念 28 to 1，就是 280 加 280 = 560。拆成自己会的数，别搞复杂。每个注该赔多少就切出来，结束。",
+        "points": [
+          {
+            "t": 31.1,
+            "zh": "$20 同花配对赔 280。"
+          },
+          {
+            "t": 44.4,
+            "zh": "两对同花 = 280 + 280 = 560。"
+          },
+          {
+            "t": 52.8,
+            "zh": "拆成自己会算的数。"
+          },
+          {
+            "t": 60.3,
+            "zh": "不用念 28 to 1。"
+          },
+          {
+            "t": 72.3,
+            "zh": "每个注切出该赔的，就结束。"
+          }
+        ],
+        "mistakes_zh": [
+          "一边念 28 to 1 一边硬乘，算错。",
+          "不拆开算，凭感觉报数。",
+          "几个注混在一起算。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义 Match the Dealer 赔率表",
+          "text_zh": "讲义：1 Suited 14 to 1，2 Suited 28 to 1。$20 × 14 = 280，$20 × 28 = 560，和视频一致。讲义的 $20 卡也写 1 Suited $280、2 Suited $560。"
+        }
+      ],
+      "rule_ids": [
+        "match"
+      ]
+    },
+    {
+      "id": "v29",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 6,
+      "title": "Suited plus non-suited: break it down",
+      "note": "一对同花 + 一对不同花 = 14 + 3 = 17 比 1，不用背 17。$5 → 70 + 15 = 85；$55 → 770 + 165 = 935。先算大的，分开摆。",
+      "path": "school/v29-match-17-to-1-and-935.mp4",
+      "duration": "3:02",
+      "duration_sec": 181.7,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。讲师说的 perfect match 指一对同花配对（讲义 Suited Match，14 to 1）。0:27 学员先答成 three to one，被讲师纠正。中间有学员提问（extra red、drop a quarter），录音不完整，字幕按能听清的部分写。结尾 “9.35” 是 935，最后一个词听不清，没放进字幕。",
+      "transcript_en": "Now think about it: one non-suited match pays 3 to 1, one suited match pays 14 to 1. So what is one suited, one non-suited match? 17 to 1, right? Make sense? Once again, 17 to 1 does not come into my head. All I'm doing is breaking it down to what I know. On a perfect match, it pays what? (Student: Three to one.) On a perfect match? Seventy. Seventy, right? See, you're saying fourteen. Just seven: seven times one... put it out, seventy. What does it pay for a non-suited match? Three to one. Three times. So how much? Fifteen. Put it out. Make it look pretty. I'm not going to go out with all this red. That's just silly. (Student: Can you break out extra red, then put the red back and drop a quarter down?) Yes, because this is your work in there. Absolutely, that's what I want you to do. 85. If you can do it in your head, do it in your head. I see 70 plus 15: 85. I'm saying break it down if you don't know the answer. 85 going out on a match. So if we have something like this again: it's easy, just break it down to what you know. Learn that key. That key is going to be your best friend. Personally, I do the bigger one first. I see the perfect match. I see 350 plus 350 is 700, plus the 5... 770, right? And she's asking for black, so put out the 770. Now I'm going to do the non-suited match. 50 times 3 is how much? 150. And 5 times 3: 150 plus 15, 165. Put it separately. Don't put it together, because you might mess it up. Now let's make things look pretty. Put it together. 935 going out on the match, nine black by request.",
+      "transcript_zh": "想一想：一对不同花赔 3 比 1，一对同花赔 14 比 1。那一对同花加一对不同花是多少？17 比 1，对吧？懂吗？我再说一遍，我脑子里根本不想 17 比 1。我只是把它拆成我会的数。同花配对（perfect match）赔多少？（学员：三比一。）同花配对？70。70，对吧？你看，你在想 14。就想 7 就行……摆出来，70。不同花配对赔多少？3 比 1。乘 3。那是多少？15。摆出来。摆整齐好看。我不会全用红筹赔出去，那样很傻。（学员问：能不能先多拆出红的，再把红的放回去，换一个 25 放下？）可以，那是你自己的工作区。完全可以，我就是要你这样做。85。能心算就心算。我看到 70 加 15：85。我是说，不知道答案的时候就拆开。（向楼面喊）配对赔出 85。再遇到这种：很简单，拆成你会的数。把这个窍门学会。它会是你最好的朋友。我自己是先算大的。我先看同花配对。350 加 350 是 700，再加 5 的部分……770，对吧？她要黑的，所以摆出 770。现在算不同花配对。50 乘 3 是多少？150。再加 5 乘 3：150 加 15，165。分开摆。别先合在一起，不然可能弄乱。现在摆整齐。合在一起。配对赔出 935，客人要求给 9 个黑的。",
+      "cues": [
+        {
+          "t": 2.2,
+          "en": "Now think about it: one non-suited match pays 3 to 1, one suited match pays 14 to 1.",
+          "zh": "想一想：一对不同花赔 3 比 1，一对同花赔 14 比 1。"
+        },
+        {
+          "t": 9.1,
+          "en": "So what is one suited, one non-suited match? 17 to 1, right?",
+          "zh": "那一对同花加一对不同花是多少？17 比 1，对吧？"
+        },
+        {
+          "t": 14.0,
+          "en": "Make sense? Once again, 17 to 1 does not come into my head.",
+          "zh": "懂吗？我再说一遍，我脑子里根本不想 17 比 1。"
+        },
+        {
+          "t": 20.9,
+          "en": "All I'm doing is breaking it down to what I know.",
+          "zh": "我只是把它拆成我会的数。"
+        },
+        {
+          "t": 24.2,
+          "en": "On a perfect match, it pays what?",
+          "zh": "同花配对（perfect match）赔多少？"
+        },
+        {
+          "t": 27.2,
+          "en": "(Student: Three to one.) On a perfect match?",
+          "zh": "（学员：三比一。）同花配对？"
+        },
+        {
+          "t": 30.0,
+          "en": "Seventy. Seventy, right?",
+          "zh": "70。70，对吧？"
+        },
+        {
+          "t": 32.4,
+          "en": "See, you're saying fourteen. Just seven: seven times one... put it out, seventy.",
+          "zh": "你看，你在想 14。就想 7 就行……摆出来，70。"
+        },
+        {
+          "t": 38.9,
+          "en": "What does it pay for a non-suited match? Three to one.",
+          "zh": "不同花配对赔多少？3 比 1。"
+        },
+        {
+          "t": 43.5,
+          "en": "Three times. So how much? Fifteen. Put it out.",
+          "zh": "乘 3。那是多少？15。摆出来。"
+        },
+        {
+          "t": 48.8,
+          "en": "Make it look pretty.",
+          "zh": "摆整齐好看。"
+        },
+        {
+          "t": 50.4,
+          "en": "I'm not going to go out with all this red. That's just silly.",
+          "zh": "我不会全用红筹赔出去，那样很傻。"
+        },
+        {
+          "t": 58.4,
+          "en": "(Student: Can you break out extra red, then put the red back and drop a quarter down?)",
+          "zh": "（学员问：能不能先多拆出红的，再把红的放回去，换一个 25 放下？）"
+        },
+        {
+          "t": 64.2,
+          "en": "Yes, because this is your work in there. Absolutely, that's what I want you to do.",
+          "zh": "可以，那是你自己的工作区。完全可以，我就是要你这样做。"
+        },
+        {
+          "t": 68.9,
+          "en": "85. If you can do it in your head, do it in your head.",
+          "zh": "85。能心算就心算。"
+        },
+        {
+          "t": 72.7,
+          "en": "I see 70 plus 15: 85.",
+          "zh": "我看到 70 加 15：85。"
+        },
+        {
+          "t": 80.0,
+          "en": "I'm saying break it down if you don't know the answer.",
+          "zh": "我是说，不知道答案的时候就拆开。"
+        },
+        {
+          "t": 83.4,
+          "en": "85 going out on a match.",
+          "zh": "（向楼面喊）配对赔出 85。"
+        },
+        {
+          "t": 86.1,
+          "en": "So if we have something like this again: it's easy, just break it down to what you know.",
+          "zh": "再遇到这种：很简单，拆成你会的数。"
+        },
+        {
+          "t": 96.9,
+          "en": "Learn that key. That key is going to be your best friend.",
+          "zh": "把这个窍门学会。它会是你最好的朋友。"
+        },
+        {
+          "t": 100.6,
+          "en": "Personally, I do the bigger one first. I see the perfect match.",
+          "zh": "我自己是先算大的。我先看同花配对。"
+        },
+        {
+          "t": 105.5,
+          "en": "I see 350 plus 350 is 700, plus the 5...",
+          "zh": "350 加 350 是 700，再加 5 的部分……"
+        },
+        {
+          "t": 112.7,
+          "en": "770, right? And she's asking for black, so put out the 770.",
+          "zh": "770，对吧？她要黑的，所以摆出 770。"
+        },
+        {
+          "t": 123.7,
+          "en": "Now I'm going to do the non-suited match.",
+          "zh": "现在算不同花配对。"
+        },
+        {
+          "t": 127.4,
+          "en": "50 times 3 is how much? 150.",
+          "zh": "50 乘 3 是多少？150。"
+        },
+        {
+          "t": 134.1,
+          "en": "And 5 times 3: 150 plus 15, 165.",
+          "zh": "再加 5 乘 3：150 加 15，165。"
+        },
+        {
+          "t": 140.3,
+          "en": "Put it separately. Don't put it together, because you might mess it up.",
+          "zh": "分开摆。别先合在一起，不然可能弄乱。"
+        },
+        {
+          "t": 147.4,
+          "en": "Now let's make things look pretty.",
+          "zh": "现在摆整齐。"
+        },
+        {
+          "t": 161.6,
+          "en": "Put it together.",
+          "zh": "合在一起。"
+        },
+        {
+          "t": 167.9,
+          "en": "935 going out on the match, nine black by request.",
+          "zh": "配对赔出 935，客人要求给 9 个黑的。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "non-suited match",
+          "term_zh": "点数同、花色不同的配对，3 比 1",
+          "heard_as": "one non-suited match pays 3 to 1"
+        },
+        {
+          "term_en": "suited match / perfect match",
+          "term_zh": "点数同、花色也同的配对，14 比 1",
+          "heard_as": "one suited match pays 14 to 1"
+        },
+        {
+          "term_en": "17 to 1",
+          "term_zh": "一对同花 + 一对不同花",
+          "heard_as": "17 to 1 does not come into my head"
+        },
+        {
+          "term_en": "break it down",
+          "term_zh": "拆成会算的数",
+          "heard_as": "breaking it down to what I know"
+        },
+        {
+          "term_en": "do it in your head",
+          "term_zh": "心算",
+          "heard_as": "do it in your head"
+        },
+        {
+          "term_en": "drop a quarter",
+          "term_zh": "放下一个 $25（绿筹）",
+          "heard_as": "drop a quarter down"
+        },
+        {
+          "term_en": "by request",
+          "term_zh": "按客人要求",
+          "heard_as": "nine black by request"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "Now think about it: one non-suited match pays 3 to 1, one suited match pays 14 to 1.",
+          "zh": "想一想：一对不同花赔 3 比 1，一对同花赔 14 比 1。"
+        },
+        {
+          "en": "All I'm doing is breaking it down to what I know.",
+          "zh": "我只是把它拆成我会的数。"
+        },
+        {
+          "en": "Yes, because this is your work in there. Absolutely, that's what I want you to do.",
+          "zh": "可以，那是你自己的工作区。完全可以，我就是要你这样做。"
+        },
+        {
+          "en": "So if we have something like this again: it's easy, just break it down to what you know.",
+          "zh": "再遇到这种：很简单，拆成你会的数。"
+        },
+        {
+          "en": "Learn that key. That key is going to be your best friend.",
+          "zh": "把这个窍门学会。它会是你最好的朋友。"
+        },
+        {
+          "en": "And 5 times 3: 150 plus 15, 165.",
+          "zh": "再加 5 乘 3：150 加 15，165。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "One suited and one non-suited match pays what?",
+          "q_zh": "一对同花加一对不同花赔多少？",
+          "answer_en": "17 to 1.",
+          "answer_zh": "17 比 1。",
+          "choices": [
+            {
+              "en": "3 to 1.",
+              "zh": "3 比 1。"
+            },
+            {
+              "en": "14 to 1.",
+              "zh": "14 比 1。"
+            },
+            {
+              "en": "17 to 1.",
+              "zh": "17 比 1。"
+            },
+            {
+              "en": "28 to 1.",
+              "zh": "28 比 1。"
+            }
+          ]
+        },
+        {
+          "q_en": "How does he get 17 to 1 without memorizing it?",
+          "q_zh": "他不背 17 比 1，是怎么算的？",
+          "answer_en": "He breaks it down: 14 plus 3.",
+          "answer_zh": "拆开：14 加 3。",
+          "choices": [
+            {
+              "en": "He breaks it down: 14 plus 3.",
+              "zh": "拆开：14 加 3。"
+            },
+            {
+              "en": "He asks the floor.",
+              "zh": "问楼面。"
+            },
+            {
+              "en": "He reads the felt.",
+              "zh": "看毡上的字。"
+            },
+            {
+              "en": "He uses a calculator.",
+              "zh": "用计算器。"
+            }
+          ]
+        },
+        {
+          "q_en": "On a $5 bet, what was the total?",
+          "q_zh": "$5 的注，一共赔多少？",
+          "answer_en": "85.",
+          "answer_zh": "85。",
+          "choices": [
+            {
+              "en": "70.",
+              "zh": "70。"
+            },
+            {
+              "en": "85.",
+              "zh": "85。"
+            },
+            {
+              "en": "15.",
+              "zh": "15。"
+            },
+            {
+              "en": "140.",
+              "zh": "140。"
+            }
+          ]
+        },
+        {
+          "q_en": "On the bigger bet, which part did he do first?",
+          "q_zh": "大的那注，他先算哪部分？",
+          "answer_en": "The perfect match, the bigger one.",
+          "answer_zh": "同花配对，大的那部分。",
+          "choices": [
+            {
+              "en": "The non-suited match.",
+              "zh": "不同花配对。"
+            },
+            {
+              "en": "The insurance.",
+              "zh": "保险。"
+            },
+            {
+              "en": "The smallest chips.",
+              "zh": "最小的筹码。"
+            },
+            {
+              "en": "The perfect match, the bigger one.",
+              "zh": "同花配对，大的那部分。"
+            }
+          ]
+        },
+        {
+          "q_en": "Why put the two pays separately at first?",
+          "q_zh": "为什么两笔赔额先分开摆？",
+          "answer_en": "Because you might mess it up.",
+          "answer_zh": "不然可能弄乱。",
+          "choices": [
+            {
+              "en": "The guest asked.",
+              "zh": "客人要求。"
+            },
+            {
+              "en": "It looks nicer.",
+              "zh": "比较好看。"
+            },
+            {
+              "en": "Because you might mess it up.",
+              "zh": "不然可能弄乱。"
+            },
+            {
+              "en": "The floor counts them.",
+              "zh": "楼面要数。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did he say not to do with all the red?",
+          "q_zh": "全是红筹时他说不要怎样？",
+          "answer_en": "Don't go out with all red. That's silly.",
+          "answer_zh": "别全用红的赔出去，很傻。",
+          "choices": [
+            {
+              "en": "Don't go out with all red. That's silly.",
+              "zh": "别全用红的赔出去，很傻。"
+            },
+            {
+              "en": "Don't give it back.",
+              "zh": "别还回去。"
+            },
+            {
+              "en": "Don't count it.",
+              "zh": "别数。"
+            },
+            {
+              "en": "Don't color up.",
+              "zh": "别换大的。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "继续练 Match the Dealer 心算。一对同花 + 一对不同花是 17 比 1，但讲师不背 17：同花 14、不同花 3，分开算再加。$5：同花 70（想成 7）、不同花 15，合计 85。$55：先算大的，同花 350+350+70=770，客人要黑的；不同花 150+15=165；分开摆，别先合，最后合计 935，按要求给 9 个黑。不要全用红筹赔，学员可以先多拆红的再换回一个 25。",
+        "points": [
+          {
+            "t": 2.2,
+            "zh": "不同花 3、同花 14，两个都有就是 17。"
+          },
+          {
+            "t": 20.9,
+            "zh": "不背赔率，拆成会的数。"
+          },
+          {
+            "t": 30.0,
+            "zh": "$5 同花 70，不同花 15，合计 85。"
+          },
+          {
+            "t": 50.4,
+            "zh": "别全用红筹赔出去。"
+          },
+          {
+            "t": 100.6,
+            "zh": "先算大的那部分。"
+          },
+          {
+            "t": 140.3,
+            "zh": "两笔分开摆，别先合。"
+          },
+          {
+            "t": 167.9,
+            "zh": "935，按要求给 9 个黑。"
+          }
+        ],
+        "mistakes_zh": [
+          "硬背 17 比 1 再乘，乘错。",
+          "把同花和不同花两笔混在一起算。",
+          "全用红筹堆出赔额。",
+          "先合在一起再数，弄乱了。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义 Match the Dealer 赔率表",
+          "text_zh": "讲义：1 Unsuited 3 to 1，1 Suited 14 to 1，1 Suited and 1 Unsuited 17 to 1。$5 卡写 1 Suited & 1 Unsuited $85，和视频一致。$55 讲义卡上没有，按 14 和 3 算：770 + 165 = 935。"
+        },
+        {
+          "source_zh": "讲义 Breaking Down Cheques",
+          "text_zh": "红 $5、绿 $25、黑 $100。讲师说不要全用红筹赔，按颜色凑整。"
+        }
+      ],
+      "rule_ids": [
+        "match",
+        "cheques"
+      ]
+    },
+    {
+      "id": "v30",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 7,
+      "title": "$65 perfect match: 700 plus 210",
+      "note": "大注同花配对：每个 25 赔 350，两个就是 700；3 个红（$15）想成 7×3 → 210。合计 910，客人要黑的就喊 9 black by request。",
+      "path": "school/v30-match-65-pays-910.mp4",
+      "duration": "2:28",
+      "duration_sec": 147.8,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。录音里的 perfect finish 按上下文改成 perfect match（讲师对一对同花配对的叫法，讲义 Suited Match，14 to 1）。0:56–1:20 讲师边算边自言自语，几处听不清（35、280、77 等是他嘴里试的数），字幕只保留能确定的句子。“for a pound”“side nut” 听不清，字幕写成大意。",
+      "transcript_en": "I'm going to tell you to break it down into what you know. It's very simple. On a bet like this, they're always going to ask for black or purple. You're not going to go out there with thousands of green. You're not going to do that. So she asked for black, so we're paying black. So that's what I mean by breaking it down into what she knows, just like Blackjack. I'm looking at this bet and I'm thinking to myself: what does one green quarter pay on a perfect match? 350. So if this pays 350, that pays 350, right? 700, right? Stop right there for a second. Remember, she asked for black. Cut out the 700 correctly. Now, we're still not done yet with our perfect match. Now we still have $15. How much does that pay for a perfect match? Sorry, I thought it was four red. It's $15. Perfect match: 210. 210, right? Seven times three. You don't have to think about it. Yes, it pays 14 to 1. It says it right here. But you know what? When I pay this, that 14 never comes into my head. It never does. Because it just confuses me. I look at that, and all I'm doing is seven times. $15, there's three of them there. So seven times three: 21, 210. Put it out separately. Did we cover everything? Yes. Now you can put it together, and that's your answer. 800... I'm sorry, 910 going out on the match. Now, she asked for black, right? 9 black by request. You need to say that, okay? You're not just going to give out black. When you say \"9 black by request,\" that's telling the floor. Do you see how I broke it down? Your floor comes over, takes a look. Very nice. And you hand it off.",
+      "transcript_zh": "我会一直让你们拆成自己会的数。很简单。像这么大的注，客人基本都会要黑的或紫的。你不会用一大堆绿筹赔出去的。不会这样做。她要黑的，所以我们赔黑的。我说的拆成会的数就是这个意思，和赔 Blackjack 一样。我看着这注，心里想：一个绿的 25，同花配对赔多少？350。这个赔 350，那个也赔 350，对吧？700，对吧？先停一下。记住，她要的是黑的。把 700 准确切出来。同花配对还没算完。还剩 $15。它按同花配对赔多少？抱歉，我以为是 4 个红的。是 $15。同花配对：210。210，对吧？7 乘 3。不用多想。对，它是赔 14 比 1。这里写着。但是你知道吗，我赔的时候，14 根本不会出现在我脑子里。从来不会。因为那样只会把我搞乱。我看着它，脑子里只是 7 乘几。$15，那里是 3 个红的。7 乘 3：21，210。分开摆出来。都算到了吗？算到了。现在可以合在一起，这就是答案。800……不对，（向楼面喊）配对赔出 910。她要的是黑的，对吧？9 black by request。这句一定要说出来。不能默默就赔黑的。你说 “9 black by request”，就是在告诉楼面。看到我怎么拆的吗？楼面会过来看一眼。很好。然后把赔额交出去。",
+      "cues": [
+        {
+          "t": 0.7,
+          "en": "I'm going to tell you to break it down into what you know. It's very simple.",
+          "zh": "我会一直让你们拆成自己会的数。很简单。"
+        },
+        {
+          "t": 5.2,
+          "en": "On a bet like this, they're always going to ask for black or purple.",
+          "zh": "像这么大的注，客人基本都会要黑的或紫的。"
+        },
+        {
+          "t": 10.1,
+          "en": "You're not going to go out there with thousands of green. You're not going to do that.",
+          "zh": "你不会用一大堆绿筹赔出去的。不会这样做。"
+        },
+        {
+          "t": 16.3,
+          "en": "So she asked for black, so we're paying black.",
+          "zh": "她要黑的，所以我们赔黑的。"
+        },
+        {
+          "t": 19.8,
+          "en": "So that's what I mean by breaking it down into what she knows, just like Blackjack.",
+          "zh": "我说的拆成会的数就是这个意思，和赔 Blackjack 一样。"
+        },
+        {
+          "t": 23.7,
+          "en": "I'm looking at this bet and I'm thinking to myself: what does one green quarter pay on a perfect match?",
+          "zh": "我看着这注，心里想：一个绿的 25，同花配对赔多少？"
+        },
+        {
+          "t": 32.6,
+          "en": "350. So if this pays 350, that pays 350, right? 700, right?",
+          "zh": "350。这个赔 350，那个也赔 350，对吧？700，对吧？"
+        },
+        {
+          "t": 38.5,
+          "en": "Stop right there for a second. Remember, she asked for black.",
+          "zh": "先停一下。记住，她要的是黑的。"
+        },
+        {
+          "t": 44.4,
+          "en": "Cut out the 700 correctly.",
+          "zh": "把 700 准确切出来。"
+        },
+        {
+          "t": 47.5,
+          "en": "Now, we're still not done yet with our perfect match.",
+          "zh": "同花配对还没算完。"
+        },
+        {
+          "t": 49.9,
+          "en": "Now we still have $15. How much does that pay for a perfect match?",
+          "zh": "还剩 $15。它按同花配对赔多少？"
+        },
+        {
+          "t": 62.3,
+          "en": "Sorry, I thought it was four red. It's $15. Perfect match: 210.",
+          "zh": "抱歉，我以为是 4 个红的。是 $15。同花配对：210。"
+        },
+        {
+          "t": 68.9,
+          "en": "210, right? Seven times three. You don't have to think about it.",
+          "zh": "210，对吧？7 乘 3。不用多想。"
+        },
+        {
+          "t": 80.7,
+          "en": "Yes, it pays 14 to 1. It says it right here.",
+          "zh": "对，它是赔 14 比 1。这里写着。"
+        },
+        {
+          "t": 83.7,
+          "en": "But you know what? When I pay this, that 14 never comes into my head. It never does.",
+          "zh": "但是你知道吗，我赔的时候，14 根本不会出现在我脑子里。从来不会。"
+        },
+        {
+          "t": 90.7,
+          "en": "Because it just confuses me. I look at that, and all I'm doing is seven times.",
+          "zh": "因为那样只会把我搞乱。我看着它，脑子里只是 7 乘几。"
+        },
+        {
+          "t": 97.6,
+          "en": "$15, there's three of them there. So seven times three: 21, 210.",
+          "zh": "$15，那里是 3 个红的。7 乘 3：21，210。"
+        },
+        {
+          "t": 102.7,
+          "en": "Put it out separately.",
+          "zh": "分开摆出来。"
+        },
+        {
+          "t": 105.9,
+          "en": "Did we cover everything? Yes. Now you can put it together, and that's your answer.",
+          "zh": "都算到了吗？算到了。现在可以合在一起，这就是答案。"
+        },
+        {
+          "t": 116.7,
+          "en": "800... I'm sorry, 910 going out on the match.",
+          "zh": "800……不对，（向楼面喊）配对赔出 910。"
+        },
+        {
+          "t": 120.3,
+          "en": "Now, she asked for black, right? 9 black by request. You need to say that, okay?",
+          "zh": "她要的是黑的，对吧？9 black by request。这句一定要说出来。"
+        },
+        {
+          "t": 128.2,
+          "en": "You're not just going to give out black.",
+          "zh": "不能默默就赔黑的。"
+        },
+        {
+          "t": 130.4,
+          "en": "When you say \"9 black by request,\" that's telling the floor. Do you see how I broke it down?",
+          "zh": "你说 “9 black by request”，就是在告诉楼面。看到我怎么拆的吗？"
+        },
+        {
+          "t": 139.6,
+          "en": "Your floor comes over, takes a look.",
+          "zh": "楼面会过来看一眼。"
+        },
+        {
+          "t": 144.7,
+          "en": "Very nice. And you hand it off.",
+          "zh": "很好。然后把赔额交出去。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "green quarter",
+          "term_zh": "绿筹，$25",
+          "heard_as": "one green quarter"
+        },
+        {
+          "term_en": "black or purple",
+          "term_zh": "黑 $100、紫 $500",
+          "heard_as": "ask for black or purple"
+        },
+        {
+          "term_en": "cut out",
+          "term_zh": "从筹码里切出这个数",
+          "heard_as": "cut out the 700"
+        },
+        {
+          "term_en": "put it out separately",
+          "term_zh": "两笔分开摆",
+          "heard_as": "put it out separately"
+        },
+        {
+          "term_en": "by request",
+          "term_zh": "按客人要求，说给楼面听",
+          "heard_as": "9 black by request"
+        },
+        {
+          "term_en": "hand it off",
+          "term_zh": "把赔额交给客人",
+          "heard_as": "and you hand it off"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "On a bet like this, they're always going to ask for black or purple.",
+          "zh": "像这么大的注，客人基本都会要黑的或紫的。"
+        },
+        {
+          "en": "So she asked for black, so we're paying black.",
+          "zh": "她要黑的，所以我们赔黑的。"
+        },
+        {
+          "en": "Now, we're still not done yet with our perfect match.",
+          "zh": "同花配对还没算完。"
+        },
+        {
+          "en": "Because it just confuses me. I look at that, and all I'm doing is seven times.",
+          "zh": "因为那样只会把我搞乱。我看着它，脑子里只是 7 乘几。"
+        },
+        {
+          "en": "800... I'm sorry, 910 going out on the match.",
+          "zh": "800……不对，（向楼面喊）配对赔出 910。"
+        },
+        {
+          "en": "Now, she asked for black, right? 9 black by request. You need to say that, okay?",
+          "zh": "她要的是黑的，对吧？9 black by request。这句一定要说出来。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "What does one green quarter pay on a perfect match?",
+          "q_zh": "一个绿的 25，同花配对赔多少？",
+          "answer_en": "350.",
+          "answer_zh": "350。",
+          "choices": [
+            {
+              "en": "75.",
+              "zh": "75。"
+            },
+            {
+              "en": "350.",
+              "zh": "350。"
+            },
+            {
+              "en": "700.",
+              "zh": "700。"
+            },
+            {
+              "en": "425.",
+              "zh": "425。"
+            }
+          ]
+        },
+        {
+          "q_en": "How did he figure the $15 part?",
+          "q_zh": "$15 那部分他怎么算？",
+          "answer_en": "Seven times three: 210.",
+          "answer_zh": "7 乘 3：210。",
+          "choices": [
+            {
+              "en": "15 times 14 on paper.",
+              "zh": "在纸上算 15 乘 14。"
+            },
+            {
+              "en": "He asked the guest.",
+              "zh": "问客人。"
+            },
+            {
+              "en": "Seven times three: 210.",
+              "zh": "7 乘 3：210。"
+            },
+            {
+              "en": "15 times 3: 45.",
+              "zh": "15 乘 3：45。"
+            }
+          ]
+        },
+        {
+          "q_en": "What was the total paid?",
+          "q_zh": "一共赔多少？",
+          "answer_en": "910.",
+          "answer_zh": "910。",
+          "choices": [
+            {
+              "en": "910.",
+              "zh": "910。"
+            },
+            {
+              "en": "800.",
+              "zh": "800。"
+            },
+            {
+              "en": "700.",
+              "zh": "700。"
+            },
+            {
+              "en": "1,050.",
+              "zh": "1,050。"
+            }
+          ]
+        },
+        {
+          "q_en": "Why do you say \"9 black by request\"?",
+          "q_zh": "为什么要说 “9 black by request”？",
+          "answer_en": "It tells the floor.",
+          "answer_zh": "是在告诉楼面。",
+          "choices": [
+            {
+              "en": "To thank the guest.",
+              "zh": "感谢客人。"
+            },
+            {
+              "en": "To start the shuffle.",
+              "zh": "开始洗牌。"
+            },
+            {
+              "en": "To open insurance.",
+              "zh": "开保险。"
+            },
+            {
+              "en": "It tells the floor.",
+              "zh": "是在告诉楼面。"
+            }
+          ]
+        },
+        {
+          "q_en": "Does \"14\" come into his head when he pays?",
+          "q_zh": "赔的时候他会想 “14” 吗？",
+          "answer_en": "No. He just does seven times.",
+          "answer_zh": "不会，只想 7 乘几。",
+          "choices": [
+            {
+              "en": "Yes, always.",
+              "zh": "会，一直想。"
+            },
+            {
+              "en": "No. He just does seven times.",
+              "zh": "不会，只想 7 乘几。"
+            },
+            {
+              "en": "Only for black.",
+              "zh": "只有黑筹时会。"
+            },
+            {
+              "en": "Only when the floor asks.",
+              "zh": "楼面问的时候会。"
+            }
+          ]
+        },
+        {
+          "q_en": "On a big bet like this, what do guests usually ask for?",
+          "q_zh": "这么大的注，客人一般要什么？",
+          "answer_en": "Black or purple.",
+          "answer_zh": "黑的或紫的。",
+          "choices": [
+            {
+              "en": "Black or purple.",
+              "zh": "黑的或紫的。"
+            },
+            {
+              "en": "All green.",
+              "zh": "全绿的。"
+            },
+            {
+              "en": "Reds.",
+              "zh": "红的。"
+            },
+            {
+              "en": "Cash.",
+              "zh": "现金。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "$65 的同花配对（两个绿 + 三个红）。讲师不想 14 比 1：每个 25 赔 350，两个就是 700，先切出来；$15 想成 7×3=21，就是 210，分开摆。都算到了再合在一起：910。客人要黑的，要大声说 “910 going out on the match, 9 black by request”，这是说给楼面听的，楼面过来看一眼再交给客人。大注不要用一堆绿筹赔。",
+        "points": [
+          {
+            "t": 5.2,
+            "zh": "大注客人一般要黑或紫。"
+          },
+          {
+            "t": 23.7,
+            "zh": "一个 25 同花配对赔 350。"
+          },
+          {
+            "t": 44.4,
+            "zh": "先切出 700。"
+          },
+          {
+            "t": 62.3,
+            "zh": "$15 → 7×3 → 210。"
+          },
+          {
+            "t": 83.7,
+            "zh": "不去想 14，只想 7 乘几。"
+          },
+          {
+            "t": 116.7,
+            "zh": "合计 910，向楼面报。"
+          },
+          {
+            "t": 120.3,
+            "zh": "一定要说 by request。"
+          }
+        ],
+        "mistakes_zh": [
+          "用一大堆绿筹赔大额。",
+          "两部分没分开摆就合在一起。",
+          "给了黑筹却不说 by request。",
+          "硬乘 65×14 算错。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义 Match the Dealer 赔率表",
+          "text_zh": "讲义：1 Suited Match 14 to 1。$50 → $700，$15 → $210，合计 $910，和视频一致。"
+        },
+        {
+          "source_zh": "讲义 General Policies",
+          "text_zh": "讲义：喊 change、color up 等要清楚，让主管听得见。这条里的 “9 black by request” 也是同样道理。"
+        }
+      ],
+      "rule_ids": [
+        "match",
+        "policies",
+        "cheques"
+      ]
+    },
+    {
+      "id": "v31",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 8,
+      "title": "Odd bets: breathe, deal with confidence",
+      "note": "红筹的同花配对：7 × 几个红 → 再补个 0。遇到 $65、$75 这种怪注：先深呼吸，楼面就在你身后；拆开算，带着自信发牌。",
+      "path": "school/v31-odd-bets-breathe-confidence.mp4",
+      "duration": "1:57",
+      "duration_sec": 116.5,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。0:14 讲师说的 “that is zero” 意思是 7×5=35 后面补个 0，就是 350。1:11–1:24 有学员提问，说的是量筹码高度（three inches、half），录音不完整，字幕只写大意。讲师提到早些时候一位学员在桌上紧张，这里不写是谁。",
+      "transcript_en": "Seven times how many red cheques? How many red cheques are in there? That's the same thing, isn't it? So it would be seven times five is what? And add a zero. Pretty fast. So you guys understand that. And why I'm doing this is because you could have some crazy bet, something like this, okay? This is not all the time, but you've got to know how to pay, because you will see this every once in a while. They're not too big. That's $65. $65 and $75. First thing you need to do is breathe, okay? Second thing you've got to realize: we do have everyone here, right? The next thing you've got to realize is this: you're not by yourselves, right? You have a floor behind you, okay? So don't worry about it. I am a firm believer: can you break it down? (Student asks about measuring the stack: three inches, half of that...) So don't... Anxiety and all that is going to be your worst enemy, okay? I don't know if you guys saw earlier today, someone was having a lot of problems. She knows how to count. She knows the procedures. But when she gets on a table, she's got no confidence. So when you guys are dealing, deal with confidence. That's probably the biggest thing. All right? When you're on this table, this is your table.",
+      "transcript_zh": "7 乘几个红筹？那里有几个红的？是一样的道理，对吧？所以 7 乘 5 是多少？再补个 0。很快吧。这样你们就懂了。我这样练是因为你们会碰到很怪的注，像这样。不是天天有，但你得会赔，因为每隔一阵就会碰到。注也不算大。这是 $65。$65 和 $75。第一件事：深呼吸，好吗？第二件事你要明白：大家都在这里，对吧？还有一件事你要明白：你不是一个人。你身后有楼面，好吗？所以别担心。我一直坚信一点：你能拆开算吗？（学员问量筹码高度：三英寸、一半……）所以别……紧张焦虑会是你最大的敌人，好吗？不知道你们今天早些时候有没有看到，有人在桌上很不顺。她会数，也会流程。可一上桌就没自信。所以你们发牌时，要带着自信。这大概是最重要的一点。上了这张桌，这就是你的桌。",
+      "cues": [
+        {
+          "t": 1.1,
+          "en": "Seven times how many red cheques? How many red cheques are in there?",
+          "zh": "7 乘几个红筹？那里有几个红的？"
+        },
+        {
+          "t": 7.4,
+          "en": "That's the same thing, isn't it?",
+          "zh": "是一样的道理，对吧？"
+        },
+        {
+          "t": 9.7,
+          "en": "So it would be seven times five is what? And add a zero.",
+          "zh": "所以 7 乘 5 是多少？再补个 0。"
+        },
+        {
+          "t": 15.1,
+          "en": "Pretty fast. So you guys understand that.",
+          "zh": "很快吧。这样你们就懂了。"
+        },
+        {
+          "t": 22.9,
+          "en": "And why I'm doing this is because you could have some crazy bet, something like this, okay?",
+          "zh": "我这样练是因为你们会碰到很怪的注，像这样。"
+        },
+        {
+          "t": 34.8,
+          "en": "This is not all the time, but you've got to know how to pay, because you will see this every once in a while.",
+          "zh": "不是天天有，但你得会赔，因为每隔一阵就会碰到。"
+        },
+        {
+          "t": 43.9,
+          "en": "They're not too big. That's $65. $65 and $75.",
+          "zh": "注也不算大。这是 $65。$65 和 $75。"
+        },
+        {
+          "t": 49.3,
+          "en": "First thing you need to do is breathe, okay?",
+          "zh": "第一件事：深呼吸，好吗？"
+        },
+        {
+          "t": 53.7,
+          "en": "Second thing you've got to realize: we do have everyone here, right?",
+          "zh": "第二件事你要明白：大家都在这里，对吧？"
+        },
+        {
+          "t": 60.3,
+          "en": "The next thing you've got to realize is this: you're not by yourselves, right?",
+          "zh": "还有一件事你要明白：你不是一个人。"
+        },
+        {
+          "t": 65.4,
+          "en": "You have a floor behind you, okay? So don't worry about it.",
+          "zh": "你身后有楼面，好吗？所以别担心。"
+        },
+        {
+          "t": 69.7,
+          "en": "I am a firm believer: can you break it down?",
+          "zh": "我一直坚信一点：你能拆开算吗？"
+        },
+        {
+          "t": 77.5,
+          "en": "(Student asks about measuring the stack: three inches, half of that...)",
+          "zh": "（学员问量筹码高度：三英寸、一半……）"
+        },
+        {
+          "t": 84.9,
+          "en": "So don't... Anxiety and all that is going to be your worst enemy, okay?",
+          "zh": "所以别……紧张焦虑会是你最大的敌人，好吗？"
+        },
+        {
+          "t": 90.3,
+          "en": "I don't know if you guys saw earlier today, someone was having a lot of problems.",
+          "zh": "不知道你们今天早些时候有没有看到，有人在桌上很不顺。"
+        },
+        {
+          "t": 97.0,
+          "en": "She knows how to count. She knows the procedures.",
+          "zh": "她会数，也会流程。"
+        },
+        {
+          "t": 100.9,
+          "en": "But when she gets on a table, she's got no confidence.",
+          "zh": "可一上桌就没自信。"
+        },
+        {
+          "t": 106.1,
+          "en": "So when you guys are dealing, deal with confidence. That's probably the biggest thing.",
+          "zh": "所以你们发牌时，要带着自信。这大概是最重要的一点。"
+        },
+        {
+          "t": 111.4,
+          "en": "All right? When you're on this table, this is your table.",
+          "zh": "上了这张桌，这就是你的桌。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "red cheque",
+          "term_zh": "红筹，$5",
+          "heard_as": "how many red cheques"
+        },
+        {
+          "term_en": "breathe",
+          "term_zh": "深呼吸",
+          "heard_as": "first thing you need to do is breathe"
+        },
+        {
+          "term_en": "you're not by yourselves",
+          "term_zh": "你不是一个人",
+          "heard_as": "you're not by yourselves"
+        },
+        {
+          "term_en": "anxiety",
+          "term_zh": "焦虑、紧张",
+          "heard_as": "anxiety is going to be your worst enemy"
+        },
+        {
+          "term_en": "deal with confidence",
+          "term_zh": "带着自信发牌",
+          "heard_as": "deal with confidence"
+        },
+        {
+          "term_en": "every once in a while",
+          "term_zh": "偶尔、每隔一阵",
+          "heard_as": "you will see this every once in a while"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "First thing you need to do is breathe, okay?",
+          "zh": "第一件事：深呼吸，好吗？"
+        },
+        {
+          "en": "The next thing you've got to realize is this: you're not by yourselves, right?",
+          "zh": "还有一件事你要明白：你不是一个人。"
+        },
+        {
+          "en": "You have a floor behind you, okay? So don't worry about it.",
+          "zh": "你身后有楼面，好吗？所以别担心。"
+        },
+        {
+          "en": "So don't... Anxiety and all that is going to be your worst enemy, okay?",
+          "zh": "所以别……紧张焦虑会是你最大的敌人，好吗？"
+        },
+        {
+          "en": "So when you guys are dealing, deal with confidence. That's probably the biggest thing.",
+          "zh": "所以你们发牌时，要带着自信。这大概是最重要的一点。"
+        },
+        {
+          "en": "All right? When you're on this table, this is your table.",
+          "zh": "上了这张桌，这就是你的桌。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "Five reds on a perfect match. How does he figure it?",
+          "q_zh": "5 个红的同花配对，他怎么算？",
+          "answer_en": "Seven times five, add a zero: 350.",
+          "answer_zh": "7 乘 5 再补 0：350。",
+          "choices": [
+            {
+              "en": "Seven times five, add a zero: 350.",
+              "zh": "7 乘 5 再补 0：350。"
+            },
+            {
+              "en": "Five times three: 15.",
+              "zh": "5 乘 3：15。"
+            },
+            {
+              "en": "Fourteen plus five.",
+              "zh": "14 加 5。"
+            },
+            {
+              "en": "He asks the floor.",
+              "zh": "问楼面。"
+            }
+          ]
+        },
+        {
+          "q_en": "What is the first thing to do with an odd bet?",
+          "q_zh": "碰到怪注，第一件事是什么？",
+          "answer_en": "Breathe.",
+          "answer_zh": "深呼吸。",
+          "choices": [
+            {
+              "en": "Call the floor.",
+              "zh": "叫楼面。"
+            },
+            {
+              "en": "Color up.",
+              "zh": "换大筹。"
+            },
+            {
+              "en": "Breathe.",
+              "zh": "深呼吸。"
+            },
+            {
+              "en": "Shuffle.",
+              "zh": "洗牌。"
+            }
+          ]
+        },
+        {
+          "q_en": "Who is behind you on the game?",
+          "q_zh": "发牌时谁在你身后？",
+          "answer_en": "The floor.",
+          "answer_zh": "楼面。",
+          "choices": [
+            {
+              "en": "The guests.",
+              "zh": "客人。"
+            },
+            {
+              "en": "The floor.",
+              "zh": "楼面。"
+            },
+            {
+              "en": "Security.",
+              "zh": "保安。"
+            },
+            {
+              "en": "Nobody.",
+              "zh": "没人。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did he say will be your worst enemy?",
+          "q_zh": "他说什么会是你最大的敌人？",
+          "answer_en": "Anxiety.",
+          "answer_zh": "焦虑紧张。",
+          "choices": [
+            {
+              "en": "Red cheques.",
+              "zh": "红筹。"
+            },
+            {
+              "en": "The shoe.",
+              "zh": "牌靴。"
+            },
+            {
+              "en": "Side bets.",
+              "zh": "边注。"
+            },
+            {
+              "en": "Anxiety.",
+              "zh": "焦虑紧张。"
+            }
+          ]
+        },
+        {
+          "q_en": "What is probably the biggest thing when you deal?",
+          "q_zh": "发牌时最重要的大概是什么？",
+          "answer_en": "Deal with confidence.",
+          "answer_zh": "带着自信发。",
+          "choices": [
+            {
+              "en": "Deal with confidence.",
+              "zh": "带着自信发。"
+            },
+            {
+              "en": "Deal fast.",
+              "zh": "发得快。"
+            },
+            {
+              "en": "Talk a lot.",
+              "zh": "多说话。"
+            },
+            {
+              "en": "Never look up.",
+              "zh": "不抬头。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "前半段接着练同花配对：几个红筹就 7 乘几，再补个 0（5 个红 → 350）。后半段讲心态：偶尔会碰到 $65、$75 这种怪注，先深呼吸；你不是一个人，楼面就在身后，别担心；拆开算。紧张焦虑是最大的敌人。会数、会流程的人，上桌没自信也会出错，所以发牌要带着自信：上了桌，这就是你的桌。",
+        "points": [
+          {
+            "t": 1.1,
+            "zh": "红筹的同花配对：7 × 个数，再补 0。"
+          },
+          {
+            "t": 43.9,
+            "zh": "$65、$75 这种怪注偶尔会碰到。"
+          },
+          {
+            "t": 49.3,
+            "zh": "第一件事：深呼吸。"
+          },
+          {
+            "t": 65.4,
+            "zh": "楼面就在你身后。"
+          },
+          {
+            "t": 84.9,
+            "zh": "紧张焦虑是最大的敌人。"
+          },
+          {
+            "t": 106.1,
+            "zh": "带着自信发牌。"
+          }
+        ],
+        "mistakes_zh": [
+          "碰到怪注就慌，乱报数。",
+          "不拆开算，硬乘。",
+          "忘了楼面就在身后，自己硬撑。",
+          "会流程但上桌没自信。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义 Match the Dealer 赔率表",
+          "text_zh": "讲义：1 Suited Match 14 to 1。$25 → $350；“7 × 红筹个数，再补 0” 就是 $5 × 14 的快算法。"
+        },
+        {
+          "source_zh": "讲义 General Policies",
+          "text_zh": "讲义：出问题、要改正都叫主管。这条说楼面就在身后，不用一个人扛。"
+        }
+      ],
+      "rule_ids": [
+        "match",
+        "policies"
+      ]
+    },
+    {
+      "id": "v32",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 9,
+      "title": "6 to 1: times 3, then double",
+      "note": "两对不同花赔 6 比 1。窍门：先乘 3，再翻倍。$15 → 45 → 90；$30 → 90 → 180。喊 “90 going out on the match”，摆在原注上，交出去。",
+      "path": "school/v32-six-to-one-times-three-double.mp4",
+      "duration": "1:44",
+      "duration_sec": 103.6,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。“Doublet” 按上下文是 double it。0:40 讲师说 “30 times 3 is 90, double it”，但没把 180 说出来；字幕照原话。1:07 讲师边摆边数（60、15、15……），字幕只写结果 90。结尾学员问能不能换筹码（converting），讲师说不行，下一条接着讲。",
+      "transcript_en": "30 going out on the match. Stack it up, and hand it off. $15: some people have a tough time when it gets a little bit bigger. My suggestion is this. If you don't know what 15 times 6 is... Does everyone know what 15 times 3 is? Double it. That's how you do anything times 6: multiply times 3, and then just double it. So you could have something silly, you know, $30. 30 times 3 is what? 90. Double it. That's 6 to 1. (Student: Can you say that one more time, please?) What's the key? Okay. For 6 to 1, when people have trouble multiplying big numbers times six: just multiply it times three. Fifteen times three is forty-five. Double it. Gotcha? Okay. So how much is this going to pay? 90, right? Right here. This is how you cut out 90, right here. And what am I going to say? (Students: 90 going out on the match.) Right? I love it. 90 going out on the match. Right on top. And hand it off. You know what? That's a very good question. The answer is no. So, what he's talking about is converting.",
+      "transcript_zh": "配对赔出 30。摞好，交出去。$15：注稍微大一点，有些人就算不过来。我的建议是：如果你不知道 15 乘 6 是多少……15 乘 3 大家都会吧？再翻倍。任何数乘 6 都这样：先乘 3，再翻倍。比如碰到个怪数，$30。30 乘 3 是多少？90。再翻倍。这就是 6 比 1。（学员：能再说一遍吗？）窍门是什么？好。6 比 1，大数乘 6 算不过来的时候：就先乘 3。15 乘 3 是 45。再翻倍。懂了吗？好，这个赔多少？90，对吧？就这里。90 就是这样切出来的，这里。我要说什么？（学员：配对赔出 90。）对吧？很好。配对赔出 90。放在原注上面，交出去。你知道吗？问得很好。答案是不行。他问的其实是换筹码（converting）。",
+      "cues": [
+        {
+          "t": 0.8,
+          "en": "30 going out on the match. Stack it up, and hand it off.",
+          "zh": "配对赔出 30。摞好，交出去。"
+        },
+        {
+          "t": 12.9,
+          "en": "$15: some people have a tough time when it gets a little bit bigger.",
+          "zh": "$15：注稍微大一点，有些人就算不过来。"
+        },
+        {
+          "t": 17.7,
+          "en": "My suggestion is this. If you don't know what 15 times 6 is...",
+          "zh": "我的建议是：如果你不知道 15 乘 6 是多少……"
+        },
+        {
+          "t": 23.3,
+          "en": "Does everyone know what 15 times 3 is? Double it.",
+          "zh": "15 乘 3 大家都会吧？再翻倍。"
+        },
+        {
+          "t": 29.0,
+          "en": "That's how you do anything times 6: multiply times 3, and then just double it.",
+          "zh": "任何数乘 6 都这样：先乘 3，再翻倍。"
+        },
+        {
+          "t": 36.6,
+          "en": "So you could have something silly, you know, $30. 30 times 3 is what? 90. Double it.",
+          "zh": "比如碰到个怪数，$30。30 乘 3 是多少？90。再翻倍。"
+        },
+        {
+          "t": 44.9,
+          "en": "That's 6 to 1.",
+          "zh": "这就是 6 比 1。"
+        },
+        {
+          "t": 46.5,
+          "en": "(Student: Can you say that one more time, please?) What's the key?",
+          "zh": "（学员：能再说一遍吗？）窍门是什么？"
+        },
+        {
+          "t": 48.7,
+          "en": "Okay. For 6 to 1, when people have trouble multiplying big numbers times six:",
+          "zh": "好。6 比 1，大数乘 6 算不过来的时候："
+        },
+        {
+          "t": 55.2,
+          "en": "just multiply it times three. Fifteen times three is forty-five. Double it.",
+          "zh": "就先乘 3。15 乘 3 是 45。再翻倍。"
+        },
+        {
+          "t": 63.1,
+          "en": "Gotcha? Okay. So how much is this going to pay? 90, right?",
+          "zh": "懂了吗？好，这个赔多少？90，对吧？"
+        },
+        {
+          "t": 73.5,
+          "en": "Right here. This is how you cut out 90, right here.",
+          "zh": "就这里。90 就是这样切出来的，这里。"
+        },
+        {
+          "t": 78.8,
+          "en": "And what am I going to say?",
+          "zh": "我要说什么？"
+        },
+        {
+          "t": 81.3,
+          "en": "(Students: 90 going out on the match.) Right? I love it.",
+          "zh": "（学员：配对赔出 90。）对吧？很好。"
+        },
+        {
+          "t": 85.2,
+          "en": "90 going out on the match. Right on top. And hand it off.",
+          "zh": "配对赔出 90。放在原注上面，交出去。"
+        },
+        {
+          "t": 92.6,
+          "en": "You know what? That's a very good question. The answer is no.",
+          "zh": "你知道吗？问得很好。答案是不行。"
+        },
+        {
+          "t": 99.0,
+          "en": "So, what he's talking about is converting.",
+          "zh": "他问的其实是换筹码（converting）。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "6 to 1",
+          "term_zh": "两对不同花的赔率",
+          "heard_as": "that's 6 to 1"
+        },
+        {
+          "term_en": "times 3, double it",
+          "term_zh": "先乘 3 再翻倍 = 乘 6",
+          "heard_as": "multiply times 3 and then just double it"
+        },
+        {
+          "term_en": "going out on the match",
+          "term_zh": "向楼面报配对赔额",
+          "heard_as": "90 going out on the match"
+        },
+        {
+          "term_en": "right on top",
+          "term_zh": "赔额放在原注上面",
+          "heard_as": "right on top"
+        },
+        {
+          "term_en": "hand it off",
+          "term_zh": "交给客人",
+          "heard_as": "stack it up, and hand it off"
+        },
+        {
+          "term_en": "converting",
+          "term_zh": "换筹码（收回再换着赔）",
+          "heard_as": "what he's talking about is converting"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "Does everyone know what 15 times 3 is? Double it.",
+          "zh": "15 乘 3 大家都会吧？再翻倍。"
+        },
+        {
+          "en": "That's how you do anything times 6: multiply times 3, and then just double it.",
+          "zh": "任何数乘 6 都这样：先乘 3，再翻倍。"
+        },
+        {
+          "en": "just multiply it times three. Fifteen times three is forty-five. Double it.",
+          "zh": "就先乘 3。15 乘 3 是 45。再翻倍。"
+        },
+        {
+          "en": "90 going out on the match. Right on top. And hand it off.",
+          "zh": "配对赔出 90。放在原注上面，交出去。"
+        },
+        {
+          "en": "So, what he's talking about is converting.",
+          "zh": "他问的其实是换筹码（converting）。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "What is his key for 6 to 1?",
+          "q_zh": "6 比 1 的窍门是什么？",
+          "answer_en": "Times 3, then double it.",
+          "answer_zh": "先乘 3，再翻倍。",
+          "choices": [
+            {
+              "en": "Times 7, add a zero.",
+              "zh": "乘 7 补 0。"
+            },
+            {
+              "en": "Times 3, then double it.",
+              "zh": "先乘 3，再翻倍。"
+            },
+            {
+              "en": "Times 2, then add 3.",
+              "zh": "乘 2 再加 3。"
+            },
+            {
+              "en": "Ask the floor.",
+              "zh": "问楼面。"
+            }
+          ]
+        },
+        {
+          "q_en": "Two non-suited matches on $15 pays what?",
+          "q_zh": "$15 两对不同花赔多少？",
+          "answer_en": "90.",
+          "answer_zh": "90。",
+          "choices": [
+            {
+              "en": "90.",
+              "zh": "90。"
+            },
+            {
+              "en": "45.",
+              "zh": "45。"
+            },
+            {
+              "en": "210.",
+              "zh": "210。"
+            },
+            {
+              "en": "60.",
+              "zh": "60。"
+            }
+          ]
+        },
+        {
+          "q_en": "What did he say out loud when he paid 90?",
+          "q_zh": "赔 90 的时候他大声说什么？",
+          "answer_en": "90 going out on the match.",
+          "answer_zh": "配对赔出 90。",
+          "choices": [
+            {
+              "en": "Insurance open.",
+              "zh": "开保险。"
+            },
+            {
+              "en": "Change please.",
+              "zh": "要换零。"
+            },
+            {
+              "en": "90 going out on the match.",
+              "zh": "配对赔出 90。"
+            },
+            {
+              "en": "Game on.",
+              "zh": "开局。"
+            }
+          ]
+        },
+        {
+          "q_en": "Where did he put the pay?",
+          "q_zh": "赔额放在哪里？",
+          "answer_en": "Right on top.",
+          "answer_zh": "放在原注上面。",
+          "choices": [
+            {
+              "en": "In the rack.",
+              "zh": "筹码架里。"
+            },
+            {
+              "en": "On the insurance line.",
+              "zh": "保险线上。"
+            },
+            {
+              "en": "In the discard rack.",
+              "zh": "弃牌架。"
+            },
+            {
+              "en": "Right on top.",
+              "zh": "放在原注上面。"
+            }
+          ]
+        },
+        {
+          "q_en": "What was the student's question about at the end?",
+          "q_zh": "最后学员问的是什么？",
+          "answer_en": "Converting.",
+          "answer_zh": "换筹码。",
+          "choices": [
+            {
+              "en": "Shuffling.",
+              "zh": "洗牌。"
+            },
+            {
+              "en": "Converting.",
+              "zh": "换筹码。"
+            },
+            {
+              "en": "Insurance.",
+              "zh": "保险。"
+            },
+            {
+              "en": "Tipping.",
+              "zh": "小费。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "6 比 1（两对不同花）的窍门：不会乘 6 就先乘 3，再翻倍。$15：15×3=45，翻倍 90。$30：30×3=90，再翻倍。赔的时候要说 “90 going out on the match”，赔额放在原注上面，摞好交出去。最后有学员问能不能换筹码（converting），讲师说不行，下一条接着讲。",
+        "points": [
+          {
+            "t": 12.9,
+            "zh": "注一大就容易算不过来。"
+          },
+          {
+            "t": 29.0,
+            "zh": "乘 6 = 先乘 3，再翻倍。"
+          },
+          {
+            "t": 55.2,
+            "zh": "$15：45，翻倍 90。"
+          },
+          {
+            "t": 85.2,
+            "zh": "说 90 going out on the match，放原注上。"
+          },
+          {
+            "t": 92.6,
+            "zh": "换筹码（converting）：不行。"
+          }
+        ],
+        "mistakes_zh": [
+          "硬算 15×6 算错。",
+          "赔额放在别处，不放原注上面。",
+          "赔了不出声，楼面不知道。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义 Match the Dealer 赔率表",
+          "text_zh": "讲义：2 Unsuited Matches 6 to 1。$15 → $90，和视频一致。讲义 $15 卡写 2 Unsuited $90。"
+        }
+      ],
+      "rule_ids": [
+        "match"
+      ]
+    },
+    {
+      "id": "v33",
+      "game": "blackjack",
+      "module_id": "sidebets",
+      "order": 10,
+      "title": "Convert on regular bets only",
+      "note": "课堂问答：收回筹码再换（convert）只能在常规注上做。边注、保险、Blackjack 都不能 convert。",
+      "path": "school/v33-convert-regular-bets-only.mp4",
+      "duration": "0:17",
+      "duration_sec": 16.9,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。录音里的 butts 按上下文改成 bets。接上一条（6 比 1 窍门）结尾学员问的 converting；视频里没有示范 convert 的手法，讲义也没写，具体做法以学校为准。",
+      "transcript_en": "Taking cheques back: you can do that on regular bets. However, you cannot convert on side bets, including insurance, and you can't convert on blackjack. Just regular bets. That's a good question. Thank you very much.",
+      "transcript_zh": "收回筹码（taking cheques back）：常规注上可以这样做。但是边注上不能 convert，保险也算边注，Blackjack 也不能 convert。只有常规注可以。这个问题问得好。谢谢。",
+      "cues": [
+        {
+          "t": 0.0,
+          "en": "Taking cheques back: you can do that on regular bets.",
+          "zh": "收回筹码（taking cheques back）：常规注上可以这样做。"
+        },
+        {
+          "t": 5.2,
+          "en": "However, you cannot convert on side bets, including insurance,",
+          "zh": "但是边注上不能 convert，保险也算边注，"
+        },
+        {
+          "t": 9.7,
+          "en": "and you can't convert on blackjack.",
+          "zh": "Blackjack 也不能 convert。"
+        },
+        {
+          "t": 12.0,
+          "en": "Just regular bets. That's a good question.",
+          "zh": "只有常规注可以。这个问题问得好。"
+        },
+        {
+          "t": 15.3,
+          "en": "Thank you very much.",
+          "zh": "谢谢。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "taking cheques back",
+          "term_zh": "把客人的筹码收回来再换着赔",
+          "heard_as": "taking cheques back"
+        },
+        {
+          "term_en": "convert",
+          "term_zh": "换（收回再按别的方式赔）",
+          "heard_as": "you cannot convert on side bets"
+        },
+        {
+          "term_en": "side bets",
+          "term_zh": "边注，比如 Match the Dealer",
+          "heard_as": "on side bets, including insurance"
+        },
+        {
+          "term_en": "regular bets",
+          "term_zh": "常规注，下在主注圈里的",
+          "heard_as": "just regular bets"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "However, you cannot convert on side bets, including insurance,",
+          "zh": "但是边注上不能 convert，保险也算边注，"
+        },
+        {
+          "en": "and you can't convert on blackjack.",
+          "zh": "Blackjack 也不能 convert。"
+        },
+        {
+          "en": "Just regular bets. That's a good question.",
+          "zh": "只有常规注可以。这个问题问得好。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "Where can you take cheques back?",
+          "q_zh": "哪里可以收回筹码再换？",
+          "answer_en": "On regular bets.",
+          "answer_zh": "常规注。",
+          "choices": [
+            {
+              "en": "On regular bets.",
+              "zh": "常规注。"
+            },
+            {
+              "en": "On side bets.",
+              "zh": "边注。"
+            },
+            {
+              "en": "On insurance.",
+              "zh": "保险。"
+            },
+            {
+              "en": "On blackjack.",
+              "zh": "Blackjack。"
+            }
+          ]
+        },
+        {
+          "q_en": "Can you convert on insurance?",
+          "q_zh": "保险可以 convert 吗？",
+          "answer_en": "No. Insurance counts with the side bets.",
+          "answer_zh": "不行，保险和边注一样不行。",
+          "choices": [
+            {
+              "en": "Yes, always.",
+              "zh": "可以，任何时候。"
+            },
+            {
+              "en": "No. Insurance counts with the side bets.",
+              "zh": "不行，保险和边注一样不行。"
+            },
+            {
+              "en": "Only if the floor is watching.",
+              "zh": "只有楼面在看时可以。"
+            },
+            {
+              "en": "Only on black cheques.",
+              "zh": "只有黑筹可以。"
+            }
+          ]
+        },
+        {
+          "q_en": "Can you convert on blackjack?",
+          "q_zh": "Blackjack 可以 convert 吗？",
+          "answer_en": "No.",
+          "answer_zh": "不可以。",
+          "choices": [
+            {
+              "en": "Yes.",
+              "zh": "可以。"
+            },
+            {
+              "en": "Only 3 to 2.",
+              "zh": "只有 3 比 1 时可以。"
+            },
+            {
+              "en": "No.",
+              "zh": "不可以。"
+            },
+            {
+              "en": "Only after insurance.",
+              "zh": "保险之后可以。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "一段课堂问答。讲师说：收回筹码再换（taking cheques back / convert）只能在常规注上做；边注不行，保险也算在内；Blackjack 也不行。只有常规注可以。视频里没有示范具体手法。",
+        "points": [
+          {
+            "t": 0.0,
+            "zh": "常规注可以收回筹码再换。"
+          },
+          {
+            "t": 5.2,
+            "zh": "边注、保险不能 convert。"
+          },
+          {
+            "t": 9.7,
+            "zh": "Blackjack 不能 convert。"
+          }
+        ],
+        "mistakes_zh": [
+          "在 Match the Dealer 或保险上收回筹码再换。",
+          "Blackjack 赔付时去换客人的原注。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义未写",
+          "text_zh": "讲义没有 convert 的条目。这里按讲师原话：只在常规注上做，边注、保险、Blackjack 都不行。现场以主管/学校为准。"
+        }
+      ],
+      "rule_ids": [
+        "match",
+        "insurance",
+        "payouts"
+      ]
+    },
+    {
+      "id": "v34",
+      "game": "blackjack",
+      "module_id": "shuffle",
+      "order": 4,
+      "title": "New decks: spread and check",
+      "note": "示范为主：新牌拿出来先正面摊开查一遍，再翻过来背面朝上摊开查背面，然后收起来。几乎没有讲解。",
+      "path": "school/v34-check-new-decks-spread.mp4",
+      "duration": "0:59",
+      "duration_sec": 58.7,
+      "transcript_status": "whisper",
+      "transcript_note": "这一条几乎没有讲话，只有开头一句（录成 check those tats，按画面是 check those cards）。字幕里带括号的句子是对画面的说明，不是原话。0:32 录到一句和课程无关的话，没写。讲义没写开新牌的步骤，以学校为准。",
+      "transcript_en": "Did you check those cards? Very, very good. Okay. (Demo: the new decks are spread face up, so every card can be checked.) (Then the cards are turned over and spread face down to check the backs.) (The cards are picked up and squared.)",
+      "transcript_zh": "这些牌检查过了吗？很好。好。（示范：新牌正面朝上摊开，每张都能看到、检查。）（再翻过来，背面朝上摊开，检查牌背。）（把牌收起、拢整齐。）",
+      "cues": [
+        {
+          "t": 0.0,
+          "en": "Did you check those cards? Very, very good. Okay.",
+          "zh": "这些牌检查过了吗？很好。好。"
+        },
+        {
+          "t": 3.0,
+          "en": "(Demo: the new decks are spread face up, so every card can be checked.)",
+          "zh": "（示范：新牌正面朝上摊开，每张都能看到、检查。）"
+        },
+        {
+          "t": 27.0,
+          "en": "(Then the cards are turned over and spread face down to check the backs.)",
+          "zh": "（再翻过来，背面朝上摊开，检查牌背。）"
+        },
+        {
+          "t": 42.0,
+          "en": "(The cards are picked up and squared.)",
+          "zh": "（把牌收起、拢整齐。）"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "check the cards",
+          "term_zh": "检查牌（有没有缺、坏、记号）",
+          "heard_as": "did you check those cards"
+        },
+        {
+          "term_en": "spread face up",
+          "term_zh": "正面朝上摊开",
+          "heard_as": "spread face up"
+        },
+        {
+          "term_en": "face down",
+          "term_zh": "背面朝上",
+          "heard_as": "spread face down"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "Did you check those cards? Very, very good. Okay.",
+          "zh": "这些牌检查过了吗？很好。好。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "What is done with the new decks first?",
+          "q_zh": "新牌拿出来先做什么？",
+          "answer_en": "Spread them face up and check them.",
+          "answer_zh": "正面朝上摊开检查。",
+          "choices": [
+            {
+              "en": "Put them straight in the shoe.",
+              "zh": "直接装进牌靴。"
+            },
+            {
+              "en": "Spread them face up and check them.",
+              "zh": "正面朝上摊开检查。"
+            },
+            {
+              "en": "Give them to a guest.",
+              "zh": "交给客人。"
+            },
+            {
+              "en": "Burn the top card.",
+              "zh": "烧掉第一张。"
+            }
+          ]
+        },
+        {
+          "q_en": "What is checked when the cards are spread face down?",
+          "q_zh": "背面朝上摊开是在查什么？",
+          "answer_en": "The backs.",
+          "answer_zh": "牌背。",
+          "choices": [
+            {
+              "en": "The backs.",
+              "zh": "牌背。"
+            },
+            {
+              "en": "The chip rack.",
+              "zh": "筹码架。"
+            },
+            {
+              "en": "The cut card.",
+              "zh": "切牌卡。"
+            },
+            {
+              "en": "The felt.",
+              "zh": "桌毡。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "示范为主，几乎没有讲解。新牌从盒子里拿出来，先正面朝上在毡上摊成弧形，每张都能看到，检查一遍；再翻过来背面朝上摊开，检查牌背；最后收起拢齐，接着就是 wash 和洗牌。字幕里带括号的是画面说明。",
+        "points": [
+          {
+            "t": 3.0,
+            "zh": "新牌正面朝上摊开检查。"
+          },
+          {
+            "t": 27.0,
+            "zh": "翻过来查牌背。"
+          },
+          {
+            "t": 42.0,
+            "zh": "收起拢齐。"
+          }
+        ],
+        "mistakes_zh": [
+          "新牌不检查就直接洗。",
+          "摊得太乱，看不清每张。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义未写",
+          "text_zh": "讲义没写开新牌、检查牌的步骤。这里只按画面说明，现场以主管/学校为准。"
+        }
+      ],
+      "rule_ids": [
+        "policies"
+      ]
+    },
+    {
+      "id": "v35",
+      "game": "blackjack",
+      "module_id": "shuffle",
+      "order": 5,
+      "title": "Wash about two minutes, then scoop",
+      "note": "Wash 没有规定时间，讲师建议大约两分钟，要洗得够散，客人在看。洗的时候眼睛看着牌。收牌时用一两张牌当铲子，轻轻把牌拢齐。",
+      "path": "school/v35-wash-two-minutes-scoop.mp4",
+      "duration": "1:45",
+      "duration_sec": 104.7,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。“washing your car” 按上下文是 washing your cards；“get them all unordered” 按画面是把牌拢整齐。0:21–0:55 是示范 wash，没有讲话。1:28 之后几句听不清（录成 I can't find you 等），字幕只保留 “Just go get one of these. Perfect.”。",
+      "transcript_en": "How long do we wash these cards? There's no set time. I would do, what, a minute, two minutes? I'd probably do like a big two-minute wash. Make sure they're washed pretty good, because remember, they're watching, okay? Remember, don't be gazing around while you're doing this. When you are washing your cards, however, watch them. Now, when you put the cards together, you take one card, or two cards, and use it as a scoop. And then very gently, we're going like this, and then very gently just get them all in order. Just go get one of these. Perfect.",
+      "transcript_zh": "Wash 要多久？没有规定时间。我会洗个一两分钟。大概会好好洗上两分钟。一定要洗得够散，因为记住，客人在看。记住，洗的时候别东张西望。Wash 的时候，眼睛要看着牌。把牌拢起来时，拿一张或两张牌当铲子。然后很轻地，像这样，很轻地把它们全部拢整齐。去拿一个那个。很好。",
+      "cues": [
+        {
+          "t": 4.7,
+          "en": "How long do we wash these cards? There's no set time.",
+          "zh": "Wash 要多久？没有规定时间。"
+        },
+        {
+          "t": 9.6,
+          "en": "I would do, what, a minute, two minutes? I'd probably do like a big two-minute wash.",
+          "zh": "我会洗个一两分钟。大概会好好洗上两分钟。"
+        },
+        {
+          "t": 14.4,
+          "en": "Make sure they're washed pretty good, because remember, they're watching, okay?",
+          "zh": "一定要洗得够散，因为记住，客人在看。"
+        },
+        {
+          "t": 19.1,
+          "en": "Remember, don't be gazing around while you're doing this.",
+          "zh": "记住，洗的时候别东张西望。"
+        },
+        {
+          "t": 54.9,
+          "en": "When you are washing your cards, however, watch them.",
+          "zh": "Wash 的时候，眼睛要看着牌。"
+        },
+        {
+          "t": 67.4,
+          "en": "Now, when you put the cards together, you take one card, or two cards, and use it as a scoop.",
+          "zh": "把牌拢起来时，拿一张或两张牌当铲子。"
+        },
+        {
+          "t": 76.9,
+          "en": "And then very gently, we're going like this, and then very gently just get them all in order.",
+          "zh": "然后很轻地，像这样，很轻地把它们全部拢整齐。"
+        },
+        {
+          "t": 97.2,
+          "en": "Just go get one of these. Perfect.",
+          "zh": "去拿一个那个。很好。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "wash",
+          "term_zh": "把牌摊在桌上用手搓乱",
+          "heard_as": "how long do we wash these cards"
+        },
+        {
+          "term_en": "no set time",
+          "term_zh": "没有规定时间",
+          "heard_as": "there's no set time"
+        },
+        {
+          "term_en": "they're watching",
+          "term_zh": "客人在看",
+          "heard_as": "because remember, they're watching"
+        },
+        {
+          "term_en": "gaze around",
+          "term_zh": "东张西望",
+          "heard_as": "don't be gazing around"
+        },
+        {
+          "term_en": "scoop",
+          "term_zh": "当铲子用",
+          "heard_as": "use it as a scoop"
+        },
+        {
+          "term_en": "gently",
+          "term_zh": "轻轻地",
+          "heard_as": "very gently"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "I would do, what, a minute, two minutes? I'd probably do like a big two-minute wash.",
+          "zh": "我会洗个一两分钟。大概会好好洗上两分钟。"
+        },
+        {
+          "en": "Make sure they're washed pretty good, because remember, they're watching, okay?",
+          "zh": "一定要洗得够散，因为记住，客人在看。"
+        },
+        {
+          "en": "When you are washing your cards, however, watch them.",
+          "zh": "Wash 的时候，眼睛要看着牌。"
+        },
+        {
+          "en": "Now, when you put the cards together, you take one card, or two cards, and use it as a scoop.",
+          "zh": "把牌拢起来时，拿一张或两张牌当铲子。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "How long should you wash the cards?",
+          "q_zh": "Wash 要多久？",
+          "answer_en": "No set time; about two minutes.",
+          "answer_zh": "没有规定，大约两分钟。",
+          "choices": [
+            {
+              "en": "Exactly 30 seconds.",
+              "zh": "正好 30 秒。"
+            },
+            {
+              "en": "Ten minutes.",
+              "zh": "十分钟。"
+            },
+            {
+              "en": "No set time; about two minutes.",
+              "zh": "没有规定，大约两分钟。"
+            },
+            {
+              "en": "Until the floor says stop.",
+              "zh": "等楼面叫停。"
+            }
+          ]
+        },
+        {
+          "q_en": "Why make sure they're washed pretty good?",
+          "q_zh": "为什么要洗得够散？",
+          "answer_en": "Because they're watching.",
+          "answer_zh": "因为客人在看。",
+          "choices": [
+            {
+              "en": "Because they're watching.",
+              "zh": "因为客人在看。"
+            },
+            {
+              "en": "Because it's fun.",
+              "zh": "因为好玩。"
+            },
+            {
+              "en": "To save time.",
+              "zh": "为了省时间。"
+            },
+            {
+              "en": "Because the shoe is full.",
+              "zh": "因为牌靴满了。"
+            }
+          ]
+        },
+        {
+          "q_en": "Where should your eyes be while you wash?",
+          "q_zh": "Wash 时眼睛看哪里？",
+          "answer_en": "On the cards.",
+          "answer_zh": "看着牌。",
+          "choices": [
+            {
+              "en": "On the guests.",
+              "zh": "看客人。"
+            },
+            {
+              "en": "On the floor.",
+              "zh": "看楼面。"
+            },
+            {
+              "en": "On the clock.",
+              "zh": "看钟。"
+            },
+            {
+              "en": "On the cards.",
+              "zh": "看着牌。"
+            }
+          ]
+        },
+        {
+          "q_en": "How do you put the cards together?",
+          "q_zh": "牌怎么拢起来？",
+          "answer_en": "Use one or two cards as a scoop, very gently.",
+          "answer_zh": "拿一两张牌当铲子，轻轻拢。",
+          "choices": [
+            {
+              "en": "Grab them all with both hands.",
+              "zh": "两手一把抓。"
+            },
+            {
+              "en": "Use one or two cards as a scoop, very gently.",
+              "zh": "拿一两张牌当铲子，轻轻拢。"
+            },
+            {
+              "en": "Push them off the table.",
+              "zh": "推到桌边。"
+            },
+            {
+              "en": "Let the guest do it.",
+              "zh": "让客人做。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "Wash（把牌摊在桌上搓乱）没有规定时间，讲师建议大约两分钟，要洗得够散，因为客人在看。洗的时候别东张西望，眼睛看着牌。洗完拢牌：拿一两张牌当铲子，轻轻地把牌拢整齐。中间半分钟是示范，没有讲话。",
+        "points": [
+          {
+            "t": 4.7,
+            "zh": "没有规定时间，大约两分钟。"
+          },
+          {
+            "t": 14.4,
+            "zh": "洗得够散，客人在看。"
+          },
+          {
+            "t": 19.1,
+            "zh": "别东张西望，看着牌。"
+          },
+          {
+            "t": 67.4,
+            "zh": "一两张牌当铲子。"
+          },
+          {
+            "t": 76.9,
+            "zh": "轻轻拢整齐。"
+          }
+        ],
+        "mistakes_zh": [
+          "随便搓几下就收。",
+          "洗的时候抬头看别处。",
+          "两手一把抓，牌翻面或掉地上。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义未写",
+          "text_zh": "讲义没写 wash 的时间和手法。这里按讲师说法，现场以主管/学校为准。"
+        }
+      ],
+      "rule_ids": [
+        "policies"
+      ]
+    },
+    {
+      "id": "v36",
+      "game": "blackjack",
+      "module_id": "shuffle",
+      "order": 6,
+      "title": "After the wash: pick up four and four",
+      "note": "八副牌 wash 完不用一次全捧起来：分两半，四副、四副地拿，整齐放进弃牌架，再做 Blackjack 洗牌。有人等着玩就洗完给切牌；没人在桌就把牌在桌上摊开，等人坐下。",
+      "path": "school/v36-after-the-wash-four-and-four.mp4",
+      "duration": "3:11",
+      "duration_sec": 191.5,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。开头 0:00–1:54 是学员闲聊（养猫），和课程无关，字幕不写。录音里 “8 cards” 按画面是 8 副牌；“that shuffle can cause a shuffle / cuff card” 听不清，按上下文写成洗完喊 Shuffle、给客人切牌。",
+      "transcript_en": "(Small talk before class. The lesson starts at 1:54.) So when you do the second four, just leave them on the table and just spread out these. You don't have to pick up that one right away. (Student: Can I shuffle all 8 decks?) Once you wash all 8, you don't have to pick up all 8 together. You can split it in half, and pick up 4, and pick up 4, okay? You're putting them in your discard rack, your cards all nice and neat, and then you're going to do a blackjack shuffle. Now, if there's people waiting to play, you shuffle, and they can have the cut card. If there's no one waiting to play, no one at the table, then you're going to take the cards and spread them out onto your table until someone sits down, okay?",
+      "transcript_zh": "（开头是学员闲聊，正题从 1:54 开始。）做第二组四副的时候，先把它们留在桌上，只把这些摊开。那一叠不用马上拿起来。（学员：8 副可以一起洗吗？）8 副全部 wash 完，不用一次全拿起来。可以分成两半，拿四副，再拿四副。放进弃牌架，摆得整整齐齐，然后做 Blackjack 洗牌。如果有人等着玩，就洗牌，洗完让客人切牌。如果没人等着玩，桌上没人，就把牌在桌上摊开，等有人坐下。",
+      "cues": [
+        {
+          "t": 0.0,
+          "en": "(Small talk before class. The lesson starts at 1:54.)",
+          "zh": "（开头是学员闲聊，正题从 1:54 开始。）"
+        },
+        {
+          "t": 114.3,
+          "en": "So when you do the second four, just leave them on the table and just spread out these.",
+          "zh": "做第二组四副的时候，先把它们留在桌上，只把这些摊开。"
+        },
+        {
+          "t": 120.0,
+          "en": "You don't have to pick up that one right away.",
+          "zh": "那一叠不用马上拿起来。"
+        },
+        {
+          "t": 138.9,
+          "en": "(Student: Can I shuffle all 8 decks?)",
+          "zh": "（学员：8 副可以一起洗吗？）"
+        },
+        {
+          "t": 143.4,
+          "en": "Once you wash all 8, you don't have to pick up all 8 together.",
+          "zh": "8 副全部 wash 完，不用一次全拿起来。"
+        },
+        {
+          "t": 149.0,
+          "en": "You can split it in half, and pick up 4, and pick up 4, okay?",
+          "zh": "可以分成两半，拿四副，再拿四副。"
+        },
+        {
+          "t": 153.3,
+          "en": "You're putting them in your discard rack, your cards all nice and neat,",
+          "zh": "放进弃牌架，摆得整整齐齐，"
+        },
+        {
+          "t": 156.4,
+          "en": "and then you're going to do a blackjack shuffle.",
+          "zh": "然后做 Blackjack 洗牌。"
+        },
+        {
+          "t": 159.4,
+          "en": "Now, if there's people waiting to play, you shuffle, and they can have the cut card.",
+          "zh": "如果有人等着玩，就洗牌，洗完让客人切牌。"
+        },
+        {
+          "t": 167.0,
+          "en": "If there's no one waiting to play, no one at the table,",
+          "zh": "如果没人等着玩，桌上没人，"
+        },
+        {
+          "t": 170.4,
+          "en": "then you're going to take the cards and spread them out onto your table until someone sits down, okay?",
+          "zh": "就把牌在桌上摊开，等有人坐下。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "wash",
+          "term_zh": "把牌摊在桌上搓乱",
+          "heard_as": "once you wash all 8"
+        },
+        {
+          "term_en": "split it in half",
+          "term_zh": "分成两半",
+          "heard_as": "you can split it in half"
+        },
+        {
+          "term_en": "discard rack",
+          "term_zh": "弃牌架",
+          "heard_as": "putting them in your discard rack"
+        },
+        {
+          "term_en": "nice and neat",
+          "term_zh": "整整齐齐",
+          "heard_as": "your cards all nice and neat"
+        },
+        {
+          "term_en": "cut card",
+          "term_zh": "切牌卡（黄色）",
+          "heard_as": "they can have the cut card"
+        },
+        {
+          "term_en": "spread them out",
+          "term_zh": "把牌在桌上摊开",
+          "heard_as": "spread them out onto your table"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "Once you wash all 8, you don't have to pick up all 8 together.",
+          "zh": "8 副全部 wash 完，不用一次全拿起来。"
+        },
+        {
+          "en": "You can split it in half, and pick up 4, and pick up 4, okay?",
+          "zh": "可以分成两半，拿四副，再拿四副。"
+        },
+        {
+          "en": "and then you're going to do a blackjack shuffle.",
+          "zh": "然后做 Blackjack 洗牌。"
+        },
+        {
+          "en": "If there's no one waiting to play, no one at the table,",
+          "zh": "如果没人等着玩，桌上没人，"
+        },
+        {
+          "en": "then you're going to take the cards and spread them out onto your table until someone sits down, okay?",
+          "zh": "就把牌在桌上摊开，等有人坐下。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "After you wash all 8 decks, do you pick them all up together?",
+          "q_zh": "8 副 wash 完，要一次全拿起来吗？",
+          "answer_en": "No. Split in half: pick up 4 and 4.",
+          "answer_zh": "不用，分两半，四副四副地拿。",
+          "choices": [
+            {
+              "en": "Yes, all 8 at once.",
+              "zh": "要，8 副一起。"
+            },
+            {
+              "en": "No. Split in half: pick up 4 and 4.",
+              "zh": "不用，分两半，四副四副地拿。"
+            },
+            {
+              "en": "Pick up one deck at a time.",
+              "zh": "一副一副拿。"
+            },
+            {
+              "en": "Leave them all on the table.",
+              "zh": "全留在桌上。"
+            }
+          ]
+        },
+        {
+          "q_en": "Where do the cards go before the shuffle?",
+          "q_zh": "洗之前牌放在哪里？",
+          "answer_en": "In the discard rack, nice and neat.",
+          "answer_zh": "弃牌架里，摆整齐。",
+          "choices": [
+            {
+              "en": "In the shoe.",
+              "zh": "牌靴里。"
+            },
+            {
+              "en": "In the chip rack.",
+              "zh": "筹码架里。"
+            },
+            {
+              "en": "In the discard rack, nice and neat.",
+              "zh": "弃牌架里，摆整齐。"
+            },
+            {
+              "en": "On the insurance line.",
+              "zh": "保险线上。"
+            }
+          ]
+        },
+        {
+          "q_en": "If people are waiting to play, what happens after the shuffle?",
+          "q_zh": "有人等着玩，洗完之后呢？",
+          "answer_en": "They can have the cut card.",
+          "answer_zh": "让客人切牌。",
+          "choices": [
+            {
+              "en": "They can have the cut card.",
+              "zh": "让客人切牌。"
+            },
+            {
+              "en": "You spread the cards.",
+              "zh": "把牌摊开。"
+            },
+            {
+              "en": "You call the floor.",
+              "zh": "叫楼面。"
+            },
+            {
+              "en": "You wash again.",
+              "zh": "再 wash 一次。"
+            }
+          ]
+        },
+        {
+          "q_en": "If no one is at the table, what do you do with the cards?",
+          "q_zh": "桌上没人时，牌怎么处理？",
+          "answer_en": "Spread them out on the table until someone sits down.",
+          "answer_zh": "在桌上摊开，等有人坐下。",
+          "choices": [
+            {
+              "en": "Put them in the shoe.",
+              "zh": "装进牌靴。"
+            },
+            {
+              "en": "Give them to the floor.",
+              "zh": "交给楼面。"
+            },
+            {
+              "en": "Keep shuffling.",
+              "zh": "一直洗。"
+            },
+            {
+              "en": "Spread them out on the table until someone sits down.",
+              "zh": "在桌上摊开，等有人坐下。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "八副牌 wash 完以后：不用一次把 8 副全捧起来，分两半，四副、四副地拿，整整齐齐放进弃牌架，然后做 Blackjack 洗牌。有客人等着玩，就洗完让客人切牌；没人等、桌上没人，就把牌在桌上摊开，等有人坐下再洗。开头将近两分钟是学员闲聊。",
+        "points": [
+          {
+            "t": 114.3,
+            "zh": "第二组四副先留在桌上。"
+          },
+          {
+            "t": 143.4,
+            "zh": "wash 完不用 8 副一起拿。"
+          },
+          {
+            "t": 149.0,
+            "zh": "分两半：四副、四副。"
+          },
+          {
+            "t": 153.3,
+            "zh": "整齐放进弃牌架，再洗。"
+          },
+          {
+            "t": 159.4,
+            "zh": "有人等：洗完给切牌。"
+          },
+          {
+            "t": 167.0,
+            "zh": "没人在桌：把牌摊开，等人坐下。"
+          }
+        ],
+        "mistakes_zh": [
+          "8 副一次全捧，牌散掉。",
+          "放进弃牌架不整齐。",
+          "没人在桌也把牌一直拿在手上。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义未写",
+          "text_zh": "讲义没写 wash 和摊牌的做法。这里按讲师说法，现场以主管/学校为准。洗牌前要大声喊 Shuffle，见洗牌第一条。"
+        }
+      ],
+      "rule_ids": [
+        "policies"
+      ]
+    },
+    {
+      "id": "v37",
+      "game": "blackjack",
+      "module_id": "shuffle",
+      "order": 7,
+      "title": "Wash done, square up, shuffle",
+      "note": "Wash 完把牌拢起、拢齐，接着开始洗牌，并大声喊 Shuffle。学员问“没人在桌时把牌摊开”是什么意思，讲师说下一段示范。",
+      "path": "school/v37-wash-done-square-up-shuffle.mp4",
+      "duration": "1:16",
+      "duration_sec": 75.9,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。开头 0:00–0:22 是学员闲聊（家里的猫），和课程无关，字幕不写。“Now that all ate a wash” 按上下文写成 now that it's all washed。",
+      "transcript_en": "(Small talk before class. The lesson starts at 0:22.) (Demo: after the wash, the cards are gathered and squared.) Now that it's all washed, now we shuffle. (Student: What do you mean by spread out all the cards when no one's at your table?) I'll show you after he's done with his shuffle. And of course, he's going to say \"Shuffle.\"",
+      "transcript_zh": "（开头是学员闲聊，正题从 0:22 开始。）（示范：wash 完，把牌拢起、拢齐。）Wash 完了，现在洗牌。（学员：没人在桌时把牌全摊开，是什么意思？）等他洗完我示范给你看。当然，他要喊 Shuffle。",
+      "cues": [
+        {
+          "t": 0.0,
+          "en": "(Small talk before class. The lesson starts at 0:22.)",
+          "zh": "（开头是学员闲聊，正题从 0:22 开始。）"
+        },
+        {
+          "t": 22.0,
+          "en": "(Demo: after the wash, the cards are gathered and squared.)",
+          "zh": "（示范：wash 完，把牌拢起、拢齐。）"
+        },
+        {
+          "t": 41.7,
+          "en": "Now that it's all washed, now we shuffle.",
+          "zh": "Wash 完了，现在洗牌。"
+        },
+        {
+          "t": 62.6,
+          "en": "(Student: What do you mean by spread out all the cards when no one's at your table?)",
+          "zh": "（学员：没人在桌时把牌全摊开，是什么意思？）"
+        },
+        {
+          "t": 65.8,
+          "en": "I'll show you after he's done with his shuffle.",
+          "zh": "等他洗完我示范给你看。"
+        },
+        {
+          "t": 70.5,
+          "en": "And of course, he's going to say \"Shuffle.\"",
+          "zh": "当然，他要喊 Shuffle。"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "wash",
+          "term_zh": "把牌摊开搓乱",
+          "heard_as": "now that it's all washed"
+        },
+        {
+          "term_en": "shuffle",
+          "term_zh": "洗牌，洗之前要大声喊",
+          "heard_as": "he's going to say shuffle"
+        },
+        {
+          "term_en": "spread out",
+          "term_zh": "把牌在桌上摊开",
+          "heard_as": "spread out all the cards"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "Now that it's all washed, now we shuffle.",
+          "zh": "Wash 完了，现在洗牌。"
+        },
+        {
+          "en": "And of course, he's going to say \"Shuffle.\"",
+          "zh": "当然，他要喊 Shuffle。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "What comes right after the wash?",
+          "q_zh": "Wash 之后马上做什么？",
+          "answer_en": "Square up the cards and shuffle.",
+          "answer_zh": "把牌拢齐，然后洗牌。",
+          "choices": [
+            {
+              "en": "Deal the first hand.",
+              "zh": "发第一手。"
+            },
+            {
+              "en": "Call the floor.",
+              "zh": "叫楼面。"
+            },
+            {
+              "en": "Square up the cards and shuffle.",
+              "zh": "把牌拢齐，然后洗牌。"
+            },
+            {
+              "en": "Put the cards away.",
+              "zh": "把牌收走。"
+            }
+          ]
+        },
+        {
+          "q_en": "What does the dealer say before shuffling?",
+          "q_zh": "洗牌前荷官要说什么？",
+          "answer_en": "Shuffle.",
+          "answer_zh": "Shuffle。",
+          "choices": [
+            {
+              "en": "Shuffle.",
+              "zh": "Shuffle。"
+            },
+            {
+              "en": "Insurance open.",
+              "zh": "开保险。"
+            },
+            {
+              "en": "Game on.",
+              "zh": "开局。"
+            },
+            {
+              "en": "Nothing.",
+              "zh": "什么都不说。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "开头二十多秒是学员闲聊。正题：wash 完把牌拢起、拢齐，讲师说 “Now that it's all washed, now we shuffle”，学员开始洗牌，并要大声喊 Shuffle。有学员问“没人在桌时把牌摊开”是什么意思，讲师说等这位洗完再示范（见下一条）。",
+        "points": [
+          {
+            "t": 22.0,
+            "zh": "wash 完把牌拢齐。"
+          },
+          {
+            "t": 41.7,
+            "zh": "接着洗牌。"
+          },
+          {
+            "t": 70.5,
+            "zh": "洗之前喊 Shuffle。"
+          }
+        ],
+        "mistakes_zh": [
+          "wash 完牌没拢齐就开始洗。",
+          "洗牌前不喊 Shuffle。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义未写",
+          "text_zh": "讲义没写 wash 的步骤。洗牌前要大声喊 Shuffle，见洗牌第一条。现场以主管/学校为准。"
+        }
+      ],
+      "rule_ids": [
+        "policies"
+      ]
+    },
+    {
+      "id": "v38",
+      "game": "blackjack",
+      "module_id": "shuffle",
+      "order": 8,
+      "title": "Nobody at the table: spread the cards",
+      "note": "桌上没人时，把牌背面朝上在毡上摊成弧形放着；有人来坐下，再洗牌。示范为主，学员练摊牌时失手好几次。",
+      "path": "school/v38-dead-table-spread-cards.mp4",
+      "duration": "1:13",
+      "duration_sec": 72.6,
+      "transcript_status": "whisper",
+      "transcript_note": "逐字稿来自录音（faster-whisper medium.en），不是讲义。讲话很少，大部分是学员练摊牌、失手时的惊叫，没写进字幕。“strike him up / off the track” 听不清，没写。字幕里带括号的句子是对画面的说明，不是原话。讲义没写这个做法，以学校为准。",
+      "transcript_en": "Cutting your cards... all right. Nobody's at the table: okay, we do this. (Demo: the cards are spread face down in arcs on the layout. Students try it; a few spreads fall apart.) And then when someone comes to the table: shuffle. Any questions?",
+      "transcript_zh": "切好牌……好。桌上没人：好，我们这样做。（示范：牌背面朝上，在毡上摊成弧形。学员轮流试，几次摊散了。）然后有人来坐下：洗牌。有问题吗？",
+      "cues": [
+        {
+          "t": 0.0,
+          "en": "Cutting your cards... all right. Nobody's at the table: okay, we do this.",
+          "zh": "切好牌……好。桌上没人：好，我们这样做。"
+        },
+        {
+          "t": 16.3,
+          "en": "(Demo: the cards are spread face down in arcs on the layout. Students try it; a few spreads fall apart.)",
+          "zh": "（示范：牌背面朝上，在毡上摊成弧形。学员轮流试，几次摊散了。）"
+        },
+        {
+          "t": 53.4,
+          "en": "And then when someone comes to the table: shuffle.",
+          "zh": "然后有人来坐下：洗牌。"
+        },
+        {
+          "t": 69.6,
+          "en": "Any questions?",
+          "zh": "有问题吗？"
+        }
+      ],
+      "glossary": [
+        {
+          "term_en": "nobody's at the table",
+          "term_zh": "桌上没有客人",
+          "heard_as": "nobody's at the table"
+        },
+        {
+          "term_en": "spread",
+          "term_zh": "把牌在毡上摊开",
+          "heard_as": "spread the cards"
+        },
+        {
+          "term_en": "comes to the table",
+          "term_zh": "客人来坐下",
+          "heard_as": "when someone comes to the table"
+        }
+      ],
+      "dictation_lines": [
+        {
+          "en": "Cutting your cards... all right. Nobody's at the table: okay, we do this.",
+          "zh": "切好牌……好。桌上没人：好，我们这样做。"
+        },
+        {
+          "en": "And then when someone comes to the table: shuffle.",
+          "zh": "然后有人来坐下：洗牌。"
+        }
+      ],
+      "listening_questions": [
+        {
+          "q_en": "What do you do with the cards when nobody is at the table?",
+          "q_zh": "桌上没人时，牌怎么处理？",
+          "answer_en": "Spread them face down on the layout.",
+          "answer_zh": "背面朝上摊在毡上。",
+          "choices": [
+            {
+              "en": "Keep them in your hand.",
+              "zh": "拿在手上。"
+            },
+            {
+              "en": "Spread them face down on the layout.",
+              "zh": "背面朝上摊在毡上。"
+            },
+            {
+              "en": "Put them in the shoe.",
+              "zh": "装进牌靴。"
+            },
+            {
+              "en": "Give them to the floor.",
+              "zh": "交给楼面。"
+            }
+          ]
+        },
+        {
+          "q_en": "When someone comes to the table, what do you do?",
+          "q_zh": "有人来坐下时怎么做？",
+          "answer_en": "Shuffle.",
+          "answer_zh": "洗牌。",
+          "choices": [
+            {
+              "en": "Deal right away.",
+              "zh": "马上发牌。"
+            },
+            {
+              "en": "Offer insurance.",
+              "zh": "开保险。"
+            },
+            {
+              "en": "Call the floor.",
+              "zh": "叫楼面。"
+            },
+            {
+              "en": "Shuffle.",
+              "zh": "洗牌。"
+            }
+          ]
+        }
+      ],
+      "overview": {
+        "summary_zh": "桌上没人时的做法：把牌背面朝上，在毡上摊成弧形放着。学员轮流练摊牌，几次摊散了。有客人来坐下，再把牌收起来洗牌。讲话很少，以画面为主。上一条结尾学员问的就是这个。",
+        "points": [
+          {
+            "t": 0.0,
+            "zh": "桌上没人：把牌摊开。"
+          },
+          {
+            "t": 16.3,
+            "zh": "背面朝上摊成弧形。"
+          },
+          {
+            "t": 53.4,
+            "zh": "有人坐下再洗牌。"
+          }
+        ],
+        "mistakes_zh": [
+          "摊得太快，牌散掉。",
+          "没人在桌还一直拿着牌。",
+          "有人坐下了不洗就发。"
+        ]
+      },
+      "rules": [
+        {
+          "source_zh": "讲义未写",
+          "text_zh": "讲义没写空桌摊牌的做法。这里按讲师说法和画面，现场以主管/学校为准。洗牌前要大声喊 Shuffle，见洗牌第一条。"
+        }
+      ],
+      "rule_ids": [
+        "policies"
       ]
     }
   ]
